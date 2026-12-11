@@ -2,6 +2,7 @@
 #include "Parameter/Parameter.h"
 #include "../BehaviorTreeProjectManager/BehaviorTreeProjectManager.h"
 
+/// @brief ビヘイビアツリーマネージャ
 class BehaviorTreeFileManager : public Engine::Parameter
 {
 public:
@@ -23,8 +24,13 @@ public:
 	void LoadTree(const std::string& fileName, std::vector<EditorNode>& outNodes, std::vector<EditorLink>& outLinks);
 
 
-    
+
+private:
+
+	// @brief グループデータのリフレクションを登録する
     void RegisterGroupDataReflection(const std::string& fileName) override {}
+
+	// @brief ファイルを保存する
     void SaveFile(const std::string& fileName) override {}
 };
 

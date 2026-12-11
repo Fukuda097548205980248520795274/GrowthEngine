@@ -26,6 +26,7 @@ namespace Engine
 			Position
 		};
 
+		// エミッター
 		struct Emitter
 		{
 			// エミッターの名前
@@ -124,6 +125,7 @@ namespace Engine
 			float end;
 		};
 
+		// 吸引
 		struct Attract
 		{
 			// 引力有効化

@@ -2,8 +2,10 @@
 #include <memory>
 #include "CutsceneKeyframe/CutsceneKeyframe.h"
 
+// 3Dメインカメラ
 class MainCamera3D;
 
+// @brief カットシーンエディタ
 class CutsceneEditor
 {
 public:

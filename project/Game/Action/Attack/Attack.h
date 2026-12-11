@@ -212,9 +212,13 @@ struct HitboxDefinition
 	float radius = 0.25f;
 };
 
+// ヒットボックスの状態を保持する構造体s
 struct HitboxState
 {
+	// ヒットボックスの定義
 	HitboxDefinition def;
+
+	// ヒットボックスのコライダー
 	AppCollider hitbox;
 
 	/// @brief ヒットしたキャラクターのリスト
@@ -231,7 +235,7 @@ struct HitboxState
 	}
 };
 
-
+// ヒットの定義
 struct HitDefinition
 {
 	// ダメージ量

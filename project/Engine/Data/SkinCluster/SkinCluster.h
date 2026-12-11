@@ -4,9 +4,13 @@
 
 namespace Engine
 {
+	// ログ
 	class Log;
+
+	// DXheap
 	class DX12Heap;
 
+	/// @brief スキンクラスター
 	class SkinCluster
 	{
 	public:

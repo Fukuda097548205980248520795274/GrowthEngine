@@ -7,6 +7,8 @@ struct PlacementData;
 /// @brief ステージエディタの記録
 class StageEditorHistory;
 
+
+/// @brief エンティティ
 class Entity
 {
 public:

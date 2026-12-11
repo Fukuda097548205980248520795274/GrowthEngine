@@ -28,12 +28,17 @@ enum class EditCategory
 // 配置するオブジェクトの実体を保持するための型
 using InstancePtr = std::variant<std::monostate,Character*, Weapon*, StageObject*>;
 
+// モーションコンフィグ
 struct MotionConfig
 {
+	// モーション名
 	std::string name;
+
+	// モーションのハンドル
 	AnimationHandle handle = 0;
 };
 
+// テンプレートデータ
 struct TemplateData
 {
 	// テンプレート名
