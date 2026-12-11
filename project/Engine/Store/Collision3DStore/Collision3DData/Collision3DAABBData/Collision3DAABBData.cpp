@@ -38,11 +38,11 @@ void Engine::Collision3DAABBData::DebugDrawLine()
 		// AABBに型変換
 		Collision3DInstanceAABB* aabbInstance = static_cast<Collision3DInstanceAABB*>(instance.get());
 
-		Vector3 min = aabbInstance->param_->center - aabbInstance->param_->radius;
-		Vector3 max = aabbInstance->param_->center + aabbInstance->param_->radius;
+		Vector3 min = aabbInstance->GetParam()->center - aabbInstance->GetParam()->radius;
+		Vector3 max = aabbInstance->GetParam()->center + aabbInstance->GetParam()->radius;
 
 		Vector4 color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-		if (aabbInstance->isCollision_)
+		if (aabbInstance->IsCollision())
 			color = Vector4(1.0f, 0.0f, 0.0f, 1.0f);
 
 		engine_->DrawDebugLine3D(min, Vector3(max.x, min.y, min.z), color);

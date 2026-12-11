@@ -39,12 +39,12 @@ void Engine::Collision3DCapsuleData::DebugDrawLine()
 		Collision3DInstanceCapsule* sphereInstance = static_cast<Collision3DInstanceCapsule*>(instance.get());
 
 		Vector4 color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-		if (sphereInstance->isCollision_)
+		if (sphereInstance->IsCollision())
 			color = Vector4(1.0f, 0.0f, 0.0f, 1.0f);
 
 
-		Vector3 end = sphereInstance->param_->start + sphereInstance->param_->diff;
-		engine_->DrawDebugLine3D(sphereInstance->param_->start, end, color);
+		Vector3 end = sphereInstance->GetParam()->start + sphereInstance->GetParam()->diff;
+		engine_->DrawDebugLine3D(sphereInstance->GetParam()->start, end, color);
 
 
 
@@ -52,8 +52,8 @@ void Engine::Collision3DCapsuleData::DebugDrawLine()
 		    始点の大きさ
 		----------------*/
 
-		Vector3 startMin = sphereInstance->param_->start - Vector3(sphereInstance->param_->radius, sphereInstance->param_->radius, sphereInstance->param_->radius);
-		Vector3 startMax = sphereInstance->param_->start + Vector3(sphereInstance->param_->radius, sphereInstance->param_->radius, sphereInstance->param_->radius);
+		Vector3 startMin = sphereInstance->GetParam()->start - Vector3(sphereInstance->GetParam()->radius, sphereInstance->GetParam()->radius, sphereInstance->GetParam()->radius);
+		Vector3 startMax = sphereInstance->GetParam()->start + Vector3(sphereInstance->GetParam()->radius, sphereInstance->GetParam()->radius, sphereInstance->GetParam()->radius);
 
 		engine_->DrawDebugLine3D(startMin, Vector3(startMax.x, startMin.y, startMin.z), color);
 		engine_->DrawDebugLine3D(startMin, Vector3(startMin.x, startMax.y, startMin.z), color);
@@ -78,8 +78,8 @@ void Engine::Collision3DCapsuleData::DebugDrawLine()
 		    終点の大きさ
 		----------------*/
 
-		Vector3 endMin = end - Vector3(sphereInstance->param_->radius, sphereInstance->param_->radius, sphereInstance->param_->radius);
-		Vector3 endMax = end + Vector3(sphereInstance->param_->radius, sphereInstance->param_->radius, sphereInstance->param_->radius);
+		Vector3 endMin = end - Vector3(sphereInstance->GetParam()->radius, sphereInstance->GetParam()->radius, sphereInstance->GetParam()->radius);
+		Vector3 endMax = end + Vector3(sphereInstance->GetParam()->radius, sphereInstance->GetParam()->radius, sphereInstance->GetParam()->radius);
 
 		engine_->DrawDebugLine3D(endMin, Vector3(endMax.x, endMin.y, endMin.z), color);
 		engine_->DrawDebugLine3D(endMin, Vector3(endMin.x, endMax.y, endMin.z), color);

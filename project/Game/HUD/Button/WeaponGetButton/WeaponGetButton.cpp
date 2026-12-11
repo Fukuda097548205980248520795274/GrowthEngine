@@ -8,7 +8,7 @@ WeaponGetButton::WeaponGetButton(const InitData& initData)
 	{
 		buttonSprite_ = initData.buttonSprite;
 
-		buttonSprite_->param_.parent = worldTransform_.get();
+		buttonSprite_->GetParam()->parent = worldTransform_.get();
 	}
 }
 
@@ -17,7 +17,7 @@ WeaponGetButton::~WeaponGetButton()
 {
 	if (buttonSprite_)
 	{
-		buttonSprite_->isDelete_ = true;
+		buttonSprite_->SetIsDelete(true);
 		buttonSprite_ = nullptr;
 	}
 }
@@ -85,14 +85,14 @@ void WeaponGetButton::Draw()
 
 	if (t_ <= 0.0f && buttonSprite_)
 	{
-		buttonSprite_->param_.material.color.w = 0.0f;
+		buttonSprite_->GetParam()->material.color.w = 0.0f;
 
 		return;
 	}
 
 	if (buttonSprite_)
 	{
-		buttonSprite_->param_.material.color.w = t_;
+		buttonSprite_->GetParam()->material.color.w = t_;
 		buttonSprite_->Draw();
 	}
 }

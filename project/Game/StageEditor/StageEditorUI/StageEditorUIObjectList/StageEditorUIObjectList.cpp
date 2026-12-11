@@ -544,19 +544,19 @@ void StageEditorUIObjectList::DrawWindow(std::vector<PlacementData>& placementLi
 		// 一括移動（オフセット）
 		if (ImGui::CollapsingHeader("一括移動 (相対座標)", ImGuiTreeNodeFlags_DefaultOpen))
 		{
-			static float bulkOffset[3] = { 0.0f, 0.0f, 0.0f };
-			ImGui::DragFloat3("移動量", bulkOffset, 0.1f);
+			static float sBulkOffset[3] = { 0.0f, 0.0f, 0.0f };
+			ImGui::DragFloat3("移動量", sBulkOffset, 0.1f);
 			if (ImGui::Button("適用 (移動)"))
 			{
 				history_->SaveHistory(placementList); // 履歴保存
 				for (int idx : multiSelectedIndices_)
 				{
-					placementList[idx].position.x += bulkOffset[0];
-					placementList[idx].position.y += bulkOffset[1];
-					placementList[idx].position.z += bulkOffset[2];
+					placementList[idx].position.x += sBulkOffset[0];
+					placementList[idx].position.y += sBulkOffset[1];
+					placementList[idx].position.z += sBulkOffset[2];
 				}
 				isDirty = true;
-				bulkOffset[0] = bulkOffset[1] = bulkOffset[2] = 0.0f; // リセット
+				sBulkOffset[0] = sBulkOffset[1] = sBulkOffset[2] = 0.0f; // リセット
 			}
 		}
 

@@ -33,6 +33,6 @@ public:
 
 	/// @brief 衝突したかどうか
 	/// @return 
-	bool IsHit()const { return collider_->isCollision_; }
+	bool IsHit()const { return collider_->IsCollision(); }
 };
 

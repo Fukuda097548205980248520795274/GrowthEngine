@@ -30,10 +30,10 @@ void StaticEventTrigger::Initialize(const InitData& initData)
 	assert(initData.collision != nullptr);
 
 	// 位置
-	worldTransform_->translate_ = initData.position;
+	worldTransform_->SetTranslate(initData.position);
 
 	//　大きさ
-	worldTransform_->scale_ = initData.scale;
+	worldTransform_->SetScale(initData.scale);
 
 	// イベントの種類
 	eventType_ = initData.eventType;
@@ -65,8 +65,8 @@ void StaticEventTrigger::Initialize(const InitData& initData)
 		collision_ = initData.collision;
 
 		// 衝突判定のパラメータを更新
-		collision_->param_->center = GetWorldPosition();
-		collision_->param_->radius = worldTransform_->scale_;
+		collision_->GetParam()->center = GetWorldPosition();
+		collision_->GetParam()->radius = worldTransform_->GetScale();
 	}
 }
 
@@ -79,17 +79,17 @@ void StaticEventTrigger::Update()
 	// 衝突判定のパラメータを更新
 	if (collision_)
 	{
-		collision_->param_->center = GetWorldPosition();
-		collision_->param_->radius = worldTransform_->scale_;
+		collision_->GetParam()->center = GetWorldPosition();
+		collision_->GetParam()->radius = worldTransform_->GetScale();
 	}
 
-	if (!updateEnabled_)return;
+	if (!sUpdateEnabled_)return;
 
 	// 衝突判定のパラメータを更新
 	if (collision_)
 	{
 		// 衝突しているかどうか
-		if (collision_->isCollision_)
+		if (collision_->IsCollision())
 		{
 			// コールバック関数を呼び出す
 			if (onTriggerCallback_)

@@ -40,8 +40,44 @@ public:
 	/// @return 
 	Vector3 GetWorldPosition()const;
 
+	/// @brief 拡縮を取得する
+	/// @return 
+	Vector3 GetScale()const { return scale_; }
 
-public:
+	/// @brief 回転を取得する
+	/// @return 
+	Vector3 GetRotate()const { return rotate_; }
+
+	/// @brief 位置を取得する
+	/// @return 
+	Vector3 GetTranslate()const { return translate_; }
+
+	/// @brief 拡縮のポインタを取得する
+	/// @return 
+	Vector3* GetScalePtr() { return &scale_; }
+
+	/// @brief 回転のポインタを取得する
+	/// @return 
+	Vector3* GetRotatePtr() { return &rotate_; }
+
+	/// @brief 位置のポインタを取得する
+	/// @return 
+	Vector3* GetTranslatePtr() { return &translate_; }
+
+	/// @brief 拡縮を設定する
+	/// @param scale 
+	void SetScale(const Vector3& scale) { scale_ = scale; }
+
+	/// @brief 回転を設定する
+	/// @param rotate 
+	void SetRotate(const Vector3& rotate) { rotate_ = rotate; }
+
+	/// @brief 位置を設定する
+	/// @param translate 
+	void SetTranslate(const Vector3& translate) { translate_ = translate; }
+
+
+private:
 
 	/// @brief 拡縮
 	Vector3 scale_ = Vector3(1.0f, 1.0f, 1.0f);

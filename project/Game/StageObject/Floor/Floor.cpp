@@ -30,10 +30,10 @@ void Floor::Initialize(const InitData& initData)
 	assert(initData.collision != nullptr);
 
 	// 位置
-	worldTransform_->translate_ = initData.position;
+	worldTransform_->SetTranslate(initData.position);
 
 	//　大きさ
-	worldTransform_->scale_ = initData.scale;
+	worldTransform_->SetScale(initData.scale);
 
 	// ワールドトランスフォームを更新する
 	worldTransform_->Update();
@@ -43,8 +43,8 @@ void Floor::Initialize(const InitData& initData)
 	{
 		collision_ = initData.collision;
 
-		collision_->param_->center = GetWorldPosition();
-		collision_->param_->radius = worldTransform_->scale_;
+		collision_->GetParam()->center = GetWorldPosition();
+		collision_->GetParam()->radius = worldTransform_->GetScale();
 	}
 }
 
@@ -56,8 +56,8 @@ void Floor::Update()
 
 	if (collision_)
 	{
-		collision_->param_->center = GetWorldPosition();
-		collision_->param_->radius = worldTransform_->scale_;
+		collision_->GetParam()->center = GetWorldPosition();
+		collision_->GetParam()->radius = worldTransform_->GetScale();
 	}
 }
 

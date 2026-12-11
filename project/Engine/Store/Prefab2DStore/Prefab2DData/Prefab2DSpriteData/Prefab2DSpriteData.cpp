@@ -97,7 +97,7 @@ void Engine::Prefab2DSpriteData::Initialize(VertexBufferResource<SpriteVertexDat
 void Engine::Prefab2DSpriteData::Update()
 {
 	// 終了したインスタンスを削除する
-	instanceTable_.remove_if([](std::unique_ptr<PrefabInstanceSprite>& instance) {if (instance->isDelete_) { return true; }return false; });
+	instanceTable_.remove_if([](std::unique_ptr<PrefabInstanceSprite>& instance) {if (instance->IsDelete()) { return true; }return false; });
 }
 
 /// @brief リセット

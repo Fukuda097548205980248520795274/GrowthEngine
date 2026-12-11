@@ -16,8 +16,8 @@ void TitleScene::Initialize()
 
 	// タイトルBGMを作成する
 	titleBgm_ = std::make_unique<Bgm>("TitleBGM", engine_->LoadAudio("./Assets/Sounds/bgm/title_bgm.mp3"));
-	titleBgm_->param_->volume = 0.0f;
-	titleBgm_->param_->enableLoop = true;
+	titleBgm_->GetParam()->volume = 0.0f;
+	titleBgm_->GetParam()->enableLoop = true;
 	titleBgm_->Play();
 
 	// ステージセレクトの背景スプライトを作成する
@@ -56,25 +56,25 @@ void TitleScene::Initialize()
 
 	// フェード用スプライトを作成する
 	fadeSprite_ = std::make_unique<Sprite>(engine_->LoadTexture("./Assets/Textures/white2x2.png"), "Fade");
-	fadeSprite_->param_->texture.anchor = Vector2(0.0f, 1.0f);
-	fadeSprite_->param_->screenAnchor = Engine::Render2D::ScreenAnchor::LeftBottom;
-	fadeSprite_->param_->transform.scale = Vector2(static_cast<float>(engine_->GetScreenWidth()), static_cast<float>(engine_->GetScreenHeight()));
-	fadeSprite_->param_->material.color = Vector4(0.0f, 0.0f, 0.0f, 1.0f);
+	fadeSprite_->GetParam()->texture.anchor = Vector2(0.0f, 1.0f);
+	fadeSprite_->GetParam()->screenAnchor = Engine::Render2D::ScreenAnchor::LeftBottom;
+	fadeSprite_->GetParam()->transform.scale = Vector2(static_cast<float>(engine_->GetScreenWidth()), static_cast<float>(engine_->GetScreenHeight()));
+	fadeSprite_->GetParam()->material.color = Vector4(0.0f, 0.0f, 0.0f, 1.0f);
 
 	// フェーズビューのスプライトを取得する
 	auto phaseView = uiEditor_->GetSprite("Phase_View");
-	phaseView->param_->material.color = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
+	phaseView->GetParam()->material.color = Vector4(1.0f, 1.0f, 1.0f, 0.0f);
 
 	auto mainMenuText = uiEditor_->GetSprite("mainMenu");
 	if (mainMenuText)
 	{
-		mainMenuText->param_->material.color.w = 0.0f;
+		mainMenuText->GetParam()->material.color.w = 0.0f;
 	}
 
 	auto stageSelectText = uiEditor_->GetSprite("stageSelect");
 	if (stageSelectText)
 	{
-		stageSelectText->param_->material.color.w = 0.0f;
+		stageSelectText->GetParam()->material.color.w = 0.0f;
 	}
 
 	// メインメニューのスプライトを取得する
@@ -86,10 +86,10 @@ void TitleScene::Initialize()
 	mainMenuSpriteBG_[static_cast<int>(MainMenuOption::QuitGame)] = uiEditor_->GetSprite("mainMenuBG_Quit");
 
 	// メインメニューのスプライトのアルファ値を初期化する
-	mainMenuSprite_[static_cast<int>(MainMenuOption::StartGame)]->param_->material.color.w = 0.0f;
-	mainMenuSprite_[static_cast<int>(MainMenuOption::QuitGame)]->param_->material.color.w = 0.0f;
-	mainMenuSpriteBG_[static_cast<int>(MainMenuOption::StartGame)]->param_->material.color.w = 0.0f;
-	mainMenuSpriteBG_[static_cast<int>(MainMenuOption::QuitGame)]->param_->material.color.w = 0.0f;
+	mainMenuSprite_[static_cast<int>(MainMenuOption::StartGame)]->GetParam()->material.color.w = 0.0f;
+	mainMenuSprite_[static_cast<int>(MainMenuOption::QuitGame)]->GetParam()->material.color.w = 0.0f;
+	mainMenuSpriteBG_[static_cast<int>(MainMenuOption::StartGame)]->GetParam()->material.color.w = 0.0f;
+	mainMenuSpriteBG_[static_cast<int>(MainMenuOption::QuitGame)]->GetParam()->material.color.w = 0.0f;
 
 	Sprite* stage1Text = uiEditor_->GetSprite("Stage1_Text");
 	Sprite* stage2Text = uiEditor_->GetSprite("Stage2_Text");
@@ -101,9 +101,9 @@ void TitleScene::Initialize()
 
 	for (auto& sprite : stageSelectOptionTextSprites_)
 	{
-		sprite->param_->material.color = Vector4(0.0f, 0.0f, 0.0f, 0.0f);
-		sprite->param_->transform.scale = Vector2(0.75f, 0.75f);
-		sprite->param_->transform.translate = kStageSelectOptionSpritePosition;
+		sprite->GetParam()->material.color = Vector4(0.0f, 0.0f, 0.0f, 0.0f);
+		sprite->GetParam()->transform.scale = Vector2(0.75f, 0.75f);
+		sprite->GetParam()->transform.translate = kStageSelectOptionSpritePosition;
 	}
 
 	// フェーズマネージャを作成する
@@ -182,7 +182,7 @@ void TitleScene::Update()
 		{
 			for (auto& sprite : stageSelectOptionSprites_)
 			{
-				sprite->isDelete_ = true;
+				sprite->SetIsDelete(true);
 			}
 
 			stageSelectOptionSprites_.clear();
@@ -191,9 +191,9 @@ void TitleScene::Update()
 			for (auto& sprite : stageSelectOptionSprites_)
 			{
 				sprite = stageSelectBGSprite_->CreateInstance();
-				sprite->param_.transform.scale = Vector2(0.75f, 0.75f);
-				sprite->param_.material.color.w = 0.0f;
-				sprite->param_.transform.translate = kStageSelectOptionSpritePosition;
+				sprite->GetParam()->transform.scale = Vector2(0.75f, 0.75f);
+				sprite->GetParam()->material.color.w = 0.0f;
+				sprite->GetParam()->transform.translate = kStageSelectOptionSpritePosition;
 			}
 		}
 	}

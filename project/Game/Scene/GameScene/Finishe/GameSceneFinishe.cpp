@@ -26,7 +26,7 @@ void GameScene::FinishPhaseUpdate()
 		if (playerHP_)playerHP_->Update();
 
 		// 太陽光をプレイヤーに追従させる
-		sunLight_->param_->position = player_->GetPosition() + Vector3(-5.0f, 10.0f, -5.0f);
+		sunLight_->GetParam()->position = player_->GetPosition() + Vector3(-5.0f, 10.0f, -5.0f);
 	}
 
 	navigationArrow_->Update();
@@ -49,7 +49,7 @@ void GameScene::FinishPhaseUpdate()
 				if (npcModel.get() == model)
 				{
 					// NPCモデルの更新を停止する
-					npcModel->param_->isUpdate = false;
+					npcModel->GetParam()->isUpdate = false;
 
 					npcModelPool_->Release(std::move(npcModel));
 					npcModels_.remove(npcModel);
@@ -65,7 +65,7 @@ void GameScene::FinishPhaseUpdate()
 				if (npcTrail.get() == trail)
 				{
 					// 更新を停止する
-					trail->param_->isUpdate_ = false;
+					trail->GetParam()->isUpdate_ = false;
 
 					npcTrailPool_->Release(std::move(npcTrail));
 					npcTrails_.remove(npcTrail);

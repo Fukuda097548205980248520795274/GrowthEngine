@@ -319,7 +319,7 @@ void ModelEditor::DrawInspectorWindow()
 			{
 				ImGui::Text("モデルタイプ: StaticModel");
 				auto staticModel = static_cast<Render3DStaticModel*>(selectedData.render3D.get());
-				auto param = staticModel->param_;
+				auto param = staticModel->GetParam();
 
 				CommonModelParamInspectorUI(param);
 			}
@@ -327,7 +327,7 @@ void ModelEditor::DrawInspectorWindow()
 			{
 				ImGui::Text("モデルタイプ: AnimationModel");
 				auto animationModel = static_cast<Render3DAnimationModel*>(selectedData.render3D.get());
-				auto param = animationModel->param_;
+				auto param = animationModel->GetParam();
 
 				CommonModelParamInspectorUI(param);
 
@@ -341,7 +341,7 @@ void ModelEditor::DrawInspectorWindow()
 			{
 				ImGui::Text("モデルタイプ: SkinningModel");
 				auto skinningModel = static_cast<Render3DSkinningModel*>(selectedData.render3D.get());
-				auto param = skinningModel->param_;
+				auto param = skinningModel->GetParam();
 
 				CommonModelParamInspectorUI(param);
 
@@ -355,7 +355,7 @@ void ModelEditor::DrawInspectorWindow()
 			{
 				ImGui::Text("モデルタイプ: UVSphere");
 				auto uvSphereModel = static_cast<Render3DUVSphere*>(selectedData.render3D.get());
-				auto param = uvSphereModel->param_;
+				auto param = uvSphereModel->GetParam();
 
 				BlenderInspectorUI(&param->blendMode);
 				DrawOptionInspectorUI(&param->draw.isDraw);
@@ -380,7 +380,7 @@ void ModelEditor::DrawInspectorWindow()
 			{
 				ImGui::Text("モデルタイプ: Ring");
 				auto ringModel = static_cast<Render3DRing*>(selectedData.render3D.get());
-				auto param = ringModel->param_;
+				auto param = ringModel->GetParam();
 
 				BlenderInspectorUI(&param->blendMode);
 				DrawOptionInspectorUI(&param->draw.isDraw);
@@ -438,7 +438,7 @@ void ModelEditor::DrawInspectorWindow()
 			{
 				ImGui::Text("モデルタイプ: Cylinder");
 				auto cylinderModel = static_cast<Render3DCylinder*>(selectedData.render3D.get());
-				auto param = cylinderModel->param_;
+				auto param = cylinderModel->GetParam();
 
 				BlenderInspectorUI(&param->blendMode);
 				DrawOptionInspectorUI(&param->draw.isDraw);
@@ -593,18 +593,19 @@ void ModelEditor::DrawAssetsWindow()
 			ImGui::SameLine();
 
 
-			static char newModelName[64] = "New Model";
-			static int newModelTypeIndex = 0; // モデルの種類のインデックス
-			static int newModelIndex = 0;
-			static int newAnimationIndex = 0;
-			static int newSkeletonIndex = 0;
+
+			static char sNewModelName[64] = "New Model";
+			static int sNewModelTypeIndex = 0; // モデルの種類のインデックス
+			static int sNewModelIndex = 0;
+			static int sNewAnimationIndex = 0;
+			static int sNewSkeletonIndex = 0;
 
 			// 新規モデル追加ボタン
 			if (ImGui::Button("新規モデル追加"))
 			{
 				// ポップアップを開く前に初期値をセット
-				strcpy_s(newModelName, "New Model");
-				newModelIndex = 0;
+				strcpy_s(sNewModelName, "New Model");
+				sNewModelIndex = 0;
 				ImGui::OpenPopup("新規モデル作成");
 			}
 
@@ -612,16 +613,16 @@ void ModelEditor::DrawAssetsWindow()
 			if (ImGui::BeginPopupModal("新規モデル作成", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 			{
 				// 名前の入力
-				ImGui::InputText("名前", newModelName, IM_ARRAYSIZE(newModelName));
+				ImGui::InputText("名前", sNewModelName, IM_ARRAYSIZE(sNewModelName));
 
 				// モデルの選択
 				const char* modelTypes[] = { "None", "StaticModel", "AnimationModel", "SkinningModel", "UVSphere", "Ring", "Cylinder" };
-				ImGui::Combo("モデルの種類", &newModelTypeIndex, modelTypes, IM_ARRAYSIZE(modelTypes));
+				ImGui::Combo("モデルの種類", &sNewModelTypeIndex, modelTypes, IM_ARRAYSIZE(modelTypes));
 
 				// モデルの種類が StaticModel, AnimationModel, SkinningModel の場合のみ、モデルの選択コンボボックスを表示
-				if (newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::StaticModel) ||
-					newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::AnimationModel) ||
-					newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::SkinningModel))
+				if (sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::StaticModel) ||
+					sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::AnimationModel) ||
+					sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::SkinningModel))
 				{
 					// モデルの選択コンボボックス
 					if (!modelNames_.empty())
@@ -631,7 +632,7 @@ void ModelEditor::DrawAssetsWindow()
 						{
 							items.push_back(name.c_str());
 						}
-						ImGui::Combo("モデル", &newModelIndex, items.data(), static_cast<int>(items.size()));
+						ImGui::Combo("モデル", &sNewModelIndex, items.data(), static_cast<int>(items.size()));
 					} else
 					{
 						ImGui::TextDisabled("※モデルが見つかりません");
@@ -639,8 +640,8 @@ void ModelEditor::DrawAssetsWindow()
 				}
 
 				// モデルの種類が AnimationModel, SkinningModel の場合のみ、アニメーションの選択コンボボックスを表示
-				if (newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::AnimationModel) ||
-					newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::SkinningModel))
+				if (sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::AnimationModel) ||
+					sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::SkinningModel))
 				{
 					// モデルの選択コンボボックス
 					if (!animationNames_.empty())
@@ -650,7 +651,7 @@ void ModelEditor::DrawAssetsWindow()
 						{
 							items.push_back(name.c_str());
 						}
-						ImGui::Combo("アニメーション", &newAnimationIndex, items.data(), static_cast<int>(items.size()));
+						ImGui::Combo("アニメーション", &sNewAnimationIndex, items.data(), static_cast<int>(items.size()));
 					} else
 					{
 						ImGui::TextDisabled("※アニメーションが見つかりません");
@@ -658,7 +659,7 @@ void ModelEditor::DrawAssetsWindow()
 				}
 
 				// モデルの種類が SkinningModel の場合のみ、スケルトンの選択コンボボックスを表示
-				if (newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::SkinningModel))
+				if (sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::SkinningModel))
 				{
 					// モデルの選択コンボボックス
 					if (!skeletonNames_.empty())
@@ -668,7 +669,7 @@ void ModelEditor::DrawAssetsWindow()
 						{
 							items.push_back(name.c_str());
 						}
-						ImGui::Combo("スケルトン", &newSkeletonIndex, items.data(), static_cast<int>(items.size()));
+						ImGui::Combo("スケルトン", &sNewSkeletonIndex, items.data(), static_cast<int>(items.size()));
 					} else
 					{
 						ImGui::TextDisabled("※スケルトンが見つかりません");
@@ -678,20 +679,20 @@ void ModelEditor::DrawAssetsWindow()
 				ImGui::Separator();
 
 				// 作成ボタン
-				if (newModelTypeIndex != static_cast<int>(Engine::Render3D::Type::None) && ImGui::Button("作成", ImVec2(120, 0)))
+				if (sNewModelTypeIndex != static_cast<int>(Engine::Render3D::Type::None) && ImGui::Button("作成", ImVec2(120, 0)))
 				{
 					SaveHistoryState();
 
 					ModelElementData newData;
-					newData.modelName = GetUniqueName(newModelName);
+					newData.modelName = GetUniqueName(sNewModelName);
 
 					// 選択されたモデルの名前から、ディレクトリとファイル名を特定してハンドルを取得
-					if (!modelNames_.empty() && newModelIndex >= 0 && newModelIndex < modelNames_.size())
+					if (!modelNames_.empty() && sNewModelIndex >= 0 && sNewModelIndex < modelNames_.size())
 					{
-						if (newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::StaticModel))
+						if (sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::StaticModel))
 						{
 							ModelHandle hModel = 0;
-							std::string selectedModelFile = modelNames_[newModelIndex];
+							std::string selectedModelFile = modelNames_[sNewModelIndex];
 
 							// モデルのハンドルを取得
 							for (auto it = loadedModels_.begin(); it != loadedModels_.end(); ++it)
@@ -708,12 +709,12 @@ void ModelEditor::DrawAssetsWindow()
 							newData.type = Engine::Render3D::Type::StaticModel;
 							newData.render3D = std::make_unique<Render3DStaticModel>(hModel, newData.modelName);
 						}
-						else if (newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::AnimationModel))
+						else if (sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::AnimationModel))
 						{
 							ModelHandle hModel = 0;
 							AnimationHandle hAnimation = 0;
-							std::string selectedModelFile = modelNames_[newModelIndex];
-							std::string selectedAnimationFile = modelNames_[newAnimationIndex];
+							std::string selectedModelFile = modelNames_[sNewModelIndex];
+							std::string selectedAnimationFile = modelNames_[sNewAnimationIndex];
 
 							// モデルのハンドルを取得
 							for (auto it = loadedModels_.begin(); it != loadedModels_.end(); ++it)
@@ -742,14 +743,14 @@ void ModelEditor::DrawAssetsWindow()
 							newData.type = Engine::Render3D::Type::AnimationModel;
 							newData.render3D = std::make_unique<Render3DAnimationModel>(hModel, hAnimation, newData.modelName);
 						}
-						else if (newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::SkinningModel))
+						else if (sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::SkinningModel))
 						{
 							ModelHandle hModel = 0;
 							AnimationHandle hAnimation = 0;
 							SkeletonHandle hSkeleton = 0;
-							std::string selectedModelFile = modelNames_[newModelIndex];
-							std::string selectedAnimationFile = modelNames_[newAnimationIndex];
-							std::string selectedSkeletonFile = modelNames_[newSkeletonIndex];
+							std::string selectedModelFile = modelNames_[sNewModelIndex];
+							std::string selectedAnimationFile = modelNames_[sNewAnimationIndex];
+							std::string selectedSkeletonFile = modelNames_[sNewSkeletonIndex];
 
 							// モデルのハンドルを取得
 							for (auto it = loadedModels_.begin(); it != loadedModels_.end(); ++it)
@@ -793,15 +794,15 @@ void ModelEditor::DrawAssetsWindow()
 					}
 
 					// モデルの種類が UVSphere, Ring, Cylinder の場合は、特定のハンドルは不要
-					if (newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::UVSphere))
+					if (sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::UVSphere))
 					{
 						newData.type = Engine::Render3D::Type::UVSphere;
 						newData.render3D = std::make_unique<Render3DUVSphere>(newData.modelName);
-					} else if (newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::Ring))
+					} else if (sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::Ring))
 					{
 						newData.type = Engine::Render3D::Type::Ring;
 						newData.render3D = std::make_unique<Render3DRing>(newData.modelName);
-					} else if (newModelTypeIndex == static_cast<int>(Engine::Render3D::Type::Cylinder))
+					} else if (sNewModelTypeIndex == static_cast<int>(Engine::Render3D::Type::Cylinder))
 					{
 						newData.type = Engine::Render3D::Type::Cylinder;
 						newData.render3D = std::make_unique<Render3DCylinder>(newData.modelName);

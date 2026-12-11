@@ -3,7 +3,7 @@
 #include "StageEditor/StageEditorHistory/StageEditorHistory.h"
 
 // 静的メンバの定義
-bool Entity::updateEnabled_ = false;
+bool Entity::sUpdateEnabled_ = false;
 
 /// @brief コンストラクタ 位置を指定して生成する
 /// @param position 
@@ -16,7 +16,7 @@ Entity::Entity()
 /// @brief 更新処理
 void Entity::Update()
 {
-	if (!updateEnabled_)return;
+	if (!sUpdateEnabled_)return;
 
 	// ワールドトランスフォームの更新
 	worldTransform_->Update();

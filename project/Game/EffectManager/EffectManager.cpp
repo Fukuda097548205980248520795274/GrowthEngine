@@ -22,17 +22,17 @@ void EffectManager::Initialize()
 {
 	// ガードエフェクトのモデルを生成
 	guardEffectModel_ = std::make_unique<PrefabBaseTube>(engine_->LoadTexture("./Assets/Textures/white2x2.png"), 100, "guardEffect");
-	guardEffectModel_->param_->blendMode = BlendMode::kNormal;
-	guardEffectModel_->param_->material.enableLighting = false;
-	guardEffectModel_->param_->material.enableShadow = false;
-	guardEffectModel_->param_->material.drawShadowMap = false;
+	guardEffectModel_->GetParam()->blendMode = BlendMode::kNormal;
+	guardEffectModel_->GetParam()->material.enableLighting = false;
+	guardEffectModel_->GetParam()->material.enableShadow = false;
+	guardEffectModel_->GetParam()->material.drawShadowMap = false;
 
 	// 弾きエフェクトのモデルを生成
 	repelEffectModel_ = std::make_unique<PrefabBaseTube>(engine_->LoadTexture("./Assets/Textures/gradation.png"), 100, "repelEffect");
-	repelEffectModel_->param_->blendMode = BlendMode::kAdd;
-	repelEffectModel_->param_->material.enableLighting = false;
-	repelEffectModel_->param_->material.enableShadow = false;
-	repelEffectModel_->param_->material.drawShadowMap = false;
+	repelEffectModel_->GetParam()->blendMode = BlendMode::kAdd;
+	repelEffectModel_->GetParam()->material.enableLighting = false;
+	repelEffectModel_->GetParam()->material.enableShadow = false;
+	repelEffectModel_->GetParam()->material.drawShadowMap = false;
 
 	// スパークパーティクル000を生成
 	spark000_ = std::make_unique<Particle3D>("spark_000", 1000, 10, engine_->LoadModel("./Assets/Models/particle", "particle.obj"));
@@ -215,7 +215,7 @@ void EffectManager::CreateRepelEffect(const Vector3& position)
 void EffectManager::EmitSpark000(const Vector3& position)
 {
 	Emitter3D emitter("spark_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -224,12 +224,12 @@ void EffectManager::EmitSpark000(const Vector3& position)
 /// @param rotate 
 void EffectManager::Impact000(const Vector3& position, const Vector3& rotate)
 {
-	impact000_->param_->rotate.axis = Vector3(0.0f, 1.0f, 0.0f);
-	impact000_->param_->rotate.start = -rotate.y;
-	impact000_->param_->rotate.end = -rotate.y;
+	impact000_->GetParam()->rotate.axis = Vector3(0.0f, 1.0f, 0.0f);
+	impact000_->GetParam()->rotate.start = -rotate.y;
+	impact000_->GetParam()->rotate.end = -rotate.y;
 
 	Emitter3D emitter("impact_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -238,7 +238,7 @@ void EffectManager::Impact000(const Vector3& position, const Vector3& rotate)
 void EffectManager::Impact001(const Vector3& position)
 {
 	Emitter3D emitter("impact_001");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -247,7 +247,7 @@ void EffectManager::Impact001(const Vector3& position)
 void EffectManager::Impact002(const Vector3& position)
 {
 	Emitter3D emitter("impact_002");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -256,7 +256,7 @@ void EffectManager::Impact002(const Vector3& position)
 void EffectManager::Impact003(const Vector3& position)
 {
 	Emitter3D emitter("impact_003");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -265,7 +265,7 @@ void EffectManager::Impact003(const Vector3& position)
 void EffectManager::Impact004(const Vector3& position)
 {
 	Emitter3D emitter("impact_004");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -274,7 +274,7 @@ void EffectManager::Impact004(const Vector3& position)
 void EffectManager::Impact005(const Vector3& position)
 {
 	Emitter3D emitter("impact_005");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -283,7 +283,7 @@ void EffectManager::Impact005(const Vector3& position)
 void EffectManager::ImpactDrop000(const Vector3& position)
 {
 	Emitter3D emitter("impactDrop_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -292,7 +292,7 @@ void EffectManager::ImpactDrop000(const Vector3& position)
 void EffectManager::ImpactSmoke000(const Vector3& position)
 {
 	Emitter3D emitter("impactSmoke_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -301,7 +301,7 @@ void EffectManager::ImpactSmoke000(const Vector3& position)
 void EffectManager::ImpactSmoke001(const Vector3& position)
 {
 	Emitter3D emitter("impactSmoke_001");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -310,7 +310,7 @@ void EffectManager::ImpactSmoke001(const Vector3& position)
 void EffectManager::BlownSmoke000(const Vector3& position)
 {
 	Emitter3D emitter("blownSmoke_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -319,7 +319,7 @@ void EffectManager::BlownSmoke000(const Vector3& position)
 void EffectManager::ImpactGround000(const Vector3& position)
 {
 	Emitter3D emitter("impactGround_000");
-	emitter.param_->position = position + Vector3(0.0f, -0.0f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, -0.0f, 0.0f);
 	emitter.Emit();
 }
 
@@ -328,7 +328,7 @@ void EffectManager::ImpactGround000(const Vector3& position)
 void EffectManager::ImpactGround001(const Vector3& position)
 {
 	Emitter3D emitter("impactGround_001");
-	emitter.param_->position = position + Vector3(0.0f, -0.25f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, -0.25f, 0.0f);
 	emitter.Emit();
 }
 
@@ -337,7 +337,7 @@ void EffectManager::ImpactGround001(const Vector3& position)
 void EffectManager::ImpactGround002(const Vector3& position)
 {
 	Emitter3D emitter("impactGround_002");
-	emitter.param_->position = position + Vector3(0.0f, -0.0f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, -0.0f, 0.0f);
 	emitter.Emit();
 }
 
@@ -346,7 +346,7 @@ void EffectManager::ImpactGround002(const Vector3& position)
 void EffectManager::ImpactGround003(const Vector3& position)
 {
 	Emitter3D emitter("impactGround_003");
-	emitter.param_->position = position + Vector3(0.0f, -0.0f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, -0.0f, 0.0f);
 	emitter.Emit();
 }
 
@@ -355,7 +355,7 @@ void EffectManager::ImpactGround003(const Vector3& position)
 void EffectManager::ImpactGround004(const Vector3& position)
 {
 	Emitter3D emitter("impactGround_004");
-	emitter.param_->position = position + Vector3(0.0f, -0.0f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, -0.0f, 0.0f);
 	emitter.Emit();
 }
 
@@ -364,7 +364,7 @@ void EffectManager::ImpactGround004(const Vector3& position)
 void EffectManager::ImpactGround005(const Vector3& position)
 {
 	Emitter3D emitter("impactGround_005");
-	emitter.param_->position = position + Vector3(0.0f, -0.3f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, -0.3f, 0.0f);
 	emitter.Emit();
 }
 
@@ -373,7 +373,7 @@ void EffectManager::ImpactGround005(const Vector3& position)
 void EffectManager::ImpactGround006(const Vector3& position)
 {
 	Emitter3D emitter("impactGround_006");
-	emitter.param_->position = position + Vector3(0.0f, -0.4f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, -0.4f, 0.0f);
 	emitter.Emit();
 }
 
@@ -382,7 +382,7 @@ void EffectManager::ImpactGround006(const Vector3& position)
 void EffectManager::TelegraphEffect000(const Vector3& position)
 {
 	Emitter3D emitter("telegraphEffect_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -391,7 +391,7 @@ void EffectManager::TelegraphEffect000(const Vector3& position)
 void EffectManager::DashSmoke000(const Vector3& position)
 {
 	Emitter3D emitter("dashSmoke_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -400,7 +400,7 @@ void EffectManager::DashSmoke000(const Vector3& position)
 void EffectManager::GrabImpact000(const Vector3& position)
 {
 	Emitter3D emitter("grabImpact_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -409,7 +409,7 @@ void EffectManager::GrabImpact000(const Vector3& position)
 void EffectManager::AttackImpact000(const Vector3& position)
 {
 	Emitter3D emitter("attackImpact_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -418,7 +418,7 @@ void EffectManager::AttackImpact000(const Vector3& position)
 void EffectManager::RageImpact000(const Vector3& position)
 {
 	Emitter3D emitter("rageImpact_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -427,7 +427,7 @@ void EffectManager::RageImpact000(const Vector3& position)
 void EffectManager::RageImpact001(const Vector3& position)
 {
 	Emitter3D emitter("rageImpact_001");
-	emitter.param_->position = position + Vector3(0.0f, 0.8f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, 0.8f, 0.0f);
 	emitter.Emit();
 }
 
@@ -436,7 +436,7 @@ void EffectManager::RageImpact001(const Vector3& position)
 void EffectManager::RageImpact002(const Vector3& position)
 {
 	Emitter3D emitter("rageImpact_002");
-	emitter.param_->position = position + Vector3(0.0f, 0.3f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, 0.3f, 0.0f);
 	emitter.Emit();
 }
 
@@ -445,7 +445,7 @@ void EffectManager::RageImpact002(const Vector3& position)
 void EffectManager::RageImpact003(const Vector3& position)
 {
 	Emitter3D emitter("rageImpact_003");
-	emitter.param_->position = position + Vector3(0.0f, 0.3f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, 0.3f, 0.0f);
 	emitter.Emit();
 }
 
@@ -454,7 +454,7 @@ void EffectManager::RageImpact003(const Vector3& position)
 void EffectManager::RageImpact004(const Vector3& position)
 {
 	Emitter3D emitter("rageImpact_004");
-	emitter.param_->position = position + Vector3(0.0f, 0.3f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, 0.3f, 0.0f);
 	emitter.Emit();
 }
 
@@ -463,7 +463,7 @@ void EffectManager::RageImpact004(const Vector3& position)
 void EffectManager::RageImpact005(const Vector3& position)
 {
 	Emitter3D emitter("rageImpact_005");
-	emitter.param_->position = position + Vector3(0.0f, 0.3f, 0.0f);
+	emitter.GetParam()->position = position + Vector3(0.0f, 0.3f, 0.0f);
 	emitter.Emit();
 }
 
@@ -472,7 +472,7 @@ void EffectManager::RageImpact005(const Vector3& position)
 void EffectManager::WeaponBreak000(const Vector3& position)
 {
 	Emitter3D emitter("weaponBreak_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -481,7 +481,7 @@ void EffectManager::WeaponBreak000(const Vector3& position)
 void EffectManager::GuardBreakImpact000(const Vector3& position)
 {
 	Emitter3D emitter("guardBreakImpact_000");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }
 
@@ -490,6 +490,6 @@ void EffectManager::GuardBreakImpact000(const Vector3& position)
 void EffectManager::GuardBreakImpact001(const Vector3& position)
 {
 	Emitter3D emitter("guardBreakImpact_001");
-	emitter.param_->position = position;
+	emitter.GetParam()->position = position;
 	emitter.Emit();
 }

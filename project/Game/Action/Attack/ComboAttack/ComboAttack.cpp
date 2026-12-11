@@ -258,7 +258,7 @@ void ComboAttack::Update()
 			if (state.def.jointType == JointType::Weapon)
 			{
 				// 武器の当たり判定は、武器の位置とサイズを使用する
-				sphere->param_->center = owner_->GetWeapon()->GetWorldPosition();
+				sphere->GetParam()->center = owner_->GetWeapon()->GetWorldPosition();
 
 				bonePosition = owner_->GetWeapon()->GetWorldPosition();
 			}
@@ -268,13 +268,13 @@ void ComboAttack::Update()
 				bonePosition = owner_->GetBonePosition(state.def.jointType);
 
 				// その他の当たり判定は、攻撃者の指定されたボーンの位置を使用する
-				sphere->param_->center = bonePosition;
+				sphere->GetParam()->center = bonePosition;
 			}
 
 			// 攻撃のエフェクトを再生する
 			EffectManager::GetInstance()->AttackImpact000(bonePosition);
 
-			sphere->param_->radius = state.def.radius;
+			sphere->GetParam()->radius = state.def.radius;
 
 
 			// 当たり判定がヒットしているかどうかをチェックするためのラムダ関数を定義する
@@ -286,10 +286,10 @@ void ComboAttack::Update()
 					auto s2 = static_cast<Collision3DInstanceSphere*>(hurtbox);
 
 					// 中心点同士の距離を求める
-					Vector3 diff = s1->param_->center - s2->param_->center;
+					Vector3 diff = s1->GetParam()->center - s2->GetParam()->center;
 
 					// 距離が、2つの球の半径の合計値以下なら当たっている
-					return diff.Length() <= (s1->param_->radius + s2->param_->radius);
+					return diff.Length() <= (s1->GetParam()->radius + s2->GetParam()->radius);
 				};
 
 			// ターゲットのリストを取得する
@@ -337,7 +337,7 @@ void ComboAttack::Update()
 					knockBackDirection = knockBackDirection.Normalize();
 
 					// 当たり判定の中心点を取得する
-					Vector3 hitPosition = static_cast<Collision3DInstanceSphere*>(state.hitbox.collider_)->param_->center;
+					Vector3 hitPosition = static_cast<Collision3DInstanceSphere*>(state.hitbox.collider_)->GetParam()->center;
 
 					// 攻撃者が武器を持っている場合は、武器のポインタを取得する
 					Weapon* weapon = nullptr;

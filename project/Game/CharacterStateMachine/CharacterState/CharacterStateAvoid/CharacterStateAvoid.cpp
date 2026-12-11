@@ -81,7 +81,7 @@ void CharacterStateAvoid::Update(float dt)
 
 	if (worldTransform)
 	{
-		worldTransform->translate_ += avoidDirection_ * (distance_ * deltaT);
+		worldTransform->SetTranslate(worldTransform->GetTranslate() + avoidDirection_ * (distance_ * deltaT));
 	}
 
 	// 到達したら回避フラグを下ろす

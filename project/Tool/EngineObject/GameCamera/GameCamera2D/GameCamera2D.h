@@ -12,11 +12,15 @@ public:
 	/// @brief カメラを切り替える
 	void Switch() override;
 
-	/// @brief パラメータ
-	Engine::Camera2DData::Param* param_ = nullptr;
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Camera2DData::Param* GetParam()const { return param_; }
 
 
 private:
+
+	/// @brief パラメータ
+	Engine::Camera2DData::Param* param_ = nullptr;
 
 	// カメラハンドル
 	Camera2DHandle hCamera_ = 0;

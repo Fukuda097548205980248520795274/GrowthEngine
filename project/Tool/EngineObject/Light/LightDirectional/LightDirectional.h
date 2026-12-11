@@ -13,6 +13,12 @@ public:
 	/// @param name 
 	LightDirectional(const std::string& name);
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Light::DirectionalLightParam* GetParam()const { return param_; }
+
+
+private:
 
 	/// @brief パラメータ
 	Engine::Light::DirectionalLightParam* param_{};

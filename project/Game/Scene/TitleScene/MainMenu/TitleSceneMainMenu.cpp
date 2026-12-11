@@ -20,7 +20,7 @@ void TitleScene::MainMenuInitialize()
 	// メインメニューのスプライトの拡縮を初期化
 	for (int i = 0; i < static_cast<int>(MainMenuOption::MaxOption); ++i)
 	{
-		mainMenuSpriteBG_[i]->param_->transform.scale = Vector2(0.75f, 0.75f);
+		mainMenuSpriteBG_[i]->GetParam()->transform.scale = Vector2(0.75f, 0.75f);
 	}
 }
 
@@ -170,10 +170,10 @@ void TitleScene::UpdateMainMenuOptionSprite()
 	if (!isQuitExecuted_ || !isBackToTitle_ || !isMainMenuOptionExecuted_)
 	{
 		auto phaseView = uiEditor_->GetSprite("Phase_View");
-		phaseView->param_->material.color.w = Lerp(phaseView->param_->material.color.w, 1.0f, 0.3f);
+		phaseView->GetParam()->material.color.w = Lerp(phaseView->GetParam()->material.color.w, 1.0f, 0.3f);
 
 		auto mainMenuText = uiEditor_->GetSprite("mainMenu");
-		mainMenuText->param_->material.color.w = Lerp(mainMenuText->param_->material.color.w, 1.0f, 0.3f);
+		mainMenuText->GetParam()->material.color.w = Lerp(mainMenuText->GetParam()->material.color.w, 1.0f, 0.3f);
 	}
 
 	if (isMainMenuOptionExecuted_)
@@ -186,21 +186,21 @@ void TitleScene::UpdateMainMenuOptionSprite()
 		{
 			if (i == static_cast<int>(mainManuOption_))
 			{
-				mainMenuSpriteBG_[i]->param_->material.color.w = Lerp(1.0f, 0.0f, easing);
-				mainMenuSpriteBG_[i]->param_->transform.scale = Lerp(Vector2(0.75f, 0.75f), Vector2(1.5f, 1.5f), easing);
-				mainMenuSprite_[i]->param_->material.color = Lerp(mainMenuSprite_[i]->param_->material.color, Vector4(0.0f, 0.0f, 0.0f, 0.0f), easing);
+				mainMenuSpriteBG_[i]->GetParam()->material.color.w = Lerp(1.0f, 0.0f, easing);
+				mainMenuSpriteBG_[i]->GetParam()->transform.scale = Lerp(Vector2(0.75f, 0.75f), Vector2(1.5f, 1.5f), easing);
+				mainMenuSprite_[i]->GetParam()->material.color = Lerp(mainMenuSprite_[i]->GetParam()->material.color, Vector4(0.0f, 0.0f, 0.0f, 0.0f), easing);
 			}
 			else
 			{
-				mainMenuSpriteBG_[i]->param_->material.color.w = Lerp(mainMenuSpriteBG_[i]->param_->material.color.w, 0.0f, t);
-				mainMenuSprite_[i]->param_->material.color = Lerp(mainMenuSprite_[i]->param_->material.color, Vector4(1.0f, 1.0f, 1.0f, 0.0f), t);
+				mainMenuSpriteBG_[i]->GetParam()->material.color.w = Lerp(mainMenuSpriteBG_[i]->GetParam()->material.color.w, 0.0f, t);
+				mainMenuSprite_[i]->GetParam()->material.color = Lerp(mainMenuSprite_[i]->GetParam()->material.color, Vector4(1.0f, 1.0f, 1.0f, 0.0f), t);
 			}
 		}
 
 		auto mainMenuText = uiEditor_->GetSprite("mainMenu");
 		if (mainMenuText)
 		{
-			mainMenuText->param_->material.color.w = Lerp(1.0f, 0.0f, t);
+			mainMenuText->GetParam()->material.color.w = Lerp(1.0f, 0.0f, t);
 		}
 	}
 	else if (isBackToTitle_)
@@ -211,32 +211,32 @@ void TitleScene::UpdateMainMenuOptionSprite()
 		// メインメニューのスプライトのアルファ値を更新
 		for (int i = 0; i < static_cast<int>(MainMenuOption::MaxOption); ++i)
 		{
-			mainMenuSpriteBG_[i]->param_->material.color.w = Lerp(mainMenuSpriteBG_[i]->param_->material.color.w, 0.0f, t);
-			mainMenuSprite_[i]->param_->material.color = Lerp(mainMenuSprite_[i]->param_->material.color, Vector4(1.0f, 1.0f, 1.0f, 0.0f), t);
+			mainMenuSpriteBG_[i]->GetParam()->material.color.w = Lerp(mainMenuSpriteBG_[i]->GetParam()->material.color.w, 0.0f, t);
+			mainMenuSprite_[i]->GetParam()->material.color = Lerp(mainMenuSprite_[i]->GetParam()->material.color, Vector4(1.0f, 1.0f, 1.0f, 0.0f), t);
 		}
 
 		// タイトルバーのスプライトのアルファ値を更新
 		auto pushAnyButtonBG = uiEditor_->GetSprite("pushAnyButton_BG");
-		pushAnyButtonBG->param_->material.color.w = t;
+		pushAnyButtonBG->GetParam()->material.color.w = t;
 
 		// タイトルのスプライトのアルファ値を更新
 		auto pushAnyButton = uiEditor_->GetSprite("pushAnyButton");
-		pushAnyButton->param_->material.color.w = t;
+		pushAnyButton->GetParam()->material.color.w = t;
 
 		// タイトルロゴのスプライトのアルファ値を更新
 		auto titleLogo = uiEditor_->GetSprite("TitleLogo");
-		titleLogo->param_->material.color.w = t;
+		titleLogo->GetParam()->material.color.w = t;
 
 		auto mainMenuText = uiEditor_->GetSprite("mainMenu");
 		if (mainMenuText)
 		{
-			mainMenuText->param_->material.color.w = Lerp(1.0f, 0.0f, t);
+			mainMenuText->GetParam()->material.color.w = Lerp(1.0f, 0.0f, t);
 		}
 
 		auto phaseView = uiEditor_->GetSprite("Phase_View");
 		if (phaseView)
 		{
-			phaseView->param_->material.color.w = Lerp(1.0f, 0.0f, t);
+			phaseView->GetParam()->material.color.w = Lerp(1.0f, 0.0f, t);
 		}
 	}
 	else
@@ -245,13 +245,13 @@ void TitleScene::UpdateMainMenuOptionSprite()
 		{
 			if (i == static_cast<int>(mainManuOption_))
 			{
-				mainMenuSpriteBG_[i]->param_->material.color.w = Lerp(mainMenuSpriteBG_[i]->param_->material.color.w, alpha, 0.3f);
-				mainMenuSprite_[i]->param_->material.color = Lerp(mainMenuSprite_[i]->param_->material.color, Vector4(0.0f, 0.0f, 0.0f, 1.0f), 0.3f);
+				mainMenuSpriteBG_[i]->GetParam()->material.color.w = Lerp(mainMenuSpriteBG_[i]->GetParam()->material.color.w, alpha, 0.3f);
+				mainMenuSprite_[i]->GetParam()->material.color = Lerp(mainMenuSprite_[i]->GetParam()->material.color, Vector4(0.0f, 0.0f, 0.0f, 1.0f), 0.3f);
 			}
 			else
 			{
-				mainMenuSpriteBG_[i]->param_->material.color.w = Lerp(mainMenuSpriteBG_[i]->param_->material.color.w, 0.0f, 0.3f);
-				mainMenuSprite_[i]->param_->material.color = Lerp(mainMenuSprite_[i]->param_->material.color, Vector4(1.0f, 1.0f, 1.0f, 1.0f), 0.3f);
+				mainMenuSpriteBG_[i]->GetParam()->material.color.w = Lerp(mainMenuSpriteBG_[i]->GetParam()->material.color.w, 0.0f, 0.3f);
+				mainMenuSprite_[i]->GetParam()->material.color = Lerp(mainMenuSprite_[i]->GetParam()->material.color, Vector4(1.0f, 1.0f, 1.0f, 1.0f), 0.3f);
 			}
 		}
 	}
@@ -264,7 +264,7 @@ void TitleScene::UpdateMainMenuOptionSprite()
 		auto phaseView = uiEditor_->GetSprite("Phase_View");
 		if (phaseView)
 		{
-			phaseView->param_->material.color.w = Lerp(1.0f, 0.0f, t);
+			phaseView->GetParam()->material.color.w = Lerp(1.0f, 0.0f, t);
 		}
 	}
 }

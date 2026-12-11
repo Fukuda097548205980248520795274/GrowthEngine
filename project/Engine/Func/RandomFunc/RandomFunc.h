@@ -14,20 +14,22 @@ T GetRandomRange(T min, T max)
 		max = min;
 	}
 
-	static std::random_device generator;
-	static std::mt19937 randomEngine(generator());
+	static std::random_device sGenerator;
+	static std::mt19937 sRandomEngine(sGenerator());
 
 	// int型
 	if constexpr (std::is_integral_v<T>)
 	{
 		std::uniform_int_distribution<T> dist(min, max);
-		return dist(randomEngine);
-	} else if constexpr (std::is_floating_point_v<T>)
+		return dist(sRandomEngine);
+	} 
+	else if constexpr (std::is_floating_point_v<T>)
 	{
 		// float double 型
 		std::uniform_real_distribution<T> dist(min, max);
-		return dist(randomEngine);
-	} else
+		return dist(sRandomEngine);
+	} 
+	else
 	{
 		// それ以外はエラー
 		static_assert(false, "Unsupported type for random range");

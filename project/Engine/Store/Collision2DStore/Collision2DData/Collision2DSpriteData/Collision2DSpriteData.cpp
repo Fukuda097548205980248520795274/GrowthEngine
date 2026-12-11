@@ -37,13 +37,13 @@ void Engine::Collision2DSpriteData::DebugDrawLine()
 	{
 		Collision2DInstanceSprite* spriteInstance = static_cast<Collision2DInstanceSprite*>(instance.get());
 
-		Vector2 leftTop = spriteInstance->param_->center - spriteInstance->param_->radius;
-		Vector2 rightBottom = spriteInstance->param_->center + spriteInstance->param_->radius;
+		Vector2 leftTop = spriteInstance->GetParam()->center - spriteInstance->GetParam()->radius;
+		Vector2 rightBottom = spriteInstance->GetParam()->center + spriteInstance->GetParam()->radius;
 		Vector2 rightTop = Vector2(rightBottom.x, leftTop.y);
 		Vector2 leftBottom = Vector2(leftTop.x, rightBottom.y);
 
 		Vector4 color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-		if (spriteInstance->isCollision_)
+		if (spriteInstance->IsCollision())
 			color = Vector4(1.0f, 0.0f, 0.0f, 1.0f);
 
 

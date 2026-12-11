@@ -34,10 +34,10 @@
 #include "CharacterStateMachine/CharacterState/CharacterStateBlownFalling/CharacterStateBlownFalling.h"
 
 // 静的メンバの定義
-std::vector<Character*> Character::characters_{};
-bool Character::isCutsceneActive_ = false;
-bool Character::isGameFinished_ = false;
-bool Character::isGameIntro_ = false;
+std::vector<Character*> Character::sCharacters_{};
+bool Character::sIsCutsceneActive_ = false;
+bool Character::sIsGameFinished_ = false;
+bool Character::sIsGameIntro_ = false;
 
 /// @brief 
 /// @param position 
@@ -85,7 +85,7 @@ Character::~Character()
 void Character::Update()
 {
 	// 更新が無効なら何もしない
-	if (!updateEnabled_ || Character::IsCutsceneActive())
+	if (!sUpdateEnabled_ || Character::IsCutsceneActive())
 	{
 		worldTransform_->Update();
 		return;
@@ -177,7 +177,7 @@ void Character::Update()
 			Entity::Update();
 
 			// シェイクの更新
-			if (model_)model_->param_->modelTransform.translate = shake_->GetShakeOffset();
+			if (model_)model_->GetParam()->modelTransform.translate = shake_->GetShakeOffset();
 			shake_->Update(kDt);
 
 			// 体力HUDの位置を更新する
@@ -377,8 +377,8 @@ bool Character::OnDamage(int damage, DamageReaction damageReaction, float knockb
 
 				// ガードエフェクト
 				effectManager_->ImpactDrop000(*hitPosition);
-				if (attacker)effectManager_->Impact000(*hitPosition, attacker->GetWorldTransform()->rotate_);
-				effectManager_->CreateGuardEffect(hitPosition.value(), worldTransform_->rotate_);
+				if (attacker)effectManager_->Impact000(*hitPosition, attacker->GetWorldTransform()->GetRotate());
+				effectManager_->CreateGuardEffect(hitPosition.value(), worldTransform_->GetRotate());
 				effectManager_->ImpactSmoke000(*hitPosition);
 				effectManager_->ImpactSmoke001(*hitPosition);
 
@@ -416,7 +416,7 @@ bool Character::OnDamage(int damage, DamageReaction damageReaction, float knockb
 		effectManager_->ImpactDrop000(*hitPosition);
 		effectManager_->ImpactSmoke000(*hitPosition);
 		effectManager_->ImpactSmoke001(*hitPosition);
-		if (attacker)effectManager_->Impact000(*hitPosition, attacker->GetWorldTransform()->rotate_);
+		if (attacker)effectManager_->Impact000(*hitPosition, attacker->GetWorldTransform()->GetRotate());
 		effectManager_->Impact001(*hitPosition);
 		effectManager_->Impact002(*hitPosition);
 		effectManager_->Impact003(*hitPosition);
@@ -864,7 +864,7 @@ bool Character::OnGuardDamage(int damage, DamageReaction damageReaction, float k
 		if (hitPosition)
 		{
 			effectManager_->ImpactDrop000(*hitPosition);
-			if (attacker)effectManager_->Impact000(*hitPosition, attacker->GetWorldTransform()->rotate_);
+			if (attacker)effectManager_->Impact000(*hitPosition, attacker->GetWorldTransform()->GetRotate());
 			effectManager_->ImpactSmoke000(*hitPosition);
 			effectManager_->ImpactSmoke001(*hitPosition);
 			effectManager_->GuardBreakImpact000(*hitPosition);
@@ -960,7 +960,7 @@ void Character::OnGrabDamage(int damage, DamageReaction damageReaction, Characte
 		effectManager_->ImpactDrop000(*hitPosition);
 		effectManager_->ImpactSmoke000(*hitPosition);
 		effectManager_->ImpactSmoke001(*hitPosition);
-		if (attacker)effectManager_->Impact000(*hitPosition, attacker->GetWorldTransform()->rotate_);
+		if (attacker)effectManager_->Impact000(*hitPosition, attacker->GetWorldTransform()->GetRotate());
 		effectManager_->Impact001(*hitPosition);
 		effectManager_->Impact002(*hitPosition);
 		effectManager_->Impact003(*hitPosition);
@@ -1217,7 +1217,7 @@ Character* Character::GetAttacker() const
 {
 	Character* attacker = nullptr;
 
-	for (auto& character : characters_)
+	for (auto& character : sCharacters_)
 	{
 		// 自分自身は無視する
 		if (character == this)
@@ -1240,18 +1240,18 @@ void Character::SetAnimation(AnimationHandle hAnimation, bool isReset, bool isLo
 {
 	if (!model_)return;
 
-	if (!(model_->param_->animation.hAnimation == hAnimation))
+	if (!(model_->GetParam()->animation.hAnimation == hAnimation))
 	{
 		// モデルのアニメーションハンドルを更新する
-		model_->param_->animation.hAnimation = hAnimation;
+		model_->GetParam()->animation.hAnimation = hAnimation;
 
 		// アニメーションの時間を取得する
-		animationTime_ = GrowthEngine::GetInstance()->GetAnimationTime(model_->param_->animation.hAnimation);
+		animationTime_ = GrowthEngine::GetInstance()->GetAnimationTime(model_->GetParam()->animation.hAnimation);
 	}
 
 	// アニメーションをリセットする
 	if (isReset)
-		model_->param_->animation.timer = 0.0f;
+		model_->GetParam()->animation.timer = 0.0f;
 
 	// アニメーションのループ設定を更新する
 	isAnimationLoop_ = isLoop;
@@ -1346,28 +1346,28 @@ void Character::UpdateAnimation()
 	if (isAnimationLoop_)
 	{
 		// それ以外のモーションはtimeScaleの影響を受けるようにする
-		model_->param_->animation.timer += dt;
+		model_->GetParam()->animation.timer += dt;
 
 		// アニメーションをループさせる
-		model_->param_->animation.timer = std::fmod(model_->param_->animation.timer, animationTime_);
+		model_->GetParam()->animation.timer = std::fmod(model_->GetParam()->animation.timer, animationTime_);
 	}
 	else
 	{
 		// アニメーションの時間よりもタイマーが大きい場合は更新しない
-		if (model_->param_->animation.timer > animationTime_)
+		if (model_->GetParam()->animation.timer > animationTime_)
 			return;
 
 		// プレイヤーのスタイルチェンジモーションはtimeScaleの影響を受けないようにする
-		model_->param_->animation.timer += dt;
+		model_->GetParam()->animation.timer += dt;
 
 		// アニメーションの時間を超えないようにする
-		model_->param_->animation.timer = std::min(model_->param_->animation.timer, animationTime_);
+		model_->GetParam()->animation.timer = std::min(model_->GetParam()->animation.timer, animationTime_);
 	}
 
 	// 現在の攻撃がある場合は、攻撃のアニメーションタイマーを更新する
 	if (currentAttack_)
 	{
-		model_->param_->animation.timer = currentAttack_->GetAttackTimer();
+		model_->GetParam()->animation.timer = currentAttack_->GetAttackTimer();
 	}
 }
 
@@ -1772,9 +1772,9 @@ void Character::LandingCheck()
 		return;
 
 	// コリジョンの状態を確認する
-	if (landingCollision_->isCollision_)
+	if (landingCollision_->IsCollision())
 	{
-		for (auto& hitOpponent : landingCollision_->hitOpponents_)
+		for (auto& hitOpponent : landingCollision_->GetHitOpponents())
 		{
 			// 着地判定はAABBの床に対してのみ行う
 			if (hitOpponent->GetType() != Engine::Collision3D::Type::AABB)
@@ -1784,7 +1784,7 @@ void Character::LandingCheck()
 			auto floorCollision = static_cast<Collision3DInstanceAABB*>(hitOpponent);
 
 			// 前フレームで着地していなかった場合は、床の上にキャラクターを移動させる
-			worldTransform_->translate_.y = floorCollision->param_->center.y + floorCollision->param_->radius.y;
+			worldTransform_->GetTranslatePtr()->y = floorCollision->GetParam()->center.y + floorCollision->GetParam()->radius.y;
 		}
 
 		// 着地していると判定する
@@ -1802,7 +1802,7 @@ void Character::WallTouchCheck()
 	if (!wallTouchCollision_)return;
 
 	// 壁に接触しているかどうかのフラグを更新する
-	isWallTouch_ = wallTouchCollision_->isCollision_;
+	isWallTouch_ = wallTouchCollision_->IsCollision();
 
 	isWallTouching_ = false;
 }
@@ -1816,17 +1816,17 @@ void Character::WallTouchUpdate()
 	// 壁に接触していない場合は処理しない
 	if (!isWallTouch_) return;
 
-	for (auto& hitOpponent : wallTouchCollision_->hitOpponents_)
+	for (auto& hitOpponent : wallTouchCollision_->GetHitOpponents())
 	{
 		// コリジョンの当たり判定がOBBであることを前提に、押し出しベクトルを計算する
 		if (hitOpponent->GetType() == Engine::Collision3D::Type::OBB)
 		{
 			// カプセルの情報
-			auto capsule = wallTouchCollision_->param_.get();
+			auto capsule = wallTouchCollision_->GetParam();
 
 			// 当たった相手のOBBの情報
 			auto hitColliders = static_cast<Collision3DInstanceOBB*>(hitOpponent);
-			auto obbParam = hitColliders->param_.get();
+			auto obbParam = hitColliders->GetParam();
 
 
 			// キャラクターの位置（カプセルの始点）を取得する
@@ -1984,8 +1984,8 @@ void Character::SetTrailPos(const Vector3& basePosition, const Vector3& tipPosit
 	if (attackTrail_)
 	{
 		// トレイルの位置を更新する
-		attackTrail_->param_->basePosition = basePosition;
-		attackTrail_->param_->tipPosition = tipPosition;
+		attackTrail_->GetParam()->basePosition = basePosition;
+		attackTrail_->GetParam()->tipPosition = tipPosition;
 	}
 }
 
@@ -2016,7 +2016,7 @@ void Character::Dead()
 		ReleaseWeapon();
 
 	// 他のキャラクターとの関係を解除する
-	for (Character* other : characters_)
+	for (Character* other : sCharacters_)
 	{
 		if (other == this) continue;
 
@@ -2043,10 +2043,10 @@ void Character::Dead()
 
 
 	// インスタンスリストから自分を除外する
-	auto it = std::find(characters_.begin(), characters_.end(), this);
-	if (it != characters_.end())
+	auto it = std::find(sCharacters_.begin(), sCharacters_.end(), this);
+	if (it != sCharacters_.end())
 	{
-		characters_.erase(it);
+		sCharacters_.erase(it);
 	}
 }
 
@@ -2088,10 +2088,14 @@ void Character::SetInitData(const CharacterInitData& initData)
 
 
 	// 位置
-	worldTransform_->translate_ = initData.position;
+	worldTransform_->GetTranslatePtr()->x = initData.position.x;
+	worldTransform_->GetTranslatePtr()->y = initData.position.y;
+	worldTransform_->GetTranslatePtr()->z = initData.position.z;
 
 	// 回転
-	worldTransform_->rotate_ = Vector3(0.0f, initData.rotateY, 0.0f);
+	worldTransform_->GetRotatePtr()->x = 0.0f;
+	worldTransform_->GetRotatePtr()->y = initData.rotateY;
+	worldTransform_->GetRotatePtr()->z = 0.0f;
 
 	// 体力
 	hp_ = initData.hp;
@@ -2118,7 +2122,7 @@ void Character::SetInitData(const CharacterInitData& initData)
 		model_ = initData.model_;
 
 		// アニメーションの時間を取得する
-		animationTime_ = engine_->GetAnimationTime(model_->param_->animation.hAnimation);
+		animationTime_ = engine_->GetAnimationTime(model_->GetParam()->animation.hAnimation);
 
 		// モデルをワールドトランスフォームの子にする
 		model_->SetParent(worldTransform_.get());
@@ -2128,7 +2132,7 @@ void Character::SetInitData(const CharacterInitData& initData)
 	if (initData.attackTrail)
 	{
 		attackTrail_ = initData.attackTrail;
-		attackTrail_->param_->easing_ = 0.5f * 0.5f * 0.5f;
+		attackTrail_->GetParam()->easing_ = 0.5f * 0.5f * 0.5f;
 	}
 
 	hGrabMotion_ = motionManager_->GetMotion(MotionType::Grab, "Front");
@@ -2163,27 +2167,27 @@ void Character::SetInitData(const CharacterInitData& initData)
 	if (initData.landingCollision)
 	{
 		landingCollision_ = initData.landingCollision;
-		landingCollision_->param_->start = GetWorldPosition();
-		landingCollision_->param_->diff = Vector3(0.0f, 0.0f, 0.0f);
-		landingCollision_->param_->radius = 0.25f;
+		landingCollision_->GetParam()->start = GetWorldPosition();
+		landingCollision_->GetParam()->diff = Vector3(0.0f, 0.0f, 0.0f);
+		landingCollision_->GetParam()->radius = 0.25f;
 	}
 
 	// 壁接触の当たり判定
 	if (initData.wallTouchCollision)
 	{
 		wallTouchCollision_ = initData.wallTouchCollision;
-		wallTouchCollision_->param_->start = GetWorldPosition();
-		wallTouchCollision_->param_->diff = Vector3(0.0f, 0.0f, 0.0f);
-		wallTouchCollision_->param_->radius = 0.25f;
+		wallTouchCollision_->GetParam()->start = GetWorldPosition();
+		wallTouchCollision_->GetParam()->diff = Vector3(0.0f, 0.0f, 0.0f);
+		wallTouchCollision_->GetParam()->radius = 0.25f;
 	}
 
 	// イベントトリガーの当たり判定
 	if (initData.eventTriggerCollision)
 	{
 		eventTriggerCollision_ = initData.eventTriggerCollision;
-		eventTriggerCollision_->param_->start = GetWorldPosition();
-		eventTriggerCollision_->param_->diff = Vector3(0.0f, 0.0f, 0.0f);
-		eventTriggerCollision_->param_->radius = 0.25f;
+		eventTriggerCollision_->GetParam()->start = GetWorldPosition();
+		eventTriggerCollision_->GetParam()->diff = Vector3(0.0f, 0.0f, 0.0f);
+		eventTriggerCollision_->GetParam()->radius = 0.25f;
 	}
 
 	// 体力HUD
@@ -2262,8 +2266,8 @@ void Character::UpdateHurtbox(AppCollider& hurtbox, JointType jointType)
 	if (!hurtbox.collider_)return;
 
 	auto collider = static_cast<Collision3DInstanceSphere*>(hurtbox.collider_);
-	collider->param_->radius = IsBlownAway() || IsBlownFalling() ? 0.5f : 0.25f;
-	collider->param_->center = GetBonePosition(jointType);
+	collider->GetParam()->radius = IsBlownAway() || IsBlownFalling() ? 0.5f : 0.25f;
+	collider->GetParam()->center = GetBonePosition(jointType);
 }
 
 /// @brief 当たり判定の位置を更新する
@@ -2273,8 +2277,8 @@ void Character::UpdateCollisionPosition(Collision3DInstanceCapsule* collision, c
 	// コリジョンがない場合は処理しない
 	if (!collision)return;
 
-	collision->param_->diff = GetWorldPosition() - collision->param_->start;
-	collision->param_->start = GetWorldPosition() + newPosition;
+	collision->GetParam()->diff = GetWorldPosition() - collision->GetParam()->start;
+	collision->GetParam()->start = GetWorldPosition() + newPosition;
 }
 
 /// @brief カメラのローカル方向をワールド座標系の移動方向に変換する

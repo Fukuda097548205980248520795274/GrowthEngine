@@ -31,7 +31,7 @@ void IntroText::Update()
 		fadeInTimer_ -= engine_->GetDeltaTime();
 		fadeInTimer_ = std::max(fadeInTimer_, 0.0f);
 		alphaRate_ = 1.0f - (fadeInTimer_ / kFadeInTime);
-		buttonSprite_->param_->transform.scale = Lerp(Vector2(3.0f, 3.0f), Vector2(1.0f, 1.0f), alphaRate_);
+		buttonSprite_->GetParam()->transform.scale = Lerp(Vector2(3.0f, 3.0f), Vector2(1.0f, 1.0f), alphaRate_);
 
 		if (fadeInTimer_ <= 0.0f)
 		{
@@ -56,7 +56,7 @@ void IntroText::Update()
 		fadeOutTimer_ = std::max(fadeOutTimer_, 0.0f);
 
 		alphaRate_ = fadeOutTimer_ / kFadeOutTime;
-		buttonSprite_->param_->transform.scale = Lerp(Vector2(1.0f, 1.0f), Vector2(1.3f, 1.3f), 1.0f - alphaRate_);
+		buttonSprite_->GetParam()->transform.scale = Lerp(Vector2(1.0f, 1.0f), Vector2(1.3f, 1.3f), 1.0f - alphaRate_);
 
 		if (fadeOutTimer_ <= 0.0f)
 		{
@@ -65,7 +65,7 @@ void IntroText::Update()
 	}
 
 	// α値を設定
-	buttonSprite_->param_->material.color.w = alphaRate_;
+	buttonSprite_->GetParam()->material.color.w = alphaRate_;
 
 	HUD::Update();
 }

@@ -58,15 +58,15 @@ public:
 
 	/// @brief 位置を設定する
 	/// @param position 
-	void SetPosition(const Vector3& position) { worldTransform_->translate_ = position; }
+	void SetPosition(const Vector3& position) { worldTransform_->SetTranslate(position); }
 
 	/// @brief 回転を設定する
 	/// @param rotation 
-	void SetRotation(const Vector3& rotation) { worldTransform_->rotate_ = rotation; }
+	void SetRotation(const Vector3& rotation) { worldTransform_->SetRotate(rotation); }
 
 	/// @brief 拡縮を設定する
 	/// @param scale 
-	void SetScale(const Vector3& scale) { worldTransform_->scale_ = scale; }
+	void SetScale(const Vector3& scale) { worldTransform_->SetScale(scale); }
 
 
 
@@ -86,11 +86,11 @@ public:
 
 	/// @brief ステージオブジェクトの更新を有効にするかどうかを設定する
 	/// @param enabled 
-	static void SetUpdateEnabled(bool enabled) { updateEnabled_ = enabled; }
+	static void SetUpdateEnabled(bool enabled) { sUpdateEnabled_ = enabled; }
 
 protected:
 
 	// ステージオブジェクトの更新を有効にするかどうか
-	static bool updateEnabled_;
+	static bool sUpdateEnabled_;
 };
 

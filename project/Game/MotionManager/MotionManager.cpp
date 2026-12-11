@@ -1,20 +1,20 @@
 #include "MotionManager.h"
 
 /// インスタンスの初期化
-std::unique_ptr<MotionManager> MotionManager::instance_ = nullptr;
+std::unique_ptr<MotionManager> MotionManager::sInstance_ = nullptr;
 
 /// @brief インスタンスを取得する
 /// @return 
 MotionManager* MotionManager::GetInstance()
 {
 	// インスタンスがなければ生成する
-	if(instance_ == nullptr)
+	if(sInstance_ == nullptr)
 	{
-		instance_ = std::make_unique<MotionManager>(PassKey{});
-		instance_->Initialize();
+		sInstance_ = std::make_unique<MotionManager>(PassKey{});
+		sInstance_->Initialize();
 	}
 
-	return instance_.get();
+	return sInstance_.get();
 }
 
 /// @brief 初期化処理

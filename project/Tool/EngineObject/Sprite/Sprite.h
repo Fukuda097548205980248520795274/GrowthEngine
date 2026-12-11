@@ -27,6 +27,13 @@ public:
 	/// @brief 描画処理
 	void Draw();
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Render2D::Sprite::Param* GetParam() { return param_; }
+
+
+private:
+
 	/// @brief パラメータ
 	Engine::Render2D::Sprite::Param* param_ = nullptr;
 

@@ -264,11 +264,11 @@ void AIMetricsEditor::DrawSelectCharacterUI()
 	}
 
 	// 選択中のキャラクターを保持する静的変数
-	static int selectedIndex = 0;
+	static int sSelectedIndex = 0;
 
 	// インデックスの範囲外参照を防止
-	if (selectedIndex >= static_cast<int>(characters.size()))
-		selectedIndex = 0;
+	if (sSelectedIndex >= static_cast<int>(characters.size()))
+		sSelectedIndex = 0;
 
 
 
@@ -295,14 +295,14 @@ void AIMetricsEditor::DrawSelectCharacterUI()
 	}
 
 	// コンボボックスで対象キャラクターを選択
-	if (ImGui::BeginCombo("キャラクターを選択", characterNames[selectedIndex].c_str()))
+	if (ImGui::BeginCombo("キャラクターを選択", characterNames[sSelectedIndex].c_str()))
 	{
 		for (int i = 0; i < static_cast<int>(characterNames.size()); ++i)
 		{
-			const bool isSelected = (selectedIndex == i);
+			const bool isSelected = (sSelectedIndex == i);
 			if (ImGui::Selectable(characterNames[i].c_str(), isSelected))
 			{
-				selectedIndex = i;
+				sSelectedIndex = i;
 
 				// キャラクターが切り替わった際に、計測用の変数をリセット
 				targetEvalViolationCount_ = 0;
@@ -326,7 +326,7 @@ void AIMetricsEditor::DrawSelectCharacterUI()
 	}
 
 	// 選択されたキャラクターを取得
-	Character* selectedChar = characters[selectedIndex];
+	Character* selectedChar = characters[sSelectedIndex];
 
 	// スムーズな移動の計測用タイマーを進行
 	movementTimer_ += kDt;
@@ -350,11 +350,11 @@ void AIMetricsEditor::DrawSelectCharacterUI()
 
 
 			// カメラの位置と前方ベクトルを取得
-			Vector3 cameraPos = mainCamera_->param_->transform.translate;
+			Vector3 cameraPos = mainCamera_->GetParam()->transform.translate;
 			Vector3 cameraForward = mainCamera_->GetDirection();
 
 			// カメラの視野角の半分をラジアンに変換
-			float halfFovRad = mainCamera_->param_->setting.fov * 0.5f;
+			float halfFovRad = mainCamera_->GetParam()->setting.fov * 0.5f;
 			float cosHalfFov = std::cos(halfFovRad);
 
 			// 選択されたキャラクターをターゲットにしているNPCの攻撃状態をチェック

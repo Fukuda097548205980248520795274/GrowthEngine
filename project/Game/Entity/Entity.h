@@ -43,11 +43,11 @@ public:
 
 	/// @brief 位置を取得する
 	/// @return 
-	Vector3 GetPosition()const { return worldTransform_->translate_; }
+	Vector3 GetPosition()const { return worldTransform_->GetTranslate(); }
 
 	/// @brief 位置を設定する
 	/// @param position 
-	void SetPosition(const Vector3& position) { worldTransform_->translate_ = position; }
+	void SetPosition(const Vector3& position) { worldTransform_->SetTranslate(position); }
 
 	/// @brief ワールド座標を取得する
 	/// @return 
@@ -63,11 +63,11 @@ public:
 
 	/// @brief 回転を設定する
 	/// @param rotation 
-	void SetRotation(const Vector3& rotation) { worldTransform_->rotate_ = rotation; }
+	void SetRotation(const Vector3& rotation) { worldTransform_->SetRotate(rotation); }
 
 	/// @brief 拡縮を設定する
 	/// @param scale 
-	void SetScale(const Vector3& scale) { worldTransform_->scale_ = scale; }
+	void SetScale(const Vector3& scale) { worldTransform_->SetScale(scale); }
 
 	/// @brief ワールドトランスフォームを取得する
 	/// @return 
@@ -108,12 +108,12 @@ public:
 
 	/// @brief 更新処理が有効かどうかを設定する
 	/// @param enabled 
-	static void SetUpdateEnabled(bool enabled) { updateEnabled_ = enabled; }
+	static void SetUpdateEnabled(bool enabled) { sUpdateEnabled_ = enabled; }
 
 
 protected:
 
 	// 更新処理が有効かどうか
-	static bool updateEnabled_;
+	static bool sUpdateEnabled_;
 };
 

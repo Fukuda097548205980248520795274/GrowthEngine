@@ -219,7 +219,7 @@ private:
 	const GrowthEngine* engine_;
 
 	/// @brief インスタンス
-	static std::unique_ptr<MotionManager> instance_;
+	static std::unique_ptr<MotionManager> sInstance_;
 
 	/// @brief スケルトンのハンドル
 	SkeletonHandle hSkeleton_;

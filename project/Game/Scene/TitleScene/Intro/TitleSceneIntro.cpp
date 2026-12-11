@@ -8,40 +8,40 @@ void TitleScene::IntroInitialize()
 
 	// タイトルバーのスプライトのアルファ値を更新
 	auto pushAnyButtonBG = uiEditor_->GetSprite("pushAnyButton_BG");
-	pushAnyButtonBG->param_->material.color.w = 0.0f;
+	pushAnyButtonBG->GetParam()->material.color.w = 0.0f;
 
 	// タイトルのスプライトのアルファ値を更新
 	auto pushAnyButton = uiEditor_->GetSprite("pushAnyButton");
-	pushAnyButton->param_->material.color.w = 0.0f;
+	pushAnyButton->GetParam()->material.color.w = 0.0f;
 
 	// タイトルロゴのスプライトのアルファ値を更新
 	auto titleLogo = uiEditor_->GetSprite("TitleLogo");
-	titleLogo->param_->material.color.w = 0.0f;
+	titleLogo->GetParam()->material.color.w = 0.0f;
 }
 
 /// @brief タイトルシーンのイントロ更新処理
 void TitleScene::IntroUpdate()
 {
 	float t = std::clamp(1.0f - (introTimer_ / kIntroDuration), 0.0f, 1.0f); // 経過時間の割合を計算
-	fadeSprite_->param_->material.color.w = 1.0f - t; // フェードアウトのアルファ値を設定
+	fadeSprite_->GetParam()->material.color.w = 1.0f - t; // フェードアウトのアルファ値を設定
 
 	// BGMの音量を設定
-	titleBgm_->param_->volume = t * kBgmMaxVolume;
+	titleBgm_->GetParam()->volume = t * kBgmMaxVolume;
 
 	// 前のシーンがゲームシーンでない場合、タイトルバーとタイトルロゴのアルファ値を更新
 	if (!(sceneManager_->GetPrevSceneName() == "Game"))
 	{
 		// タイトルバーのスプライトのアルファ値を更新
 		auto pushAnyButtonBG = uiEditor_->GetSprite("pushAnyButton_BG");
-		pushAnyButtonBG->param_->material.color.w = t;
+		pushAnyButtonBG->GetParam()->material.color.w = t;
 
 		// タイトルのスプライトのアルファ値を更新
 		auto pushAnyButton = uiEditor_->GetSprite("pushAnyButton");
-		pushAnyButton->param_->material.color.w = t;
+		pushAnyButton->GetParam()->material.color.w = t;
 
 		// タイトルロゴのスプライトのアルファ値を更新
 		auto titleLogo = uiEditor_->GetSprite("TitleLogo");
-		titleLogo->param_->material.color.w = t;
+		titleLogo->GetParam()->material.color.w = t;
 	}
 
 	if (introTimer_ <= 0.0f)

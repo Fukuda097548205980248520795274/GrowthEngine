@@ -1,19 +1,19 @@
 #include "SoundManager.h"
 
 // インスタンスの初期化
-std::unique_ptr<SoundManager> SoundManager::instance_ = nullptr;
+std::unique_ptr<SoundManager> SoundManager::sInstance_ = nullptr;
 
 /// @brief インスタンスを取得する
 /// @return 
 SoundManager* SoundManager::GetInstance()
 {
-	if (instance_ == nullptr)
+	if (sInstance_ == nullptr)
 	{
-		instance_ = std::make_unique<SoundManager>(PassKey{});
-		instance_->Initialize();
+		sInstance_ = std::make_unique<SoundManager>(PassKey{});
+		sInstance_->Initialize();
 	}
 
-	return instance_.get();
+	return sInstance_.get();
 }
 
 /// @brief 初期化
@@ -23,10 +23,10 @@ void SoundManager::Initialize()
 	engine_ = GrowthEngine::GetInstance();
 
 	tutorialRoadBgm_ = std::make_unique<Bgm>("TutorialRoadBgm", engine_->LoadAudio("./Assets/Sounds/bgm/tutorial_road.mp3"));
-	tutorialRoadBgm_->param_->enableLoop = true; // ループを有効化する
+	tutorialRoadBgm_->GetParam()->enableLoop = true; // ループを有効化する
 
 	tutorialBossBgm_ = std::make_unique<Bgm>("TutorialBossBgm", engine_->LoadAudio("./Assets/Sounds/bgm/tutorial_boss.mp3"));
-	tutorialBossBgm_->param_->enableLoop = true; // ループを有効化する
+	tutorialBossBgm_->GetParam()->enableLoop = true; // ループを有効化する
 
 	// 受け流しのSE
 	seDeflect_ = std::make_unique<Se>("Deflect", engine_->LoadAudio("./Assets/Sounds/se/deflect.mp3"));
@@ -66,11 +66,11 @@ void SoundManager::Initialize()
 
 	// 軽攻撃のSE
 	seLightAttack_ = std::make_unique<Se>("LightAttack", engine_->LoadAudio("./Assets/Sounds/se/lightAttack.mp3"));
-	seLightAttack_->param_->volume = 0.25f; // 音量を調整する
+	seLightAttack_->GetParam()->volume = 0.25f; // 音量を調整する
 
 	// 重攻撃のSE
 	seHeavyAttack_ = std::make_unique<Se>("HeavyAttack", engine_->LoadAudio("./Assets/Sounds/se/heavyAttack.mp3"));
-	seHeavyAttack_->param_->volume = 0.25f; // 音量を調整する
+	seHeavyAttack_->GetParam()->volume = 0.25f; // 音量を調整する
 
 	// 掴みのSE
 	seGrab_ = std::make_unique<Se>("Grab", engine_->LoadAudio("./Assets/Sounds/se/grab.mp3"));

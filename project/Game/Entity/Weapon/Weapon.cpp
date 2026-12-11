@@ -11,20 +11,20 @@
 #include <numbers>
 
 // 武器インスタンスの共有リスト
-std::vector<Weapon*> Weapon::weapons_{};
+std::vector<Weapon*> Weapon::sWeapons_{};
 
 /// @brief コンストラクタ
 /// @param initData 
 Weapon::Weapon(const InitData& initData) : Entity()
 {
 	// インスタンスリストに登録する
-	weapons_.push_back(this);
+	sWeapons_.push_back(this);
 
 	// エンジンのインスタンスを取得する
 	engine_ = GrowthEngine::GetInstance();
 
 	// 位置
-	worldTransform_->translate_ = initData.position;
+	worldTransform_->SetTranslate(initData.position);
 
 	// 耐久力
 	durability_ = initData.durability;
@@ -45,7 +45,7 @@ Weapon::Weapon(const InitData& initData) : Entity()
 		model_ = initData.model;
 
 		// ワールドトランスフォームの親をモデルに設定する
-		model_->param_.parent = worldTransform_.get();
+		model_->GetParam()->parent = worldTransform_.get();
 	}
 
 	// ワールドトランスフォームを更新する
@@ -57,9 +57,9 @@ Weapon::Weapon(const InitData& initData) : Entity()
 		landingCollision_ = initData.landingCollision;
 
 		// コリジョンの位置を武器の位置に設定する
-		landingCollision_->param_->start = GetWorldPosition();
-		landingCollision_->param_->radius = kLandingCollisionRadius;
-		landingCollision_->param_->diff = Vector3(0.0f, 0.0f, 0.0f);
+		landingCollision_->GetParam()->start = GetWorldPosition();
+		landingCollision_->GetParam()->radius = kLandingCollisionRadius;
+		landingCollision_->GetParam()->diff = Vector3(0.0f, 0.0f, 0.0f);
 	}
 
 	// 武器取得ボタン
@@ -74,7 +74,7 @@ Weapon::~Weapon()
 	landingCollision_ = nullptr;
 
 	// モデルを削除する
-	if (model_)model_->isDelete_ = true;
+	if (model_)model_->SetIsDelete(true);
 	model_ = nullptr;
 
 	if (owner_)
@@ -84,10 +84,10 @@ Weapon::~Weapon()
 	}
 
 	// インスタンスリストから自分を除外する
-	auto it = std::find(weapons_.begin(), weapons_.end(), this);
-	if (it != weapons_.end())
+	auto it = std::find(sWeapons_.begin(), sWeapons_.end(), this);
+	if (it != sWeapons_.end())
 	{
-		weapons_.erase(it);
+		sWeapons_.erase(it);
 	}
 
 	// 武器取得ボタンを削除する
@@ -105,7 +105,7 @@ void Weapon::Update()
 	UpdateButton();
 
 	// 更新が無効なら何もしない
-	if (!updateEnabled_ || isBreak_)return;
+	if (!sUpdateEnabled_ || isBreak_)return;
 
 	// デルタタイムを取得する
 	float dt = engine_->GetDeltaTime() * engine_->GetTimeScale();
@@ -125,7 +125,7 @@ void Weapon::Update()
 			case WeaponCategory::OneHanded:
 
 				// 90度回転させる
-				worldTransform_->rotate_.z = std::numbers::pi_v<float> / 2.0f;
+				worldTransform_->GetRotatePtr()->z = std::numbers::pi_v<float> / 2.0f;
 
 				// ワールドトランスフォームの親を持ち主の右手に設定する
 				worldTransform_->SetParent(owner_->GetBoneMatrix(JointType::HandR));
@@ -164,8 +164,8 @@ void Weapon::Update()
 		// 着地判定の位置を更新する
 		if (landingCollision_)
 		{
-			landingCollision_->param_->diff = GetWorldPosition() - landingCollision_->param_->start;
-			landingCollision_->param_->start = GetWorldPosition() + Vector3(0.0f, kLandingCheckOffsetY, 0.0f);
+			landingCollision_->GetParam()->diff = GetWorldPosition() - landingCollision_->GetParam()->start;
+			landingCollision_->GetParam()->start = GetWorldPosition() + Vector3(0.0f, kLandingCheckOffsetY, 0.0f);
 		}
 	}
 }
@@ -300,7 +300,7 @@ void Weapon::FallUpdate(float deltaTime)
 		if (velocity_.y < kMaxFallSpeed) velocity_.y = kMaxFallSpeed;
 
 		// X, Y, Z 全て方向の速度を位置に反映する
-		worldTransform_->translate_ += velocity_ * deltaTime;
+		worldTransform_->SetTranslate(worldTransform_->GetTranslate() + velocity_ * deltaTime);
 
 		// 速度の減衰率を計算する
 		float drag = std::pow(0.5f, deltaTime);
@@ -329,9 +329,9 @@ void Weapon::LandingCheck()
 	if (!landingCollision_) return;
 
 	// 着地判定の衝突があるかどうか
-	if (landingCollision_->isCollision_)
+	if (landingCollision_->IsCollision())
 	{
-		for (auto& hitOpponent : landingCollision_->hitOpponents_)
+		for (auto& hitOpponent : landingCollision_->GetHitOpponents())
 		{
 			// 着地判定の相手がAABBでない場合は無視する
 			if (hitOpponent->GetType() != Engine::Collision3D::Type::AABB) 
@@ -339,7 +339,7 @@ void Weapon::LandingCheck()
 
 			// 着地したときの位置を計算する
 			auto floorCollision = static_cast<Collision3DInstanceAABB*>(hitOpponent);
-			worldTransform_->translate_.y = floorCollision->param_->center.y + floorCollision->param_->radius.y + 0.05f;
+			worldTransform_->GetTranslatePtr()->y = floorCollision->GetParam()->center.y + floorCollision->GetParam()->radius.y + 0.05f;
 		}
 
 		// 着地したので接地フラグを立てる

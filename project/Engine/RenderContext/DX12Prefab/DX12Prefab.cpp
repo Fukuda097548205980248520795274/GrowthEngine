@@ -147,10 +147,10 @@ void Engine::DX12Prefab::DrawDebugCube(const Vector3& position, const Vector3& r
 		return;
 
 	// 値を渡す
-	cubeInstances_[cubeNumDraw_]->param_.transform.translate = position;
-	cubeInstances_[cubeNumDraw_]->param_.transform.rotate = rotate;
-	cubeInstances_[cubeNumDraw_]->param_.transform.scale = scale;
-	cubeInstances_[cubeNumDraw_]->param_.material.color = color;
+	cubeInstances_[cubeNumDraw_]->GetParam()->transform.translate = position;
+	cubeInstances_[cubeNumDraw_]->GetParam()->transform.rotate = rotate;
+	cubeInstances_[cubeNumDraw_]->GetParam()->transform.scale = scale;
+	cubeInstances_[cubeNumDraw_]->GetParam()->material.color = color;
 
 	// 描画命令
 	cubeInstances_[cubeNumDraw_]->Draw();

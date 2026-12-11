@@ -22,6 +22,13 @@ public:
 	/// @brief 描画処理
 	void Draw() override;
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Prefab3D::StaticModel::Base::Param* GetParam()const { return param_; }
+
+
+private:
+
 	// パラメータ
 	Engine::Prefab3D::StaticModel::Base::Param* param_ = nullptr;
 

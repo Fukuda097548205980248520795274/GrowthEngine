@@ -9,8 +9,8 @@
 /// @return 
 BattleDirector& BattleDirector::GetInstance()
 {
-	static BattleDirector instance;
-	return instance;
+	static BattleDirector sInstance;
+	return sInstance;
 }
 
 /// @brief 攻撃トークンを要求する

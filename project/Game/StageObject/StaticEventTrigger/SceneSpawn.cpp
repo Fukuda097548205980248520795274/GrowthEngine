@@ -145,32 +145,32 @@ Character* GameScene::CreateCharacter(const CharacterInitData& initData, Charact
 
 		// NPCのモデルの生成と初期化
 		std::unique_ptr<Render3DSkinningModel> npcModel = npcModelPool_->Acquire();
-		npcModel->param_->isUpdate = true;
+		npcModel->GetParam()->isUpdate = true;
 
 		if (tag == CharacterTag::EnemyNormal)
 		{
-			npcModel->param_->meshOutline[0].enableOutline = true;
-			npcModel->param_->meshOutline[0].color = Vector4(0.6f, 0.0f, 0.0f, 1.0f);
+			npcModel->GetParam()->meshOutline[0].enableOutline = true;
+			npcModel->GetParam()->meshOutline[0].color = Vector4(0.6f, 0.0f, 0.0f, 1.0f);
 		}
 		else if (tag == CharacterTag::EnemyBoss)
 		{
-			npcModel->param_->meshOutline[0].enableOutline = true;
-			npcModel->param_->meshOutline[0].color = Vector4(0.6f, 0.0f, 1.0f, 1.0f);
+			npcModel->GetParam()->meshOutline[0].enableOutline = true;
+			npcModel->GetParam()->meshOutline[0].color = Vector4(0.6f, 0.0f, 1.0f, 1.0f);
 		}
 		else if (tag == CharacterTag::Ally)
 		{
-			npcModel->param_->meshOutline[0].enableOutline = true;
-			npcModel->param_->meshOutline[0].color = Vector4(0.1f, 0.1f, 0.1f, 1.0f);
+			npcModel->GetParam()->meshOutline[0].enableOutline = true;
+			npcModel->GetParam()->meshOutline[0].color = Vector4(0.1f, 0.1f, 0.1f, 1.0f);
 		}
 		else if (tag == CharacterTag::Vip)
 		{
-			npcModel->param_->meshOutline[0].enableOutline = true;
-			npcModel->param_->meshOutline[0].color = Vector4(1.0f, 1.0f, 0.0f, 1.0f);
+			npcModel->GetParam()->meshOutline[0].enableOutline = true;
+			npcModel->GetParam()->meshOutline[0].color = Vector4(1.0f, 1.0f, 0.0f, 1.0f);
 		}
 
 		// NPCのトレイルの生成と初期化
 		std::unique_ptr<Trail3D> npcTrail = npcTrailPool_->Acquire();
-		npcTrail->param_->isUpdate_ = true;
+		npcTrail->GetParam()->isUpdate_ = true;
 
 		// NPCのモデルを初期化データに設定する
 		npcInitData.model_ = npcModel.get();

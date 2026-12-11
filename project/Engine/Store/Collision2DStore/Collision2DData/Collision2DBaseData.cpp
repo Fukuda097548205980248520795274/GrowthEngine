@@ -43,13 +43,13 @@ void Engine::Collision2DBaseData::CollisionCheck()
 			if (myInstance == yourInstance)
 				continue;
 
-			myInstance->isCollision_ = false;
+			myInstance->SetCollision(false);
 
 			// 円 円
 			if (myInstance->GetType() == Collision2D::Type::Circle && yourInstance->GetType() == Collision2D::Type::Circle)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision2DInstanceCircle*>(myInstance.get())->param_, *static_cast<Collision2DInstanceCircle*>(yourInstance.get())->param_))
-					myInstance->isCollision_ = true;
+				if (CollisionCheckFunc(*static_cast<Collision2DInstanceCircle*>(myInstance.get())->GetParam(), *static_cast<Collision2DInstanceCircle*>(yourInstance.get())->GetParam()))
+					myInstance->SetCollision(true);
 
 				continue;
 			}
@@ -57,8 +57,8 @@ void Engine::Collision2DBaseData::CollisionCheck()
 			// 矩形 矩形
 			if (myInstance->GetType() == Collision2D::Type::Sprite && yourInstance->GetType() == Collision2D::Type::Sprite)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision2DInstanceSprite*>(myInstance.get())->param_, *static_cast<Collision2DInstanceSprite*>(yourInstance.get())->param_))
-					myInstance->isCollision_ = true;
+				if (CollisionCheckFunc(*static_cast<Collision2DInstanceSprite*>(myInstance.get())->GetParam(), *static_cast<Collision2DInstanceSprite*>(yourInstance.get())->GetParam()))
+					myInstance->SetCollision(true);
 
 				continue;
 			}
@@ -66,8 +66,8 @@ void Engine::Collision2DBaseData::CollisionCheck()
 			// 円 矩形
 			if (myInstance->GetType() == Collision2D::Type::Circle && yourInstance->GetType() == Collision2D::Type::Sprite)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision2DInstanceCircle*>(myInstance.get())->param_, *static_cast<Collision2DInstanceSprite*>(yourInstance.get())->param_))
-					myInstance->isCollision_ = true;
+				if (CollisionCheckFunc(*static_cast<Collision2DInstanceCircle*>(myInstance.get())->GetParam(), *static_cast<Collision2DInstanceSprite*>(yourInstance.get())->GetParam()))
+					myInstance->SetCollision(true);
 
 				continue;
 			}
@@ -75,8 +75,8 @@ void Engine::Collision2DBaseData::CollisionCheck()
 			// 矩形 円
 			if (myInstance->GetType() == Collision2D::Type::Sprite && yourInstance->GetType() == Collision2D::Type::Circle)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision2DInstanceCircle*>(yourInstance.get())->param_, *static_cast<Collision2DInstanceSprite*>(myInstance.get())->param_))
-					myInstance->isCollision_ = true;
+				if (CollisionCheckFunc(*static_cast<Collision2DInstanceCircle*>(yourInstance.get())->GetParam(), *static_cast<Collision2DInstanceSprite*>(myInstance.get())->GetParam()))
+					myInstance->SetCollision(true);
 
 				continue;
 			}

@@ -58,24 +58,24 @@ void ConfigEditor::DrawUI()
 	// ファイル操作
 	if (ImGui::CollapsingHeader("ファイル操作", ImGuiTreeNodeFlags_DefaultOpen))
 	{
-		static char fileNameBuffer[128] = "Default";
+		static char sFileNameBuffer[128] = "Default";
 
 		// 読み込んだファイル名が存在する場合バッファを更新
-		if (!currentFileName_.empty() && strcmp(fileNameBuffer, currentFileName_.c_str()) != 0)
+		if (!currentFileName_.empty() && strcmp(sFileNameBuffer, currentFileName_.c_str()) != 0)
 		{
-			strncpy_s(fileNameBuffer, currentFileName_.c_str(), sizeof(fileNameBuffer));
+			strncpy_s(sFileNameBuffer, currentFileName_.c_str(), sizeof(sFileNameBuffer));
 		}
 
-		ImGui::InputText("File Name", fileNameBuffer, sizeof(fileNameBuffer));
+		ImGui::InputText("File Name", sFileNameBuffer, sizeof(sFileNameBuffer));
 
 		if (ImGui::Button("Save"))
 		{
-			Save(fileNameBuffer);
+			Save(sFileNameBuffer);
 		}
 		ImGui::SameLine();
 		if (ImGui::Button("Load"))
 		{
-			Load(fileNameBuffer);
+			Load(sFileNameBuffer);
 		}
 	}
 

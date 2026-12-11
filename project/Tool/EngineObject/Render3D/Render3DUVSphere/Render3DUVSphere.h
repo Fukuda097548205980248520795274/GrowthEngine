@@ -14,6 +14,13 @@ public:
 	/// @brief 描画処理
 	void Draw() override;
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Render3D::UVSphere::Param* GetParam() { return param_; }
+
+
+private:
+
 	/// @brief パラメータ
 	Engine::Render3D::UVSphere::Param* param_ = nullptr;
 };

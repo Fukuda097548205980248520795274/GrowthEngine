@@ -10,6 +10,13 @@ public:
 	/// @param param 
 	Collision2DInstanceCircle(Engine::Collision2D::Circle* param);
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Collision2D::Circle* GetParam()const { return param_.get(); }
+
+
+private:
+
 	/// @brief パラメータ
 	std::unique_ptr<Engine::Collision2D::Circle> param_ = nullptr;
 };

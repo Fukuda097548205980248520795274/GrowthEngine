@@ -132,18 +132,18 @@ void StageEditorGuizmo::UpdateObject(std::vector<PlacementData>& placementList, 
 				{
 					if (*entityPtr)
 					{
-						data.position = (*entityPtr)->GetWorldTransform()->translate_;
-						data.rotate_ = (*entityPtr)->GetWorldTransform()->rotate_;
-						data.scale = (*entityPtr)->GetWorldTransform()->scale_;
+						data.position = (*entityPtr)->GetWorldTransform()->GetTranslate();
+						data.rotate_ = (*entityPtr)->GetWorldTransform()->GetRotate();
+						data.scale = (*entityPtr)->GetWorldTransform()->GetScale();
 					}
 				}
 				else if (auto weaponPtr = std::get_if<Weapon*>(&data.instancePtr))
 				{
 					if (*weaponPtr)
 					{
-						data.position = (*weaponPtr)->GetWorldTransform()->translate_;
-						data.rotate_ = (*weaponPtr)->GetWorldTransform()->rotate_;
-						data.scale = (*weaponPtr)->GetWorldTransform()->scale_;
+						data.position = (*weaponPtr)->GetWorldTransform()->GetTranslate();
+						data.rotate_ = (*weaponPtr)->GetWorldTransform()->GetRotate();
+						data.scale = (*weaponPtr)->GetWorldTransform()->GetScale();
 					}
 				}
 			}
@@ -153,9 +153,9 @@ void StageEditorGuizmo::UpdateObject(std::vector<PlacementData>& placementList, 
 				{
 					if (*stageObjectPtr)
 					{
-						data.position = (*stageObjectPtr)->GetWorldTransform()->translate_;
-						data.rotate_ = (*stageObjectPtr)->GetWorldTransform()->rotate_;
-						data.scale = (*stageObjectPtr)->GetWorldTransform()->scale_;
+						data.position = (*stageObjectPtr)->GetWorldTransform()->GetTranslate();
+						data.rotate_ = (*stageObjectPtr)->GetWorldTransform()->GetRotate();
+						data.scale = (*stageObjectPtr)->GetWorldTransform()->GetScale();
 					}
 				}
 			}

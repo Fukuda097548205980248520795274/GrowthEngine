@@ -11,10 +11,10 @@ void TitleScene::PlayInitialize()
 void TitleScene::PlayUpdate()
 {
 	float t = std::clamp(1.0f - (playTimer_ / kPlayDuration), 0.0f, 1.0f); // 経過時間の割合を計算
-	fadeSprite_->param_->material.color.w = t; // フェードインのアルファ値を設定
+	fadeSprite_->GetParam()->material.color.w = t; // フェードインのアルファ値を設定
 
 	// BGMの音量を設定
-	titleBgm_->param_->volume = (1.0f - t) * kBgmMaxVolume;
+	titleBgm_->GetParam()->volume = (1.0f - t) * kBgmMaxVolume;
 
 	// プレイが終了したらゲームシーンに遷移
 	if (playTimer_ <= 0.0f)

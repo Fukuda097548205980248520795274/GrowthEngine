@@ -37,6 +37,13 @@ public:
 	/// @return 
 	std::string GetName() const { return name_; }
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Particle3D::Param* GetParam() const { return param_; }
+
+
+private:
+
 	/// @brief パラメータ
 	Engine::Particle3D::Param* param_ = nullptr;
 

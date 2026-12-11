@@ -168,7 +168,7 @@ void UIEditor::DrawInspectorWindow()
 		if (selectedElementIndex_ >= 0 && selectedElementIndex_ < uiElements_.size())
 		{
 			auto& selectedData = uiElements_[selectedElementIndex_];
-			auto* param = selectedData.sprite->param_;
+			auto* param = selectedData.sprite->GetParam();
 
 			// 名前の変更
 			char nameBuffer[64];
@@ -354,15 +354,16 @@ void UIEditor::DrawAssetsWindow()
 			
 			ImGui::SameLine();
 
-			static char newSpriteName[64] = "New Sprite";
-			static int newTextureIndex = 0;
+			// 新規スプライト追加
+			static char sNewSpriteName[64] = "New Sprite";
+			static int sNewTextureIndex = 0;
 
 			// 新規スプライト追加ボタン
 			if (ImGui::Button("新規スプライト追加"))
 			{
 				// ポップアップを開く前に初期値をセット
-				strcpy_s(newSpriteName, "New Sprite");
-				newTextureIndex = 0;
+				strcpy_s(sNewSpriteName, "New Sprite");
+				sNewTextureIndex = 0;
 				ImGui::OpenPopup("新規スプライト作成");
 			}
 
@@ -370,7 +371,7 @@ void UIEditor::DrawAssetsWindow()
 			if (ImGui::BeginPopupModal("新規スプライト作成", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 			{
 				// 名前の入力
-				ImGui::InputText("名前", newSpriteName, IM_ARRAYSIZE(newSpriteName));
+				ImGui::InputText("名前", sNewSpriteName, IM_ARRAYSIZE(sNewSpriteName));
 
 				// テクスチャの選択
 				if (!textureNames_.empty())
@@ -380,7 +381,7 @@ void UIEditor::DrawAssetsWindow()
 					{
 						items.push_back(name.c_str());
 					}
-					ImGui::Combo("テクスチャ", &newTextureIndex, items.data(), static_cast<int>(items.size()));
+					ImGui::Combo("テクスチャ", &sNewTextureIndex, items.data(), static_cast<int>(items.size()));
 				} 
 				else
 				{
@@ -396,13 +397,13 @@ void UIEditor::DrawAssetsWindow()
 					SaveHistoryState();
 
 					UIElementData newData;
-					newData.name = GetUniqueName(newSpriteName);
+					newData.name = GetUniqueName(sNewSpriteName, -1);
 
 					// テクスチャが選択されているか確認
 					TextureHandle hTex = 0;
-					if (!textureNames_.empty() && newTextureIndex >= 0 && newTextureIndex < textureNames_.size())
+					if (!textureNames_.empty() && sNewTextureIndex >= 0 && sNewTextureIndex < textureNames_.size())
 					{
-						newData.textureFilename = textureNames_[newTextureIndex];
+						newData.textureFilename = textureNames_[sNewTextureIndex];
 						hTex = loadedTextures_[newData.textureFilename];
 					} else
 					{

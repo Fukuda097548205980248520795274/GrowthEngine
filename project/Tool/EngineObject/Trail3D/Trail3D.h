@@ -21,6 +21,13 @@ public:
 	/// @brief クリア
 	void Clear();
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::TrailData::Param* GetParam() { return param_; }
+
+
+private:
+
 	/// @brief パラメータ
 	Engine::TrailData::Param* param_ = nullptr;
 

@@ -55,13 +55,53 @@ public:
 	/// @brief UIを描画する
 	void DrawUI();
 
+	/// @brief クリップボードを取得する
+	/// @return 
+	BehaviorTreeEditorClipboard* GetClipboard() { return clipboard_.get(); }
 
-private:
+	/// @brief 履歴管理クラスを取得する
+	/// @return 
+	BehaviorTreeEditorHistory* GetHistory() { return history_.get(); }
+
+	// 次のIDを取得してインクリメントする
+	int GetNextId() { return currentId_++; }
+
+	/// @brief ノードリストを取得する
+	/// @return 
+	std::vector<EditorNode>& GetNodes() { return nodes_; }
+
+	/// @brief リンクリストを取得する
+	/// @return 
+	std::vector<EditorLink>& GetLinks() { return links_; }
+
+	/// @brief 現在のIDを取得する
+	/// @return 
+	int GetCurrentId() const { return currentId_; }
+
+	/// @brief ノードリストを設定する
+	/// @param nodes 
+	void SetNodes(const std::vector<EditorNode>& nodes) { nodes_ = nodes; }
+
+	/// @brief リンクリストを設定する
+	/// @param links 
+	void SetLinks(const std::vector<EditorLink>& links) { links_ = links; }
+
+	/// @brief 現在のIDを設定する
+	/// @param currentId 
+	void SetCurrentId(int currentId) { currentId_ = currentId; }
 
 	/// @brief 指定されたピンIDに対応するノードIDを取得する
 	/// @param pinId 
 	/// @return 
 	int GetNodeIdFromPinId(int pinId) const;
+
+	/// @brief 未保存の変更があるかどうかを取得する
+	/// @return 
+	bool GetIsDirty() const { return isDirty_; }
+
+	/// @brief 未保存の変更があるかどうかを設定する
+	/// @param isDirty 
+	void SetIsDirty(bool isDirty) { isDirty_ = isDirty; }
 
 
 private:
@@ -93,11 +133,6 @@ private:
 
 	/// @brief クリップボード管理クラス
 	std::unique_ptr<BehaviorTreeEditorClipboard> clipboard_ = nullptr;
-
-	// エディタのUI描画に使用するフラグ
-	friend class BehaviorTreeEditorHistory;
-	friend class BehaviorTreeEditorClipboard;
-
 
 private:
 
@@ -155,9 +190,6 @@ private:
 
 
 private:
-
-	// 次のIDを取得してインクリメントする
-	int GetNextId() { return currentId_++; }
 
 	/// @brief エディタを初期状態にリセットする
 	void ClearEditor();

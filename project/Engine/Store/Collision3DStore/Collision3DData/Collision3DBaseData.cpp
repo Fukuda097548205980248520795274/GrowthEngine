@@ -30,10 +30,10 @@ void Engine::Collision3DBaseData::Update()
 	instanceTable_.remove_if([](std::unique_ptr<BaseCollision3DInstance>& instance) 
 		{
 			// 衝突フラグをリセットする
-			instance->isCollision_ = false; 
+			instance->SetCollision(false);
 
 			// 衝突した相手のインスタンスをクリアする
-			instance->hitOpponents_.clear();
+			instance->GetHitOpponents().clear();
 
 			// 削除フラグが立っているインスタンスは削除する
 			if (instance->IsDelete()) 
@@ -68,13 +68,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 球 球
 			if (myInstance->GetType() == Collision3D::Type::Sphere && yourInstance->GetType() == Collision3D::Type::Sphere)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceSphere*>(myInstance.get())->param_, *static_cast<Collision3DInstanceSphere*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceSphere*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceSphere*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -83,13 +83,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// AABB AABB
 			if (myInstance->GetType() == Collision3D::Type::AABB && yourInstance->GetType() == Collision3D::Type::AABB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(myInstance.get())->param_, *static_cast<Collision3DInstanceAABB*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceAABB*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -98,13 +98,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// OBB OBB
 			if (myInstance->GetType() == Collision3D::Type::OBB && yourInstance->GetType() == Collision3D::Type::OBB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(myInstance.get())->param_, *static_cast<Collision3DInstanceOBB*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceOBB*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -113,13 +113,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 球 AABB
 			if (myInstance->GetType() == Collision3D::Type::Sphere && yourInstance->GetType() == Collision3D::Type::AABB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceSphere*>(myInstance.get())->param_, *static_cast<Collision3DInstanceAABB*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceSphere*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceAABB*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -128,13 +128,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// AABB 球
 			if (myInstance->GetType() == Collision3D::Type::AABB && yourInstance->GetType() == Collision3D::Type::Sphere)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceSphere*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceAABB*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceSphere*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceAABB*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -143,13 +143,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 球 OBB
 			if (myInstance->GetType() == Collision3D::Type::Sphere && yourInstance->GetType() == Collision3D::Type::OBB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceSphere*>(myInstance.get())->param_, *static_cast<Collision3DInstanceOBB*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceSphere*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceOBB*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -158,13 +158,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// OBB 球
 			if (myInstance->GetType() == Collision3D::Type::OBB && yourInstance->GetType() == Collision3D::Type::Sphere)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceSphere*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceOBB*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceSphere*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceOBB*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -173,13 +173,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// AABB OBB
 			if (myInstance->GetType() == Collision3D::Type::AABB && yourInstance->GetType() == Collision3D::Type::OBB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(myInstance.get())->param_, *static_cast<Collision3DInstanceOBB*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceOBB*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -188,13 +188,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// OBB AABB
 			if (myInstance->GetType() == Collision3D::Type::OBB && yourInstance->GetType() == Collision3D::Type::AABB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceOBB*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceOBB*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -203,13 +203,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// カプセル 球
 			if (myInstance->GetType() == Collision3D::Type::Capsule && yourInstance->GetType() == Collision3D::Type::Sphere)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(myInstance.get())->param_, *static_cast<Collision3DInstanceSphere*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceSphere*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -218,13 +218,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 球 カプセル
 			if (myInstance->GetType() == Collision3D::Type::Sphere && yourInstance->GetType() == Collision3D::Type::Capsule)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceSphere*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceSphere*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -233,13 +233,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// カプセル AABB
 			if (myInstance->GetType() == Collision3D::Type::Capsule && yourInstance->GetType() == Collision3D::Type::AABB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(myInstance.get())->param_, *static_cast<Collision3DInstanceAABB*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceAABB*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -248,13 +248,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// AABB カプセル
 			if (myInstance->GetType() == Collision3D::Type::AABB && yourInstance->GetType() == Collision3D::Type::Capsule)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceAABB*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceAABB*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -263,13 +263,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// カプセル OBB
 			if (myInstance->GetType() == Collision3D::Type::Capsule && yourInstance->GetType() == Collision3D::Type::OBB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(myInstance.get())->param_, *static_cast<Collision3DInstanceOBB*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceOBB*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -278,13 +278,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// OBB カプセル
 			if (myInstance->GetType() == Collision3D::Type::OBB && yourInstance->GetType() == Collision3D::Type::Capsule)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceOBB*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceCapsule*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceOBB*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -293,13 +293,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 平面　球
 			if (myInstance->GetType() == Collision3D::Type::Plane && yourInstance->GetType() == Collision3D::Type::Sphere)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(myInstance.get())->param_, *static_cast<Collision3DInstanceSphere*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceSphere*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -308,13 +308,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 球 平面
 			if (myInstance->GetType() == Collision3D::Type::Sphere && yourInstance->GetType() == Collision3D::Type::Plane)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceSphere*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceSphere*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -323,13 +323,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 平面 直線
 			if (myInstance->GetType() == Collision3D::Type::Plane && yourInstance->GetType() == Collision3D::Type::Line)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(myInstance.get())->param_, *static_cast<Collision3DInstanceLine*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceLine*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -338,13 +338,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 直線 平面
 			if (myInstance->GetType() == Collision3D::Type::Line && yourInstance->GetType() == Collision3D::Type::Plane)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceLine*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceLine*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -353,13 +353,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 平面 半直線
 			if (myInstance->GetType() == Collision3D::Type::Plane && yourInstance->GetType() == Collision3D::Type::Ray)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(myInstance.get())->param_, *static_cast<Collision3DInstanceRay*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceRay*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -368,13 +368,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 半直線 平面
 			if (myInstance->GetType() == Collision3D::Type::Ray && yourInstance->GetType() == Collision3D::Type::Plane)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceRay*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceRay*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -383,13 +383,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 平面 線分
 			if (myInstance->GetType() == Collision3D::Type::Plane && yourInstance->GetType() == Collision3D::Type::Segment)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(myInstance.get())->param_, *static_cast<Collision3DInstanceSegment*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceSegment*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -398,13 +398,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 線分 平面
 			if (myInstance->GetType() == Collision3D::Type::Segment && yourInstance->GetType() == Collision3D::Type::Plane)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceSegment*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstancePlane*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceSegment*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -413,13 +413,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// AABB 直線
 			if (myInstance->GetType() == Collision3D::Type::AABB && yourInstance->GetType() == Collision3D::Type::Line)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(myInstance.get())->param_, *static_cast<Collision3DInstanceLine*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceLine*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -428,13 +428,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 直線 AABB
 			if (myInstance->GetType() == Collision3D::Type::Line && yourInstance->GetType() == Collision3D::Type::AABB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceLine*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceLine*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -443,13 +443,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// AABB 半直線
 			if (myInstance->GetType() == Collision3D::Type::AABB && yourInstance->GetType() == Collision3D::Type::Ray)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(myInstance.get())->param_, *static_cast<Collision3DInstanceRay*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceRay*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -458,13 +458,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 半直線 AABB
 			if (myInstance->GetType() == Collision3D::Type::Ray && yourInstance->GetType() == Collision3D::Type::AABB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceRay*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceRay*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -473,13 +473,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// AABB 線分
 			if (myInstance->GetType() == Collision3D::Type::AABB && yourInstance->GetType() == Collision3D::Type::Segment)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(myInstance.get())->param_, *static_cast<Collision3DInstanceSegment*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceSegment*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -488,13 +488,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 線分 AABB
 			if (myInstance->GetType() == Collision3D::Type::Segment && yourInstance->GetType() == Collision3D::Type::AABB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceSegment*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceAABB*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceSegment*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -503,13 +503,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// OBB 直線
 			if (myInstance->GetType() == Collision3D::Type::OBB && yourInstance->GetType() == Collision3D::Type::Line)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(myInstance.get())->param_, *static_cast<Collision3DInstanceLine*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceLine*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -518,13 +518,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 直線 OBB
 			if (myInstance->GetType() == Collision3D::Type::Line && yourInstance->GetType() == Collision3D::Type::OBB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceLine*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceLine*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -533,13 +533,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// OBB 半直線
 			if (myInstance->GetType() == Collision3D::Type::OBB && yourInstance->GetType() == Collision3D::Type::Ray)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(myInstance.get())->param_, *static_cast<Collision3DInstanceRay*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceRay*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -548,13 +548,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 半直線 OBB
 			if (myInstance->GetType() == Collision3D::Type::Ray && yourInstance->GetType() == Collision3D::Type::OBB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceRay*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceRay*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -563,13 +563,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// OBB 線分 
 			if (myInstance->GetType() == Collision3D::Type::OBB && yourInstance->GetType() == Collision3D::Type::Segment)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(myInstance.get())->param_, *static_cast<Collision3DInstanceSegment*>(yourInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(myInstance.get())->GetParam(), *static_cast<Collision3DInstanceSegment*>(yourInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;
@@ -578,13 +578,13 @@ void Engine::Collision3DBaseData::CollisionCheck()
 			// 線分 OBB
 			if (myInstance->GetType() == Collision3D::Type::Segment && yourInstance->GetType() == Collision3D::Type::OBB)
 			{
-				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(yourInstance.get())->param_, *static_cast<Collision3DInstanceSegment*>(myInstance.get())->param_))
+				if (CollisionCheckFunc(*static_cast<Collision3DInstanceOBB*>(yourInstance.get())->GetParam(), *static_cast<Collision3DInstanceSegment*>(myInstance.get())->GetParam()))
 				{
 					// 衝突フラグを立てる
-					myInstance->isCollision_ = true;
+					myInstance->SetCollision(true);
 
 					// 衝突した相手のインスタンスを保存する
-					myInstance->hitOpponents_.push_back(yourInstance.get());
+					myInstance->GetHitOpponents().push_back(yourInstance.get());
 				}
 
 				continue;

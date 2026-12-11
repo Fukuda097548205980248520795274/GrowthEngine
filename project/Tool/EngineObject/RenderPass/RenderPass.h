@@ -20,6 +20,13 @@ public:
 	/// @brief レンダーパスを実行する
 	void Execute();
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::RenderPassData::Param* GetParam() { return param_; }
+
+
+private:
+
 	/// @brief パラメータ
 	Engine::RenderPassData::Param* param_ = nullptr;
 

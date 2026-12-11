@@ -19,7 +19,7 @@ void PostEffectManager::Initialize()
 
 	// スタイルチェンジ中の放射状ブラーの生成と初期化
 	styleChangeRadialBlur_ = std::make_unique<PostEffectRadialBlur>("StyleChange_RadialBlur");
-	styleChangeRadialBlur_->param_->samples = 8;
+	styleChangeRadialBlur_->GetParam()->samples = 8;
 
 	// スタイルチェンジ中のビネットの生成と初期化
 	styleChangeVignetting_ = std::make_unique<PostEffectVignetting>("StyleChange_Vignetting");
@@ -41,7 +41,7 @@ void PostEffectManager::Draw(Player* player)
 		{
 			damageWhiteNoiseTimer_ = kDamageWhiteNoiseDuration;
 			damageGaussianFilterTimer_ = kDamageGaussianFilterDuration;
-			damageWhiteNoise_->param_->time = 0.0f;
+			damageWhiteNoise_->GetParam()->time = 0.0f;
 		}
 
 		// ダメージを受けた場合のポストエフェクト
@@ -54,7 +54,7 @@ void PostEffectManager::Draw(Player* player)
 			float t = std::clamp(1.0f - (damageGaussianFilterTimer_ / kDamageGaussianFilterDuration), 0.0f, 1.0f);
 
 			// ガウシアンフィルターの強さを補間する
-			damageGaussianFilter_->param_->sigma = Lerp(10.0f, 0.001f, 1.0f - std::powf(1.0f - t, 3.0f));
+			damageGaussianFilter_->GetParam()->sigma = Lerp(10.0f, 0.001f, 1.0f - std::powf(1.0f - t, 3.0f));
 
 			damageGaussianFilter_->Draw();
 		}
@@ -64,12 +64,12 @@ void PostEffectManager::Draw(Player* player)
 		{
 			float dt = engine_->GetDeltaTime();
 			damageWhiteNoiseTimer_ -= dt;
-			damageWhiteNoise_->param_->time += dt;
+			damageWhiteNoise_->GetParam()->time += dt;
 
 			// 補間係数
 			float t = std::clamp(1.0f - (damageWhiteNoiseTimer_ / kDamageWhiteNoiseDuration), 0.0f, 1.0f);
 
-			damageWhiteNoise_->param_->noiseIntensity = Lerp(0.25f, 0.001f, t);
+			damageWhiteNoise_->GetParam()->noiseIntensity = Lerp(0.25f, 0.001f, t);
 
 			// エフェクトを描画する
 			damageWhiteNoise_->Draw();
@@ -91,7 +91,7 @@ void PostEffectManager::Draw(Player* player)
 			float t = std::clamp(1.0f - (chargeAttackTimer_ / kChargeAttackDuration), 0.0f, 1.0f);
 
 			// グレースケールの強さを補間する
-			chargeAttackGrayscale_->param_->intensity = Lerp(1.0f, 0.0f, t);
+			chargeAttackGrayscale_->GetParam()->intensity = Lerp(1.0f, 0.0f, t);
 
 			// エフェクトを描画する
 			chargeAttackGrayscale_->Draw();
@@ -109,15 +109,15 @@ void PostEffectManager::Draw(Player* player)
 				float tNormalized = t / 0.25f; // 0.0fから1.0fの範囲に正規化
 				float easing = 1.0f - std::powf(1.0f - tNormalized, 3.0f); // イージング関数を適用して強さを調整
 
-				styleChangeGrayscale_->param_->intensity = Lerp(0.0f, kStyleChangeGrayscaleIntensity, easing);
-				styleChangeVignetting_->param_->intensity = Lerp(0.0f, kStyleChangeVignettingIntensity, easing);
+				styleChangeGrayscale_->GetParam()->intensity = Lerp(0.0f, kStyleChangeGrayscaleIntensity, easing);
+				styleChangeVignetting_->GetParam()->intensity = Lerp(0.0f, kStyleChangeVignettingIntensity, easing);
 			}
 			else if (t >= 0.25f && t < 0.95f)
 			{
 				float tNormalized = (t - 0.25f) / 0.5f; // 0.0fから1.0fの範囲に正規化
 				float easing = 1.0f - std::powf(1.0f - tNormalized, 2.0f); // イージング関数を適用して強さを調整
 
-				styleChangeGrayscale_->param_->intensity = Lerp(kStyleChangeGrayscaleIntensity, 0.0f, easing);
+				styleChangeGrayscale_->GetParam()->intensity = Lerp(kStyleChangeGrayscaleIntensity, 0.0f, easing);
 			}
 
 			if (t < 0.75f)
@@ -125,7 +125,7 @@ void PostEffectManager::Draw(Player* player)
 				float tNormalized = t / 0.75f; // 0.0fから1.0fの範囲に正規化
 				float easing = 1.0f - std::powf(1.0f - tNormalized, 4.0f); // イージング関数を適用して強さを調整
 
-				styleChangeRadialBlur_->param_->power = Lerp(kStyleChangeRadialBlurPower, 0.0f, easing);
+				styleChangeRadialBlur_->GetParam()->power = Lerp(kStyleChangeRadialBlurPower, 0.0f, easing);
 			}
 
 			if (t < 0.3f)
@@ -133,7 +133,7 @@ void PostEffectManager::Draw(Player* player)
 				float tNormalized = t / 0.3f; // 0.0fから1.0fの範囲に正規化
 				float easing = 1.0f - std::powf(1.0f - tNormalized, 4.0f); // イージング関数を適用して強さを調整
 
-				styleChangeVignetting_->param_->intensity = Lerp(kStyleChangeVignettingIntensity, 0.0f, easing);
+				styleChangeVignetting_->GetParam()->intensity = Lerp(kStyleChangeVignettingIntensity, 0.0f, easing);
 			}
 
 			// スタイルに応じたエフェクトの色を設定
@@ -141,14 +141,14 @@ void PostEffectManager::Draw(Player* player)
 			{
 			// 旋嵐スタイル
 			case FightStyle::Tempest:
-				styleChangeGrayscale_->param_->tint = kTempestStyleGrayscaleColor;
-				styleChangeVignetting_->param_->color = kTempestStyleVignettingColor;
+				styleChangeGrayscale_->GetParam()->tint = kTempestStyleGrayscaleColor;
+				styleChangeVignetting_->GetParam()->color = kTempestStyleVignettingColor;
 				break;
 
 			// 撃鉄スタイル
 			case FightStyle::Hammer:
-				styleChangeGrayscale_->param_->tint = kHammerStyleGrayscaleColor;
-				styleChangeVignetting_->param_->color = kHammerStyleVignettingColor;
+				styleChangeGrayscale_->GetParam()->tint = kHammerStyleGrayscaleColor;
+				styleChangeVignetting_->GetParam()->color = kHammerStyleVignettingColor;
 				break;
 			}
 

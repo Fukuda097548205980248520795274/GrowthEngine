@@ -37,36 +37,36 @@ void StageEditorUIPlacement::DrawUI(std::vector<PlacementData>& placementList, i
 	// オブジェクト配置モードのUIを描画
 	ImGui::Text("--- オブジェクト配置 ---");
 
-	static PlacementData currentData;
-	static bool isInitialized = false;
-	if (!isInitialized)
+	static PlacementData sCurrentData;
+	static bool sIsInitialized = false;
+	if (!sIsInitialized)
 	{
-		currentData.category = EditCategory::Character;
-		currentData.subType = 0;
-		currentData.position = Vector3(0.0f, 0.0f, 0.0f);
-		currentData.rotate_ = Vector3(0.0f, 0.0f, 0.0f);
-		currentData.scale = Vector3(1.0f, 1.0f, 1.0f);
-		currentData.instancePtr = std::monostate{};
-		currentData.name[0] = '\0';
-		currentData.templateName[0] = '\0';
-		currentData.eventType = 0;
-		currentData.isBattleAreaStart = false;
-		currentData.isGameClear = false;
-		currentData.eventStageDataFileName[0] = '\0';
-		currentData.eventCutsceneName[0] = '\0';
-		currentData.targetNavMeshGroupId = 0;
-		currentData.targetNavMeshState = true;
+		sCurrentData.category = EditCategory::Character;
+		sCurrentData.subType = 0;
+		sCurrentData.position = Vector3(0.0f, 0.0f, 0.0f);
+		sCurrentData.rotate_ = Vector3(0.0f, 0.0f, 0.0f);
+		sCurrentData.scale = Vector3(1.0f, 1.0f, 1.0f);
+		sCurrentData.instancePtr = std::monostate{};
+		sCurrentData.name[0] = '\0';
+		sCurrentData.templateName[0] = '\0';
+		sCurrentData.eventType = 0;
+		sCurrentData.isBattleAreaStart = false;
+		sCurrentData.isGameClear = false;
+		sCurrentData.eventStageDataFileName[0] = '\0';
+		sCurrentData.eventCutsceneName[0] = '\0';
+		sCurrentData.targetNavMeshGroupId = 0;
+		sCurrentData.targetNavMeshState = true;
 
-		isInitialized = true;
+		sIsInitialized = true;
 	}
 
 	// 配置モードの選択
-	static int placementMode = 0;
-	ImGui::RadioButton("テンプレートから配置", &placementMode, 0); ImGui::SameLine();
-	ImGui::RadioButton("ステージオブジェクト直配置", &placementMode, 1);
+	static int sPlacementMode = 0;
+	ImGui::RadioButton("テンプレートから配置", &sPlacementMode, 0); ImGui::SameLine();
+	ImGui::RadioButton("ステージオブジェクト直配置", &sPlacementMode, 1);
 	ImGui::Separator();
 
-	if (placementMode == 0)
+	if (sPlacementMode == 0)
 	{
 		// プレハブ (テンプレート) の選択
 		if (ImGui::CollapsingHeader("プレハブ (テンプレート)", ImGuiTreeNodeFlags_DefaultOpen))
@@ -88,8 +88,8 @@ void StageEditorUIPlacement::DrawUI(std::vector<PlacementData>& placementList, i
 						selectedPrefabIdx_ = i;
 
 						// 選択されたプレハブを currentData に適用
-						strcpy_s(currentData.templateName, sizeof(currentData.templateName), prefabNames[i].c_str());
-						currentData.instancePtr = std::monostate{};
+						strcpy_s(sCurrentData.templateName, sizeof(sCurrentData.templateName), prefabNames[i].c_str());
+						sCurrentData.instancePtr = std::monostate{};
 					}
 
 					// 選択されたアイテムにフォーカスを設定
@@ -104,20 +104,20 @@ void StageEditorUIPlacement::DrawUI(std::vector<PlacementData>& placementList, i
 	else
 	{
 		// テンプレートなしの直配置パラメータ
-		currentData.templateName[0] = '\0'; // テンプレート名をクリア
-		currentData.category = EditCategory::Object;
+		sCurrentData.templateName[0] = '\0'; // テンプレート名をクリア
+		sCurrentData.category = EditCategory::Object;
 
 		if (ImGui::CollapsingHeader("ステージオブジェクト設定", ImGuiTreeNodeFlags_DefaultOpen))
 		{
 			// ステージオブジェクトの小分類を選択するプルダウンメニューを描画
-			StageEditorUIHelper::StageObjectSubTypePullDown(currentData.subType, isDirty);
+			StageEditorUIHelper::StageObjectSubTypePullDown(sCurrentData.subType, isDirty);
 
 			// イベントトリガー選択時のみ個別の基本パラメータを設定
-			if (currentData.subType == static_cast<int>(StageObject::StageObjectTag::StaticEventTrigger))
+			if (sCurrentData.subType == static_cast<int>(StageObject::StageObjectTag::StaticEventTrigger))
 			{
-				StageEditorUIHelper::EventTypePullDown(currentData, isDirty);
-				ImGui::Checkbox("戦闘エリア開始", &currentData.isBattleAreaStart);
-				ImGui::Checkbox("ゲームクリア", &currentData.isGameClear);
+				StageEditorUIHelper::EventTypePullDown(sCurrentData, isDirty);
+				ImGui::Checkbox("戦闘エリア開始", &sCurrentData.isBattleAreaStart);
+				ImGui::Checkbox("ゲームクリア", &sCurrentData.isGameClear);
 			}
 		}
 	}
@@ -132,7 +132,7 @@ void StageEditorUIPlacement::DrawUI(std::vector<PlacementData>& placementList, i
 		isDirty = true;
 
 		// 新しい配置データを初期化
-		PlacementData newData = currentData;
+		PlacementData newData = sCurrentData;
 		newData.instancePtr = std::monostate{};
 
 		// 実際のゲーム画面に生成してリストに追加

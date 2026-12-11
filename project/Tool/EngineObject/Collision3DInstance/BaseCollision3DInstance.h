@@ -25,16 +25,28 @@ namespace Engine
 		/// @brief 削除
 		void Delete() { isDelete_ = true; }
 
-		/// @brief 衝突したかどうか
-		bool isCollision_ = false;
+		/// @brief 衝突の有無を設定する
+		/// @param isCollision 
+		void SetCollision(bool isCollision) { isCollision_ = isCollision; }
 
-		/// @brief 衝突した相手の衝突判定インスタンス
-		std::vector<BaseCollision3DInstance*> hitOpponents_;
+		/// @brief 衝突したかどうか
+		/// @return 
+		bool IsCollision()const { return isCollision_; }
+
+		/// @brief 衝突した相手の衝突判定インスタンスを取得する
+		/// @return 
+		std::vector<BaseCollision3DInstance*>& GetHitOpponents() { return hitOpponents_; }
 
 	protected:
 
 		/// @brief 種類
 		Collision3D::Type type_;
+
+		/// @brief 衝突したかどうか
+		bool isCollision_ = false;
+
+		/// @brief 衝突した相手の衝突判定インスタンス
+		std::vector<BaseCollision3DInstance*> hitOpponents_;
 
 	private:
 

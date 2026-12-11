@@ -48,7 +48,7 @@ public:
 
 	/// @brief 位置を設定する
 	/// @param position 
-	void SetPosition(const Vector2& position) { worldTransform_->translate_ = position; }
+	void SetPosition(const Vector2& position) { worldTransform_->SetTranslate(position); }
 
 	/// @brief 位置を設定する
 	/// @param position 
@@ -88,12 +88,12 @@ public:
 
 	/// @brief HUDの更新を有効にするかどうかを設定する
 	/// @param enabled 
-	static void SetUpdateEnabled(bool enabled) { updateEnabled_ = enabled; }
+	static void SetUpdateEnabled(bool enabled) { sUpdateEnabled_ = enabled; }
 
 
 protected:
 
 	// HUDの更新を有効にするかどうか
-	static bool updateEnabled_;
+	static bool sUpdateEnabled_;
 };
 

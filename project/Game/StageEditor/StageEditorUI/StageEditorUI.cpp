@@ -396,14 +396,14 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 	if (ImGui::BeginPopup("New Stage Popup"))
 	{
 		// 新しいファイル名の入力
-		static char newFileName[64] = "";
-		ImGui::InputText("ファイル名", newFileName, 64);
+		static char sNewFileName[64] = "";
+		ImGui::InputText("ファイル名", sNewFileName, 64);
 
 		// 作成ボタン
 		if (ImGui::Button("作成"))
 		{
 			// 入力されたファイル名に ".json" 拡張子を付加する
-			std::string fileName = newFileName;
+			std::string fileName = sNewFileName;
 			if (fileName.find(".json") == std::string::npos) fileName += ".json";
 
 			// 実行中に新しいステージを作成する場合は、先に実行を停止する
@@ -455,8 +455,8 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 	int columnCount = std::max(1, static_cast<int>(panelWidth / cellSize));
 
 	// ポップアップを開くための状態管理変数
-	static std::string fileToCopy = "";
-	static std::string fileToDelete = "";
+	static std::string sFileToCopy = "";
+	static std::string sFileToDelete = "";
 
 	// テーブルを開始
 	if (ImGui::BeginTable("StageAssetGrid", columnCount))
@@ -554,7 +554,7 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 				// コピー
 				if (ImGui::MenuItem("コピー", nullptr, false, !isPlaying))
 				{
-					fileToCopy = file;
+					sFileToCopy = file;
 				}
 
 				ImGui::Separator();
@@ -563,7 +563,7 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 				ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.3f, 0.3f, 1.0f));
 				if (ImGui::MenuItem("削除", nullptr, false, !isPlaying))
 				{
-					fileToDelete = file;
+					sFileToDelete = file;
 				}
 				ImGui::PopStyleColor();
 
@@ -631,7 +631,7 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 
 
 	// コピー対象が設定されていればモーダルを開く
-	if (!fileToCopy.empty() && !ImGui::IsPopupOpen("Copy Stage"))
+	if (!sFileToCopy.empty() && !ImGui::IsPopupOpen("Copy Stage"))
 	{
 		ImGui::OpenPopup("Copy Stage");
 	}
@@ -639,15 +639,15 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 	// コピー実行用のモーダルウィンドウ
 	if (ImGui::BeginPopupModal("Copy Stage", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 	{
-		ImGui::Text("'%s' に コピー:", fileToCopy.c_str());
-		static char copyFileName[64] = "";
+		ImGui::Text("'%s' に コピー:", sFileToCopy.c_str());
+		static char sCopyFileName[64] = "";
 
-		ImGui::InputText("新規ファイル名", copyFileName, 64);
+		ImGui::InputText("新規ファイル名", sCopyFileName, 64);
 
 		// コピー ボタン
 		if (ImGui::Button("Copy", ImVec2(120, 0)))
 		{
-			std::string newFileNameStr = copyFileName;
+			std::string newFileNameStr = sCopyFileName;
 			if (!newFileNameStr.empty())
 			{
 				// 入力されたファイル名に ".json" 拡張子を付加する
@@ -655,11 +655,11 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 					newFileNameStr += ".json";
 
 				// コピー元のファイルをコピーして新しいファイルを作成する
-				fileManager_->CopyStageFile(fileToCopy, newFileNameStr);
+				fileManager_->CopyStageFile(sFileToCopy, newFileNameStr);
 			}
 
-			fileToCopy = ""; // 対象をクリア
-			copyFileName[0] = '\0'; // 入力欄をクリア
+			sFileToCopy = ""; // 対象をクリア
+			sCopyFileName[0] = '\0'; // 入力欄をクリア
 			ImGui::CloseCurrentPopup();
 		}
 
@@ -668,8 +668,8 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 		// キャンセル ボタン
 		if (ImGui::Button("キャンセル", ImVec2(120, 0)))
 		{
-			fileToCopy = "";
-			copyFileName[0] = '\0';
+			sFileToCopy = "";
+			sCopyFileName[0] = '\0';
 			ImGui::CloseCurrentPopup();
 		}
 		ImGui::EndPopup();
@@ -678,7 +678,7 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 
 
 	// 削除対象が設定されていればモーダルを開く
-	if (!fileToDelete.empty())
+	if (!sFileToDelete.empty())
 	{
 		ImGui::OpenPopup("Delete Confirmation");
 	}
@@ -687,9 +687,9 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 	if (ImGui::BeginPopupModal("Delete Confirmation", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 	{
 		// パスからファイル名だけを抽出して表示
-		std::string targetName = std::filesystem::path(fileToDelete).filename().string();
+		std::string targetName = std::filesystem::path(sFileToDelete).filename().string();
 
-		ImGui::Text("'%s' を削除してもよろしいですか？", fileToDelete.c_str());
+		ImGui::Text("'%s' を削除してもよろしいですか？", sFileToDelete.c_str());
 		ImGui::Separator();
 
 		// はい ボタン
@@ -697,7 +697,7 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 		if (ImGui::Button("削除", ImVec2(120, 0)))
 		{
 			// 物理的にファイルを削除
-			std::filesystem::remove("./Assets/Parameter/StageData/" + fileToDelete);
+			std::filesystem::remove("./Assets/Parameter/StageData/" + sFileToDelete);
 
 			// もし現在開いているファイルを削除した場合は、エディタの情報をリセットする
 			if (currentFileName == targetName)
@@ -713,7 +713,7 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 				selectedIndex_ = -1;
 			}
 
-			fileToDelete = ""; // 対象をクリア
+			sFileToDelete = ""; // 対象をクリア
 			ImGui::CloseCurrentPopup();
 		}
 		ImGui::PopStyleColor();
@@ -725,7 +725,7 @@ void StageEditorUI::DrawAssetWindow(std::vector<PlacementData>& placementList, s
 		// キャンセル ボタン
 		if (ImGui::Button("キャンセル", ImVec2(120, 0)))
 		{
-			fileToDelete = ""; // キャンセル時は対象をクリアするだけ
+			sFileToDelete = ""; // キャンセル時は対象をクリアするだけ
 			ImGui::CloseCurrentPopup();
 		}
 

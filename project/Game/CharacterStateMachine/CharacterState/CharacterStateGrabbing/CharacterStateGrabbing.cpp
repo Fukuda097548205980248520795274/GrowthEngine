@@ -37,7 +37,7 @@ void CharacterStateGrabbing::Update(float dt)
 	grabTarget_->SetPosition(handPos + Vector3(0.0f, -1.2f, 0.1f));
 
 	// 掴んでいる相手の向きを、自分の向きと逆にする
-	grabTargetTransform->rotate_ = Vector3(0.0f, ownerTransform->rotate_.y + std::numbers::pi_v<float>, 0.0f);
+	grabTargetTransform->SetRotate(Vector3(0.0f, ownerTransform->GetRotate().y + std::numbers::pi_v<float>, 0.0f));
 
 	// 掴んでいる相手が掴まれていない場合は、状態を解除する
 	if (!grabTarget_->IsGrabbed())

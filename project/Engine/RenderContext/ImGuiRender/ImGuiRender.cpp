@@ -508,10 +508,10 @@ void Engine::ImGuiRender::FrameStart()
 /// @brief Dockスペースを作成する
 void Engine::ImGuiRender::CreateDockSpace()
 {
-	static bool opt_fullscreen = true;
+	static bool sOptfullscreen = true;
 	ImGuiWindowFlags window_flags = ImGuiWindowFlags_NoDocking;
 
-	if (opt_fullscreen)
+	if (sOptfullscreen)
 	{
 		ImGuiViewport* viewport = ImGui::GetMainViewport();
 		ImGui::SetNextWindowPos(viewport->WorkPos);
@@ -531,8 +531,8 @@ void Engine::ImGuiRender::CreateDockSpace()
 	ImGui::PopStyleVar(3); // WindowPadding, Rounding, BorderSizeを戻す
 
 	// DockSpace作成（バーなし、背景のみ）
-	ImGuiID dockspace_id = ImGui::GetID("MyDockSpace");
-	ImGui::DockSpace(dockspace_id, ImVec2(0.0f, 0.0f), ImGuiDockNodeFlags_None);
+	ImGuiID dockspaceId = ImGui::GetID("MyDockSpace");
+	ImGui::DockSpace(dockspaceId, ImVec2(0.0f, 0.0f), ImGuiDockNodeFlags_None);
 
 	ImGui::End();
 }

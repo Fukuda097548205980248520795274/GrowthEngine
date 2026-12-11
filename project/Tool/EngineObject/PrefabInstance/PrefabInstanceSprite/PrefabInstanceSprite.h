@@ -13,6 +13,13 @@ public:
 	/// @brief 描画処理
 	void Draw() override;
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Prefab2D::Sprite::Instance::Param* GetParam() { return &param_; }
+
+
+private:
+
 	/// @brief パラメータ
 	Engine::Prefab2D::Sprite::Instance::Param param_;
 

@@ -4,13 +4,13 @@
 BossHP::~BossHP()
 {
 	// 後ろ側のhpのスプライトを削除する
-	if (hpBackLeftSprite_)hpBackLeftSprite_->isDelete_ = true;
+	if (hpBackLeftSprite_)hpBackLeftSprite_->SetIsDelete(true);
 	hpBackLeftSprite_ = nullptr;
 
-	if (hpBackMiddleSprite_)hpBackMiddleSprite_->isDelete_ = true;
+	if (hpBackMiddleSprite_)hpBackMiddleSprite_->SetIsDelete(true);
 	hpBackMiddleSprite_ = nullptr;
 
-	if (hpBackRightSprite_)hpBackRightSprite_->isDelete_ = true;
+	if (hpBackRightSprite_)hpBackRightSprite_->SetIsDelete(true);
 	hpBackRightSprite_ = nullptr;
 }
 
@@ -62,26 +62,26 @@ void BossHP::Initialize(const InitData& initData)
 	hpSeparatorSprite_ = initData.hpSeparatorSprite;
 
 	// ワールドトランスフォームを設定する
-	worldTransform_->translate_ = initData.position;
-	worldTransform_->scale_ = initData.scale;
+	worldTransform_->SetTranslate(initData.position);
+	worldTransform_->SetScale(initData.scale);
 
 	// 親を設定する
-	hpFrameMiddleSprite_->param_.parent = worldTransform_.get();
-	hpFrameLeftSprite_->param_.parent = worldTransform_.get();
-	hpFrameRightSprite_->param_.parent = worldTransform_.get();
-	hpMiddleSprite_->param_.parent = worldTransform_.get();
-	hpLeftSprite_->param_.parent = worldTransform_.get();
-	hpRightSprite_->param_.parent = worldTransform_.get();
-	hpBackMiddleSprite_->param_.parent = worldTransform_.get();
-	hpBackLeftSprite_->param_.parent = worldTransform_.get();
-	hpBackRightSprite_->param_.parent = worldTransform_.get();
-	delayHpLeftSprite_->param_.parent = worldTransform_.get();
-	delayHpMiddleSprite_->param_.parent = worldTransform_.get();
-	delayHpRightSprite_->param_.parent = worldTransform_.get();
-	delayHpFrontLeftSprite_->param_.parent = worldTransform_.get();
-	delayHpFrontMiddleSprite_->param_.parent = worldTransform_.get();
-	delayHpFrontRightSprite_->param_.parent = worldTransform_.get();
-	hpSeparatorSprite_->param_.parent = worldTransform_.get();
+	hpFrameMiddleSprite_->GetParam()->parent = worldTransform_.get();
+	hpFrameLeftSprite_->GetParam()->parent = worldTransform_.get();
+	hpFrameRightSprite_->GetParam()->parent = worldTransform_.get();
+	hpMiddleSprite_->GetParam()->parent = worldTransform_.get();
+	hpLeftSprite_->GetParam()->parent = worldTransform_.get();
+	hpRightSprite_->GetParam()->parent = worldTransform_.get();
+	hpBackMiddleSprite_->GetParam()->parent = worldTransform_.get();
+	hpBackLeftSprite_->GetParam()->parent = worldTransform_.get();
+	hpBackRightSprite_->GetParam()->parent = worldTransform_.get();
+	delayHpLeftSprite_->GetParam()->parent = worldTransform_.get();
+	delayHpMiddleSprite_->GetParam()->parent = worldTransform_.get();
+	delayHpRightSprite_->GetParam()->parent = worldTransform_.get();
+	delayHpFrontLeftSprite_->GetParam()->parent = worldTransform_.get();
+	delayHpFrontMiddleSprite_->GetParam()->parent = worldTransform_.get();
+	delayHpFrontRightSprite_->GetParam()->parent = worldTransform_.get();
+	hpSeparatorSprite_->GetParam()->parent = worldTransform_.get();
 
 
 	// HPの割合を計算する
@@ -96,46 +96,46 @@ void BossHP::Initialize(const InitData& initData)
 	float delayHpWidth = hpBarWidth * delayHpRate;
 
 	// スケールと位置を設定する
-	hpFrameMiddleSprite_->param_.transform.scale.x = static_cast<float>(width_ / 2);
-	hpFrameLeftSprite_->param_.transform.translate.x = -hpFrameMiddleSprite_->param_.transform.scale.x;
-	hpFrameRightSprite_->param_.transform.translate.x = hpFrameMiddleSprite_->param_.transform.scale.x;
+	hpFrameMiddleSprite_->GetParam()->transform.scale.x = static_cast<float>(width_ / 2);
+	hpFrameLeftSprite_->GetParam()->transform.translate.x = -hpFrameMiddleSprite_->GetParam()->transform.scale.x;
+	hpFrameRightSprite_->GetParam()->transform.translate.x = hpFrameMiddleSprite_->GetParam()->transform.scale.x;
 
 	// 後ろ側HPのスケールと位置を設定する
-	hpBackLeftSprite_->param_.transform.translate.x = -hpBarWidth;
-	hpBackMiddleSprite_->param_.transform.translate.x = hpBackLeftSprite_->param_.transform.translate.x;
-	hpBackMiddleSprite_->param_.transform.scale.x = hpBarWidth;
-	hpBackRightSprite_->param_.transform.translate.x = hpBackMiddleSprite_->param_.transform.translate.x + hpBackMiddleSprite_->param_.transform.scale.x * 2.0f;
+	hpBackLeftSprite_->GetParam()->transform.translate.x = -hpBarWidth;
+	hpBackMiddleSprite_->GetParam()->transform.translate.x = hpBackLeftSprite_->GetParam()->transform.translate.x;
+	hpBackMiddleSprite_->GetParam()->transform.scale.x = hpBarWidth;
+	hpBackRightSprite_->GetParam()->transform.translate.x = hpBackMiddleSprite_->GetParam()->transform.translate.x + hpBackMiddleSprite_->GetParam()->transform.scale.x * 2.0f;
 
 	// 前側HPのスケールと位置を設定する
-	hpLeftSprite_->param_.transform.translate.x = -hpBarWidth;
-	hpMiddleSprite_->param_.transform.translate.x = hpLeftSprite_->param_.transform.translate.x;
-	hpMiddleSprite_->param_.transform.scale.x = hpWidth;
-	hpRightSprite_->param_.transform.translate.x = hpMiddleSprite_->param_.transform.translate.x + hpMiddleSprite_->param_.transform.scale.x * 2.0f;
+	hpLeftSprite_->GetParam()->transform.translate.x = -hpBarWidth;
+	hpMiddleSprite_->GetParam()->transform.translate.x = hpLeftSprite_->GetParam()->transform.translate.x;
+	hpMiddleSprite_->GetParam()->transform.scale.x = hpWidth;
+	hpRightSprite_->GetParam()->transform.translate.x = hpMiddleSprite_->GetParam()->transform.translate.x + hpMiddleSprite_->GetParam()->transform.scale.x * 2.0f;
 
 	// 遅延HPのスケールと位置を設定する
-	delayHpLeftSprite_->param_.transform.translate.x = -hpBarWidth;
-	delayHpMiddleSprite_->param_.transform.translate.x = delayHpLeftSprite_->param_.transform.translate.x;
-	delayHpMiddleSprite_->param_.transform.scale.x = delayHpWidth;
-	delayHpRightSprite_->param_.transform.translate.x = delayHpMiddleSprite_->param_.transform.translate.x + delayHpMiddleSprite_->param_.transform.scale.x * 2.0f;
+	delayHpLeftSprite_->GetParam()->transform.translate.x = -hpBarWidth;
+	delayHpMiddleSprite_->GetParam()->transform.translate.x = delayHpLeftSprite_->GetParam()->transform.translate.x;
+	delayHpMiddleSprite_->GetParam()->transform.scale.x = delayHpWidth;
+	delayHpRightSprite_->GetParam()->transform.translate.x = delayHpMiddleSprite_->GetParam()->transform.translate.x + delayHpMiddleSprite_->GetParam()->transform.scale.x * 2.0f;
 
 	// ゲージ区切りのスケールと位置を設定する
-	hpSeparatorSprite_->param_.transform.translate = Vector2(hpRightSprite_->param_.transform.translate.x, hpRightSprite_->param_.transform.translate.y);
+	hpSeparatorSprite_->GetParam()->transform.translate = Vector2(hpRightSprite_->GetParam()->transform.translate.x, hpRightSprite_->GetParam()->transform.translate.y);
 
 
 
 	// 色を設定する
-	hpFrameLeftSprite_->param_.material.color.w = alpha_;
-	hpFrameMiddleSprite_->param_.material.color.w = alpha_;
-	hpFrameRightSprite_->param_.material.color.w = alpha_;
-	hpLeftSprite_->param_.material.color = Vector4(color_.x, color_.y, color_.z, alpha_);
-	hpMiddleSprite_->param_.material.color = Vector4(color_.x, color_.y, color_.z, alpha_);
-	hpRightSprite_->param_.material.color = Vector4(color_.x, color_.y, color_.z, alpha_);
-	delayHpLeftSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
-	delayHpMiddleSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
-	delayHpRightSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
-	delayHpFrontLeftSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
-	delayHpFrontMiddleSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
-	delayHpFrontRightSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
+	hpFrameLeftSprite_->GetParam()->material.color.w = alpha_;
+	hpFrameMiddleSprite_->GetParam()->material.color.w = alpha_;
+	hpFrameRightSprite_->GetParam()->material.color.w = alpha_;
+	hpLeftSprite_->GetParam()->material.color = Vector4(color_.x, color_.y, color_.z, alpha_);
+	hpMiddleSprite_->GetParam()->material.color = Vector4(color_.x, color_.y, color_.z, alpha_);
+	hpRightSprite_->GetParam()->material.color = Vector4(color_.x, color_.y, color_.z, alpha_);
+	delayHpLeftSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
+	delayHpMiddleSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
+	delayHpRightSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
+	delayHpFrontLeftSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
+	delayHpFrontMiddleSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
+	delayHpFrontRightSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha_);
 
 	// ワールドトランスフォームを更新する
 	worldTransform_->Update();
@@ -162,9 +162,9 @@ void BossHP::Update()
 
 
 	// スケールと位置を設定する
-	hpFrameMiddleSprite_->param_.transform.scale.x = static_cast<float>(width_ / 2);
-	hpFrameLeftSprite_->param_.transform.translate.x = -hpFrameMiddleSprite_->param_.transform.scale.x;
-	hpFrameRightSprite_->param_.transform.translate.x = hpFrameMiddleSprite_->param_.transform.scale.x;
+	hpFrameMiddleSprite_->GetParam()->transform.scale.x = static_cast<float>(width_ / 2);
+	hpFrameLeftSprite_->GetParam()->transform.translate.x = -hpFrameMiddleSprite_->GetParam()->transform.scale.x;
+	hpFrameRightSprite_->GetParam()->transform.translate.x = hpFrameMiddleSprite_->GetParam()->transform.scale.x;
 
 	int32_t oneGageCurrentHp = currentHP_ % kOneGageHp;
 	int32_t oneGageDelayHp = delayHP_ % kOneGageHp;
@@ -183,32 +183,32 @@ void BossHP::Update()
 	float delayHpFrontWidth = hpBarWidth * delayHpRate;
 
 	// 後ろ側HPのスケールと位置を設定する
-	hpBackLeftSprite_->param_.transform.translate.x = -hpBarWidth;
-	hpBackMiddleSprite_->param_.transform.translate.x = hpBackLeftSprite_->param_.transform.translate.x;
-	hpBackMiddleSprite_->param_.transform.scale.x = hpBarWidth;
-	hpBackRightSprite_->param_.transform.translate.x = hpBackMiddleSprite_->param_.transform.translate.x + hpBackMiddleSprite_->param_.transform.scale.x * 2.0f;
+	hpBackLeftSprite_->GetParam()->transform.translate.x = -hpBarWidth;
+	hpBackMiddleSprite_->GetParam()->transform.translate.x = hpBackLeftSprite_->GetParam()->transform.translate.x;
+	hpBackMiddleSprite_->GetParam()->transform.scale.x = hpBarWidth;
+	hpBackRightSprite_->GetParam()->transform.translate.x = hpBackMiddleSprite_->GetParam()->transform.translate.x + hpBackMiddleSprite_->GetParam()->transform.scale.x * 2.0f;
 
 	// 前側HPのスケールと位置を設定する
-	hpLeftSprite_->param_.transform.translate.x = -hpBarWidth;
-	hpMiddleSprite_->param_.transform.translate.x = hpLeftSprite_->param_.transform.translate.x;
-	hpMiddleSprite_->param_.transform.scale.x = hpWidth;
-	hpRightSprite_->param_.transform.translate.x = hpMiddleSprite_->param_.transform.translate.x + hpMiddleSprite_->param_.transform.scale.x * 2.0f;
+	hpLeftSprite_->GetParam()->transform.translate.x = -hpBarWidth;
+	hpMiddleSprite_->GetParam()->transform.translate.x = hpLeftSprite_->GetParam()->transform.translate.x;
+	hpMiddleSprite_->GetParam()->transform.scale.x = hpWidth;
+	hpRightSprite_->GetParam()->transform.translate.x = hpMiddleSprite_->GetParam()->transform.translate.x + hpMiddleSprite_->GetParam()->transform.scale.x * 2.0f;
 
 	// 遅延HPのスケールと位置を設定する
-	delayHpLeftSprite_->param_.transform.translate.x = -hpBarWidth;
-	delayHpMiddleSprite_->param_.transform.translate.x = delayHpLeftSprite_->param_.transform.translate.x;
-	if (delayHP_ / kOneGageHp > currentHP_ / kOneGageHp)delayHpMiddleSprite_->param_.transform.scale.x = hpBarWidth;
-	else delayHpMiddleSprite_->param_.transform.scale.x = delayHpFrontWidth;
-	delayHpRightSprite_->param_.transform.translate.x = delayHpMiddleSprite_->param_.transform.translate.x + delayHpMiddleSprite_->param_.transform.scale.x * 2.0f;
+	delayHpLeftSprite_->GetParam()->transform.translate.x = -hpBarWidth;
+	delayHpMiddleSprite_->GetParam()->transform.translate.x = delayHpLeftSprite_->GetParam()->transform.translate.x;
+	if (delayHP_ / kOneGageHp > currentHP_ / kOneGageHp)delayHpMiddleSprite_->GetParam()->transform.scale.x = hpBarWidth;
+	else delayHpMiddleSprite_->GetParam()->transform.scale.x = delayHpFrontWidth;
+	delayHpRightSprite_->GetParam()->transform.translate.x = delayHpMiddleSprite_->GetParam()->transform.translate.x + delayHpMiddleSprite_->GetParam()->transform.scale.x * 2.0f;
 
 	// 前側の遅延HPのスケールと位置を設定する
-	delayHpFrontLeftSprite_->param_.transform.translate.x = -hpBarWidth;
-	delayHpFrontMiddleSprite_->param_.transform.translate.x = delayHpFrontLeftSprite_->param_.transform.translate.x;
-	delayHpFrontMiddleSprite_->param_.transform.scale.x = delayHpFrontWidth;
-	delayHpFrontRightSprite_->param_.transform.translate.x = delayHpFrontMiddleSprite_->param_.transform.translate.x + delayHpFrontMiddleSprite_->param_.transform.scale.x * 2.0f;
+	delayHpFrontLeftSprite_->GetParam()->transform.translate.x = -hpBarWidth;
+	delayHpFrontMiddleSprite_->GetParam()->transform.translate.x = delayHpFrontLeftSprite_->GetParam()->transform.translate.x;
+	delayHpFrontMiddleSprite_->GetParam()->transform.scale.x = delayHpFrontWidth;
+	delayHpFrontRightSprite_->GetParam()->transform.translate.x = delayHpFrontMiddleSprite_->GetParam()->transform.translate.x + delayHpFrontMiddleSprite_->GetParam()->transform.scale.x * 2.0f;
 
 	// ゲージ区切りのスケールと位置を設定する
-	hpSeparatorSprite_->param_.transform.translate = Vector2(hpRightSprite_->param_.transform.translate.x, hpRightSprite_->param_.transform.translate.y);
+	hpSeparatorSprite_->GetParam()->transform.translate = Vector2(hpRightSprite_->GetParam()->transform.translate.x, hpRightSprite_->GetParam()->transform.translate.y);
 
 	float alpha = alpha_;
 	if (isDeath_)
@@ -248,21 +248,21 @@ void BossHP::Update()
 	}
 
 	// 色を設定する
-	hpFrameLeftSprite_->param_.material.color.w = alpha;
-	hpFrameMiddleSprite_->param_.material.color.w = alpha;
-	hpFrameRightSprite_->param_.material.color.w = alpha;
-	hpBackLeftSprite_->param_.material.color = Vector4(backColor_.x, backColor_.y, backColor_.z, alpha);
-	hpBackMiddleSprite_->param_.material.color = Vector4(backColor_.x, backColor_.y, backColor_.z, alpha);
-	hpBackRightSprite_->param_.material.color = Vector4(backColor_.x, backColor_.y, backColor_.z, alpha);
-	hpLeftSprite_->param_.material.color = Vector4(color_.x, color_.y, color_.z, alpha);
-	hpMiddleSprite_->param_.material.color = Vector4(color_.x, color_.y, color_.z, alpha);
-	hpRightSprite_->param_.material.color = Vector4(color_.x, color_.y, color_.z, alpha);
-	delayHpLeftSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
-	delayHpMiddleSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
-	delayHpRightSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
-	delayHpFrontLeftSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
-	delayHpFrontMiddleSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
-	delayHpFrontRightSprite_->param_.material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
+	hpFrameLeftSprite_->GetParam()->material.color.w = alpha;
+	hpFrameMiddleSprite_->GetParam()->material.color.w = alpha;
+	hpFrameRightSprite_->GetParam()->material.color.w = alpha;
+	hpBackLeftSprite_->GetParam()->material.color = Vector4(backColor_.x, backColor_.y, backColor_.z, alpha);
+	hpBackMiddleSprite_->GetParam()->material.color = Vector4(backColor_.x, backColor_.y, backColor_.z, alpha);
+	hpBackRightSprite_->GetParam()->material.color = Vector4(backColor_.x, backColor_.y, backColor_.z, alpha);
+	hpLeftSprite_->GetParam()->material.color = Vector4(color_.x, color_.y, color_.z, alpha);
+	hpMiddleSprite_->GetParam()->material.color = Vector4(color_.x, color_.y, color_.z, alpha);
+	hpRightSprite_->GetParam()->material.color = Vector4(color_.x, color_.y, color_.z, alpha);
+	delayHpLeftSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
+	delayHpMiddleSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
+	delayHpRightSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
+	delayHpFrontLeftSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
+	delayHpFrontMiddleSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
+	delayHpFrontRightSprite_->GetParam()->material.color = Vector4(kDelayHpColor.x, kDelayHpColor.y, kDelayHpColor.z, alpha);
 
 	// 基底クラスの更新処理を呼び出す
 	HUD::Update();

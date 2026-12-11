@@ -178,7 +178,7 @@ void LightEditor::DrawInspectorWindow()
 
 			if (selectedData.lightType == Engine::Light::Type::Directional)
 			{
-				auto* param = static_cast<LightDirectional*>(selectedData.light.get())->param_;
+				auto* param = static_cast<LightDirectional*>(selectedData.light.get())->GetParam();
 
 				// 方向の編集
 				ImGui::DragFloat3("方向 (Direction)", &param->direction.x, 0.01f, -1.0f, 1.0f);
@@ -206,7 +206,7 @@ void LightEditor::DrawInspectorWindow()
 			}
 			else if (selectedData.lightType == Engine::Light::Type::Point)
 			{
-				auto* param = static_cast<LightPoint*>(selectedData.light.get())->param_;
+				auto* param = static_cast<LightPoint*>(selectedData.light.get())->GetParam();
 
 				// 位置の編集
 				ImGui::DragFloat3("位置 (Position)", &param->position.x, 1.0f, -100000.0f, 100000.0f);
@@ -230,7 +230,7 @@ void LightEditor::DrawInspectorWindow()
 			}
 			else if (selectedData.lightType == Engine::Light::Type::Spot)
 			{
-				auto* param = static_cast<LightSpot*>(selectedData.light.get())->param_;
+				auto* param = static_cast<LightSpot*>(selectedData.light.get())->GetParam();
 
 				// 位置の編集
 				ImGui::DragFloat3("位置 (Position)", &param->position.x, 1.0f, -100000.0f, 100000.0f);
@@ -339,14 +339,14 @@ void LightEditor::DrawAssetsWindow()
 
 			ImGui::SameLine();
 
-			static char newLightName[64] = "New Light";
-			static int newLightType = 0; // 0: None, 1: Directional, 2: Point, 3: Spot
+			static char sNewLightName[64] = "New Light";
+			static int sNewLightType = 0; // 0: None, 1: Directional, 2: Point, 3: Spot
 
 			// 新規ライト追加ボタン
 			if (ImGui::Button("新規ライト追加"))
 			{
 				// ポップアップを開く前に初期値をセット
-				strcpy_s(newLightName, "New Light");
+				strcpy_s(sNewLightName, "New Light");
 				ImGui::OpenPopup("新規ライト作成");
 			}
 
@@ -354,23 +354,23 @@ void LightEditor::DrawAssetsWindow()
 			if (ImGui::BeginPopupModal("新規ライト作成", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 			{
 				// 名前の入力
-				ImGui::InputText("名前", newLightName, IM_ARRAYSIZE(newLightName));
+				ImGui::InputText("名前", sNewLightName, IM_ARRAYSIZE(sNewLightName));
 
 				// ライトの種類の選択
 				const char* lightTypes[] = { "None", "Directional", "Point", "Spot" };
-				ImGui::Combo("ライトの種類", &newLightType, lightTypes, IM_ARRAYSIZE(lightTypes));
+				ImGui::Combo("ライトの種類", &sNewLightType, lightTypes, IM_ARRAYSIZE(lightTypes));
 
 				ImGui::Separator();
 
 				// 作成ボタン
-				if (newLightType != static_cast<int>(Engine::Light::Type::None) && ImGui::Button("作成", ImVec2(120, 0)))
+				if (sNewLightType != static_cast<int>(Engine::Light::Type::None) && ImGui::Button("作成", ImVec2(120, 0)))
 				{
 					// 新規作成時の状態を履歴に保存
 					SaveHistoryState();
 
 					LightElementData newData;
-					newData.name = GetUniqueName(newLightName);
-					newData.lightType = static_cast<Engine::Light::Type>(newLightType);
+					newData.name = GetUniqueName(sNewLightName);
+					newData.lightType = static_cast<Engine::Light::Type>(sNewLightType);
 
 					// ライトの種類に応じてライトを生成
 					if (newData.lightType == Engine::Light::Type::Directional)
@@ -543,13 +543,13 @@ void LightEditor::DuplicateSelectedElement()
 			auto* dupLight = static_cast<LightDirectional*>(newData.light.get());
 
 			// パラメータをコピー
-			dupLight->param_->direction = origLight->param_->direction;
-			dupLight->param_->intensity = origLight->param_->intensity;
-			dupLight->param_->color = origLight->param_->color;
-			dupLight->param_->position = origLight->param_->position;
-			dupLight->param_->size = origLight->param_->size;
-			dupLight->param_->minDepth = origLight->param_->minDepth;
-			dupLight->param_->maxDepth = origLight->param_->maxDepth;
+			dupLight->GetParam()->direction = origLight->GetParam()->direction;
+			dupLight->GetParam()->intensity = origLight->GetParam()->intensity;
+			dupLight->GetParam()->color = origLight->GetParam()->color;
+			dupLight->GetParam()->position = origLight->GetParam()->position;
+			dupLight->GetParam()->size = origLight->GetParam()->size;
+			dupLight->GetParam()->minDepth = origLight->GetParam()->minDepth;
+			dupLight->GetParam()->maxDepth = origLight->GetParam()->maxDepth;
 		}
 		else if (newData.lightType == Engine::Light::Type::Point)
 		{
@@ -557,11 +557,11 @@ void LightEditor::DuplicateSelectedElement()
 			auto* origLight = static_cast<LightPoint*>(originalData.light.get());
 			auto* dupLight = static_cast<LightPoint*>(newData.light.get());
 
-			dupLight->param_->position = origLight->param_->position;
-			dupLight->param_->intensity = origLight->param_->intensity;
-			dupLight->param_->color = origLight->param_->color;
-			dupLight->param_->radius = origLight->param_->radius;
-			dupLight->param_->decay = origLight->param_->decay;
+			dupLight->GetParam()->position = origLight->GetParam()->position;
+			dupLight->GetParam()->intensity = origLight->GetParam()->intensity;
+			dupLight->GetParam()->color = origLight->GetParam()->color;
+			dupLight->GetParam()->radius = origLight->GetParam()->radius;
+			dupLight->GetParam()->decay = origLight->GetParam()->decay;
 		}
 		else if (newData.lightType == Engine::Light::Type::Spot)
 		{
@@ -569,14 +569,14 @@ void LightEditor::DuplicateSelectedElement()
 			auto* origLight = static_cast<LightSpot*>(originalData.light.get());
 			auto* dupLight = static_cast<LightSpot*>(newData.light.get());
 
-			dupLight->param_->position = origLight->param_->position;
-			dupLight->param_->direction = origLight->param_->direction;
-			dupLight->param_->intensity = origLight->param_->intensity;
-			dupLight->param_->color = origLight->param_->color;
-			dupLight->param_->distance = origLight->param_->distance;
-			dupLight->param_->decay = origLight->param_->decay;
-			dupLight->param_->cosAngle = origLight->param_->cosAngle;
-			dupLight->param_->cosFalloffStart = origLight->param_->cosFalloffStart;
+			dupLight->GetParam()->position = origLight->GetParam()->position;
+			dupLight->GetParam()->direction = origLight->GetParam()->direction;
+			dupLight->GetParam()->intensity = origLight->GetParam()->intensity;
+			dupLight->GetParam()->color = origLight->GetParam()->color;
+			dupLight->GetParam()->distance = origLight->GetParam()->distance;
+			dupLight->GetParam()->decay = origLight->GetParam()->decay;
+			dupLight->GetParam()->cosAngle = origLight->GetParam()->cosAngle;
+			dupLight->GetParam()->cosFalloffStart = origLight->GetParam()->cosFalloffStart;
 		}
 
 		// 複製したライトをリストに追加

@@ -11,15 +11,15 @@ void GuardEffect::Initialize(PrefabInstanceTube* instanceModel, const Vector3& p
 
 	// 引数を受けとる
 	instanceModel_ = instanceModel;
-	instanceModel_->param_.transform.translate = position;
-	instanceModel_->param_.transform.rotate = rotation;
+	instanceModel_->GetParam()->transform.translate = position;
+	instanceModel_->GetParam()->transform.rotate = rotation;
 
 	// サイズを設定
-	instanceModel_->param_.material.enableLighting = false;
-	instanceModel_->param_.material.color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-	instanceModel_->param_.size.height = 0.0f;
-	instanceModel_->param_.size.radiusTop = 0.25f;
-	instanceModel_->param_.size.radiusBottom = 0.25f;
+	instanceModel_->GetParam()->material.enableLighting = false;
+	instanceModel_->GetParam()->material.color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+	instanceModel_->GetParam()->size.height = 0.0f;
+	instanceModel_->GetParam()->size.radiusTop = 0.25f;
+	instanceModel_->GetParam()->size.radiusBottom = 0.25f;
 }
 
 /// @brief 更新処理
@@ -28,12 +28,12 @@ void GuardEffect::Update()
 	// 0.0f ~ 1.0f
 	float t = 1.0f - (duration_ / startTime_);
 
-	instanceModel_->param_.size.radiusBottom = Lerp(0.1f, 0.5f, t);
+	instanceModel_->GetParam()->size.radiusBottom = Lerp(0.1f, 0.5f, t);
 	
 	if (t >= 0.0f && t <= 0.5f)
 	{
 		float t2 = t / 0.5f;
-		instanceModel_->param_.size.radiusTop = Lerp(0.1f, 0.5f, t2);
+		instanceModel_->GetParam()->size.radiusTop = Lerp(0.1f, 0.5f, t2);
 	}
 
 	// 基底クラスの更新
@@ -42,7 +42,7 @@ void GuardEffect::Update()
 	// 終了したらモデルを消す
 	if (isFinished_)
 	{
-		instanceModel_->isDelete_ = true;
+		instanceModel_->SetIsDelete(true);
 		instanceModel_ = nullptr;
 	}
 }

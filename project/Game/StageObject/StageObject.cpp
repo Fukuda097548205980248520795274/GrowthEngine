@@ -1,7 +1,7 @@
 #include "StageObject.h"
 
 // ステージオブジェクトの更新を有効にするかどうか
-bool StageObject::updateEnabled_ = false;
+bool StageObject::sUpdateEnabled_ = false;
 
 /// @brief コンストラクタ
 StageObject::StageObject()

@@ -168,7 +168,7 @@ void Engine::Prefab3DTubeData::Initialize(TextureStore* textureStore, LightStore
 void Engine::Prefab3DTubeData::Update()
 {
 	// 削除されたインスタンスをリストから除外する
-	instanceTable_.remove_if([](std::unique_ptr<PrefabInstanceTube>& instance) {if (instance->isDelete_) { return true; }return false; });
+	instanceTable_.remove_if([](std::unique_ptr<PrefabInstanceTube>& instance) {if (instance->IsDelete()) { return true; }return false; });
 }
 
 /// @brief リセット

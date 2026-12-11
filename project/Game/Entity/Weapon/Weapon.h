@@ -136,7 +136,7 @@ public:
 
 	/// @brief 全武器のリストを取得する
 	/// @return 
-	static const std::vector<Weapon*>& GetWeapons() { return weapons_; }
+	static const std::vector<Weapon*>& GetWeapons() { return sWeapons_; }
 
 	/// @brief 武器の状態ツリーセットを設定する
 	/// @param stateName 
@@ -170,7 +170,7 @@ protected:
 	PrefabInstanceStaticModel* model_ = nullptr;
 
 	/// @brief 武器のリスト
-	static std::vector<Weapon*> weapons_;
+	static std::vector<Weapon*> sWeapons_;
 
 	// 入手できる範囲にプレイヤーがいるかどうか
 	bool isPlayerInRange_ = false;

@@ -17,7 +17,7 @@
 Player::Player() : Character()
 {
 	// キャラクターのリストに追加する
-	characters_.push_back(this);
+	sCharacters_.push_back(this);
 
 	// タグを指定する
 	characterTag_ = CharacterTag::Player;
@@ -95,7 +95,7 @@ void Player::Update()
 	}
 
 	// カットシーン中は移動を停止して、基底クラスの更新処理のみ行う
-	if (Character::IsCutsceneActive() || !updateEnabled_)
+	if (Character::IsCutsceneActive() || !sUpdateEnabled_)
 	{
 		// ステートをNoneに変更する
 		stateMachine_->ChangeState("None");
@@ -692,12 +692,12 @@ void Player::OnStyleChanged(FightStyle newStyle)
 	{
 		// 旋嵐スタイル
 	case FightStyle::Tempest:
-		if (attackTrail_)attackTrail_->param_->color = Vector4(0.5f, 0.5f, 1.0f, 1.0f);
+		if (attackTrail_)attackTrail_->GetParam()->color = Vector4(0.5f, 0.5f, 1.0f, 1.0f);
 		break;
 
 		// 撃鉄スタイル
 	case FightStyle::Hammer:
-		if (attackTrail_)attackTrail_->param_->color = Vector4(1.0f, 0.5f, 0.5f, 1.0f);
+		if (attackTrail_)attackTrail_->GetParam()->color = Vector4(1.0f, 0.5f, 0.5f, 1.0f);
 		break;
 	}
 
@@ -741,7 +741,7 @@ void Player::UpdateTargetByCamera()
 	// 自身の位置を取得する
 	Vector3 pos = GetWorldPosition();
 
-	for (Character* target : Character::characters_)
+	for (Character* target : Character::sCharacters_)
 	{
 		// ターゲットが自分自身、または死んでいる、または同じ陣営ならスキップする
 		if (target == this || target->IsDead())continue;
@@ -799,7 +799,7 @@ void Player::SearchLockOnTarget()
 	// ロックオン対象の側を決定する
 	const bool kIsSelfPlayerSide = IsPlayerSide();
 
-	for (Character* character : characters_)
+	for (Character* character : sCharacters_)
 	{
 		// 無効または自分自身は除外する
 		if (!character || character == this)continue;
@@ -1006,26 +1006,26 @@ void Player::WeaponHpGageUpdate()
 			// 武器を持っている場合は、持っている武器のHUDを表示する
 			if (weapon_->IsCategoryKnife())
 			{
-				weaponGun_->param_->material.color.w = 0.0f;
-				weaponKnife_->param_->material.color.w = alpha;
+				weaponGun_->GetParam()->material.color.w = 0.0f;
+				weaponKnife_->GetParam()->material.color.w = alpha;
 			}
 			else if (weapon_->IsCategoryGun())
 			{
-				weaponKnife_->param_->material.color.w = 0.0f;
-				weaponGun_->param_->material.color.w = alpha;
+				weaponKnife_->GetParam()->material.color.w = 0.0f;
+				weaponGun_->GetParam()->material.color.w = alpha;
 			}
 		}
 		else
 		{
 			// 武器を持っていない場合は、両方のHUDを半透明にする
-			if (weaponKnife_->param_->material.color.w > 0.0f)
+			if (weaponKnife_->GetParam()->material.color.w > 0.0f)
 			{
-				weaponKnife_->param_->material.color.w = alpha;
+				weaponKnife_->GetParam()->material.color.w = alpha;
 			}
 
-			if (weaponGun_->param_->material.color.w > 0.0f)
+			if (weaponGun_->GetParam()->material.color.w > 0.0f)
 			{
-				weaponGun_->param_->material.color.w = alpha;
+				weaponGun_->GetParam()->material.color.w = alpha;
 			}
 		}
 	}

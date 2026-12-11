@@ -13,9 +13,9 @@ void NavigationArrow::Initialize(Sprite* sprite)
 	// 引数を受け取る
 	sprite_ = sprite;
 	sprite_->SetParent(worldTransform_.get());
-	sprite_->param_->screenAnchor = Engine::Render2D::ScreenAnchor::RightBottom;
+	sprite_->GetParam()->screenAnchor = Engine::Render2D::ScreenAnchor::RightBottom;
 
-	worldTransform_->translate_ = Vector2(-128.0f, 128.0f);
+	worldTransform_->SetTranslate(Vector2(-128.0f, 128.0f));
 }
 
 /// @brief 更新処理
@@ -27,7 +27,7 @@ void NavigationArrow::Update()
 		timer_ -= engine_->GetDeltaTime();
 		timer_ = std::max(timer_, 0.0f);
 		t_ = timer_ / kMaxTime;
-		sprite_->param_->material.color.w = t_;
+		sprite_->GetParam()->material.color.w = t_;
 
 		HUD::Update();
 		return;
@@ -56,8 +56,8 @@ void NavigationArrow::Update()
 	float arrowRotationRadian = targetYaw + cameraYaw;
 
 	// 目標位置が設定されている場合はスプライトの色を更新する
-	sprite_->param_->material.color.w = t_;
-	sprite_->param_->transform.rotate = arrowRotationRadian;
+	sprite_->GetParam()->material.color.w = t_;
+	sprite_->GetParam()->transform.rotate = arrowRotationRadian;
 
 	// 目標位置が設定されている場合は、目標位置をリセットする
 	targetPosition_ = std::nullopt;

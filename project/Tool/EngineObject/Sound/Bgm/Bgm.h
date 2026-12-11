@@ -20,6 +20,13 @@ public:
 	/// @return 
 	bool IsPlaying()const;
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::BgmParam* GetParam() { return param_; }
+
+
+private:
+
 	/// @brief パラメータ
 	Engine::BgmParam* param_ = nullptr;
 

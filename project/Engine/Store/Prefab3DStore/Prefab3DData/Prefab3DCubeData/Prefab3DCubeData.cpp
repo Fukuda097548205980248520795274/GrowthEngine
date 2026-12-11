@@ -149,7 +149,7 @@ void Engine::Prefab3DCubeData::Initialize(TextureStore* textureStore, LightStore
 void Engine::Prefab3DCubeData::Update()
 {
 	// 削除されたインスタンスをリストから除外する
-	instanceTable_.remove_if([](std::unique_ptr<PrefabInstanceCube>& instance) {if (instance->isDelete_) { return true; }return false; });
+	instanceTable_.remove_if([](std::unique_ptr<PrefabInstanceCube>& instance) {if (instance->IsDelete()) { return true; }return false; });
 }
 
 /// @brief リセット

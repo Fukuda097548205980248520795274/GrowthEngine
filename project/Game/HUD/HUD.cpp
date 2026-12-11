@@ -1,7 +1,7 @@
 #include "HUD.h"
 
 // ステージオブジェクトの更新を有効にするかどうか
-bool HUD::updateEnabled_ = false;
+bool HUD::sUpdateEnabled_ = false;
 
 /// @brief コンストラクタ
 HUD::HUD()
@@ -53,6 +53,6 @@ void HUD::SetPosition(const Vector3& position)
 	float height = cameraParam->aspect.height;
 
 	// NDCをスクリーン座標に変換する
-	worldTransform_->translate_.x = (ndc.x + 1.0f) * 0.5f * width;
-	worldTransform_->translate_.y = (ndc.y + 1.0f) * 0.5f * height;
+	worldTransform_->GetTranslatePtr()->x = (ndc.x + 1.0f) * 0.5f * width;
+	worldTransform_->GetTranslatePtr()->y = (ndc.y + 1.0f) * 0.5f * height;
 }

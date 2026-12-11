@@ -6,25 +6,25 @@ Reticle::~Reticle()
 {
 	if (leftUpFrame_)
 	{
-		leftUpFrame_->isDelete_ = true;
+		leftUpFrame_->SetIsDelete(true);
 		leftUpFrame_ = nullptr;
 	}
 
 	if (rightUpFrame_)
 	{
-		rightUpFrame_->isDelete_ = true;
+		rightUpFrame_->SetIsDelete(true);
 		rightUpFrame_ = nullptr;
 	}
 
 	if (leftDownFrame_)
 	{
-		leftDownFrame_->isDelete_ = true;
+		leftDownFrame_->SetIsDelete(true);
 		leftDownFrame_ = nullptr;
 	}
 
 	if (rightDownFrame_)
 	{
-		rightDownFrame_->isDelete_ = true;
+		rightDownFrame_->SetIsDelete(true);
 		rightDownFrame_ = nullptr;
 	}
 }
@@ -52,22 +52,22 @@ void Reticle::Initialize(PrefabInstanceSprite* leftUpFrame, PrefabInstanceSprite
 	rightDownFrame_ = rightDownFrame;
 	centerPoint_ = centerPoint;
 
-	leftUpFrame_->param_.texture.anchor = Vector2(1.0f, 1.0f);
+	leftUpFrame_->GetParam()->texture.anchor = Vector2(1.0f, 1.0f);
 
-	rightUpFrame_->param_.texture.anchor = Vector2(1.0f, 1.0f);
-	rightUpFrame_->param_.transform.rotate = -std::numbers::pi_v<float> / 2.0f;
+	rightUpFrame_->GetParam()->texture.anchor = Vector2(1.0f, 1.0f);
+	rightUpFrame_->GetParam()->transform.rotate = -std::numbers::pi_v<float> / 2.0f;
 
-	leftDownFrame_->param_.texture.anchor = Vector2(1.0f, 1.0f);
-	leftDownFrame_->param_.transform.rotate = std::numbers::pi_v<float> / 2.0f;
+	leftDownFrame_->GetParam()->texture.anchor = Vector2(1.0f, 1.0f);
+	leftDownFrame_->GetParam()->transform.rotate = std::numbers::pi_v<float> / 2.0f;
 
-	rightDownFrame_->param_.texture.anchor = Vector2(1.0f, 1.0f);
-	rightDownFrame_->param_.transform.rotate = std::numbers::pi_v<float>;
+	rightDownFrame_->GetParam()->texture.anchor = Vector2(1.0f, 1.0f);
+	rightDownFrame_->GetParam()->transform.rotate = std::numbers::pi_v<float>;
 
 	// 親を設定する
-	leftUpFrame_->param_.parent = worldTransform_.get();
-	rightUpFrame_->param_.parent = worldTransform_.get();
-	leftDownFrame_->param_.parent = worldTransform_.get();
-	rightDownFrame_->param_.parent = worldTransform_.get();
+	leftUpFrame_->GetParam()->parent = worldTransform_.get();
+	rightUpFrame_->GetParam()->parent = worldTransform_.get();
+	leftDownFrame_->GetParam()->parent = worldTransform_.get();
+	rightDownFrame_->GetParam()->parent = worldTransform_.get();
 	centerPoint_->SetParent(worldTransform_.get());
 }
 
@@ -99,20 +99,20 @@ void Reticle::Update()
 		easing = std::pow(t, 3.0f);
 	}
 
-	leftUpFrame_->param_.material.color.w = easing;
-	rightUpFrame_->param_.material.color.w = easing;
-	leftDownFrame_->param_.material.color.w = easing;
-	rightDownFrame_->param_.material.color.w = easing;
+	leftUpFrame_->GetParam()->material.color.w = easing;
+	rightUpFrame_->GetParam()->material.color.w = easing;
+	leftDownFrame_->GetParam()->material.color.w = easing;
+	rightDownFrame_->GetParam()->material.color.w = easing;
 
 	const float kFrameSpacing = 25.0f;
 
-	leftUpFrame_->param_.transform.translate = Lerp(Vector2(-kFrameSpacing, kFrameSpacing) * 2.0f, Vector2(-kFrameSpacing, kFrameSpacing), easing);
-	rightUpFrame_->param_.transform.translate = Lerp(Vector2(kFrameSpacing, kFrameSpacing) * 2.0f, Vector2(kFrameSpacing, kFrameSpacing), easing);
-	leftDownFrame_->param_.transform.translate = Lerp(Vector2(-kFrameSpacing, -kFrameSpacing) * 2.0f, Vector2(-kFrameSpacing, -kFrameSpacing), easing);
-	rightDownFrame_->param_.transform.translate = Lerp(Vector2(kFrameSpacing, -kFrameSpacing) * 2.0f, Vector2(kFrameSpacing, -kFrameSpacing), easing);
+	leftUpFrame_->GetParam()->transform.translate = Lerp(Vector2(-kFrameSpacing, kFrameSpacing) * 2.0f, Vector2(-kFrameSpacing, kFrameSpacing), easing);
+	rightUpFrame_->GetParam()->transform.translate = Lerp(Vector2(kFrameSpacing, kFrameSpacing) * 2.0f, Vector2(kFrameSpacing, kFrameSpacing), easing);
+	leftDownFrame_->GetParam()->transform.translate = Lerp(Vector2(-kFrameSpacing, -kFrameSpacing) * 2.0f, Vector2(-kFrameSpacing, -kFrameSpacing), easing);
+	rightDownFrame_->GetParam()->transform.translate = Lerp(Vector2(kFrameSpacing, -kFrameSpacing) * 2.0f, Vector2(kFrameSpacing, -kFrameSpacing), easing);
 
-	centerPoint_->param_->transform.scale = Lerp(Vector2(0.0f, 0.0f), Vector2(0.25f, 0.25f), easing);
-	centerPoint_->param_->material.color.w = 1.0f - easing;
+	centerPoint_->GetParam()->transform.scale = Lerp(Vector2(0.0f, 0.0f), Vector2(0.25f, 0.25f), easing);
+	centerPoint_->GetParam()->material.color.w = 1.0f - easing;
 
 	// 基底クラスの更新
 	HUD::Update();

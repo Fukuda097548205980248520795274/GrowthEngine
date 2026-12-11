@@ -29,11 +29,15 @@ public:
 	/// @brief 停止
 	void Stop();
 
-	/// @brief パラメータ
-	Engine::Particle3D::Emitter* param_ = nullptr;
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Particle3D::Emitter* GetParam()const { return param_; }
 
 
 private:
+
+	/// @brief パラメータ
+	Engine::Particle3D::Emitter* param_ = nullptr;
 
 	/// @brief エンジン
 	const GrowthEngine* engine_ = nullptr;

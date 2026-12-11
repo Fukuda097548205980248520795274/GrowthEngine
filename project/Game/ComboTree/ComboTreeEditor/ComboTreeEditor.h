@@ -9,10 +9,6 @@
 /// @brief コンボツリーエディタ
 class ComboTreeEditor
 {
-	// privateメンバにアクセスできるようにするためのフレンドクラス宣言
-	friend class ComboTreeEditorClipboard;
-	friend class ComboTreeEditorHistory;
-
 public:
 
 	/// @brief コンストラクタ
@@ -29,6 +25,39 @@ public:
 
 	/// @brief UI描画処理
 	void DrawUI();
+
+	/// @brief 変更があったことを通知する関数
+	void HandleChange();
+
+	/// @brief ユニークなIDを発行する関数
+	/// @return 
+	int GetNextId() { return currentId_++; }
+
+	/// @brief ノードリストを取得する
+	/// @return 
+	std::vector<ComboEditorNode	>& GetNodes() { return nodes_; }
+
+	/// @brief リンクリストを取得する
+	/// @return 
+	std::vector<ComboEditorLink>& GetLinks() { return links_; }
+
+	/// @brief 現在のIDを取得する
+	/// @return 
+	int GetCurrentId() const { return currentId_; }
+
+	/// @brief ノードリストを設定する
+	/// @param nodes 
+	void SetNodes(const std::vector<ComboEditorNode>& nodes) { nodes_ = nodes; }
+
+	/// @brief リンクリストを設定する
+	/// @param links 
+	void SetLinks(const std::vector<ComboEditorLink>& links) { links_ = links; }
+
+	/// @brief 現在のIDを設定する
+	/// @param currentId 
+	void SetCurrentId(int currentId) { currentId_ = currentId; }
+
+
 
 private:
 
@@ -63,13 +92,6 @@ private:
 
 	/// @brief 選択されているノードを削除する
 	void DeleteSelectedNodes();
-
-	/// @brief ユニークなIDを発行する関数
-	/// @return 
-	int GetNextId() { return currentId_++; }
-
-	/// @brief 変更があったことを通知する関数
-	void HandleChange();
 
 	/// @brief 指定されたIDのノードを取得する関数
 	/// @param id 

@@ -40,14 +40,14 @@ void CharacterStateGuard::Update(float dt)
 	// ガードリアクション中は、攻撃してきた相手の方向を向くようにする
 	if (isGuardReaction_)
 	{
-		float diff = movement->GetTargetRotationY() - worldTransform->rotate_.y;
+		float diff = movement->GetTargetRotationY() - worldTransform->GetRotate().y;
 		const float kPi = std::numbers::pi_v<float>;
 
 		// 角度の正規化
 		while (diff > kPi) diff -= 2.0f * kPi;
 		while (diff < -kPi) diff += 2.0f * kPi;
 
-		worldTransform->rotate_.y += diff * movement->GetRotationSpeed() * dt;
+		worldTransform->SetRotate(Vector3(0.0f, worldTransform->GetRotate().y + diff * movement->GetRotationSpeed() * dt, 0.0f));
 
 
 		// 防御のリアクションの経過時間を更新する

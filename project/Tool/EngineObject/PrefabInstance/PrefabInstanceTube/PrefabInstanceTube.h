@@ -14,6 +14,13 @@ public:
 	/// @brief 描画処理
 	void Draw() override;
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Prefab3D::Tube::Instance::Param* GetParam() { return &param_; }
+
+
+private:
+
 	/// @brief パラメータ
 	Engine::Prefab3D::Tube::Instance::Param param_;
 

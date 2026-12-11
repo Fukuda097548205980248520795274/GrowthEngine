@@ -127,8 +127,8 @@ void GrabAttack::Update()
 					// 指定ボーンに当たり判定を追従させる
 					auto sphere = static_cast<Collision3DInstanceSphere*>(hitbox_.collider_);
 					Matrix4x4 boneMatrix = owner_->GetBoneMatrix(jointType_);
-					sphere->param_->center = Vector3(boneMatrix.m[3][0], boneMatrix.m[3][1], boneMatrix.m[3][2]);
-					sphere->param_->radius = 0.25f;
+					sphere->GetParam()->center = Vector3(boneMatrix.m[3][0], boneMatrix.m[3][1], boneMatrix.m[3][2]);
+					sphere->GetParam()->radius = 0.25f;
 
 
 					// 当たり判定がヒットしているかどうかをチェックするためのラムダ関数を定義する
@@ -140,10 +140,10 @@ void GrabAttack::Update()
 							auto s2 = static_cast<Collision3DInstanceSphere*>(hurtbox);
 
 							// 中心点同士の距離を求める
-							Vector3 diff = s1->param_->center - s2->param_->center;
+							Vector3 diff = s1->GetParam()->center - s2->GetParam()->center;
 
 							// 距離が、2つの球の半径の合計値以下なら当たっている
-							return diff.Length() <= (s1->param_->radius + s2->param_->radius);
+							return diff.Length() <= (s1->GetParam()->radius + s2->GetParam()->radius);
 						};
 
 					// 当たり判定チェック

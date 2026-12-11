@@ -11,10 +11,10 @@ void TitleScene::QuitInitialize()
 void TitleScene::QuitUpdate()
 {
 	float t = std::clamp(1.0f - (quitTimer_ / kQuitDuration), 0.0f, 1.0f); // 経過時間の割合を計算
-	fadeSprite_->param_->material.color.w = t; // フェードインのアルファ値を設定
+	fadeSprite_->GetParam()->material.color.w = t; // フェードインのアルファ値を設定
 
 	// BGMの音量を設定
-	titleBgm_->param_->volume = (1.0f - t) * kBgmMaxVolume;
+	titleBgm_->GetParam()->volume = (1.0f - t) * kBgmMaxVolume;
 
 	if (quitTimer_ <= 0.0f)
 	{

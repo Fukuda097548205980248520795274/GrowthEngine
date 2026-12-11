@@ -4,15 +4,15 @@
 TriggerButton::~TriggerButton()
 {
 	// ボタンのスプライトを削除
-	if (buttonSprite_)buttonSprite_->isDelete_ = true;
+	if (buttonSprite_)buttonSprite_->SetIsDelete(true);
 	buttonSprite_ = nullptr;
 
 	// ボタンの内側スプライトを削除
-	if (buttonInSprite_)buttonInSprite_->isDelete_ = true;
+	if (buttonInSprite_)buttonInSprite_->SetIsDelete(true);
 	buttonInSprite_ = nullptr;
 
 	// ボタンの外側スプライトを削除
-	if (buttonOutSprite_)buttonOutSprite_->isDelete_ = true;
+	if (buttonOutSprite_)buttonOutSprite_->SetIsDelete(true);
 	buttonOutSprite_ = nullptr;
 }
 
@@ -30,17 +30,17 @@ void TriggerButton::Initialize(const InitData& initData)
 	buttonOutSprite_ = initData.buttonOutSprite;
 
 	// 親を設定
-	buttonSprite_->param_.parent = worldTransform_.get();
-	buttonInSprite_->param_.parent = worldTransform_.get();
-	buttonOutSprite_->param_.parent = worldTransform_.get();
+	buttonSprite_->GetParam()->parent = worldTransform_.get();
+	buttonInSprite_->GetParam()->parent = worldTransform_.get();
+	buttonOutSprite_->GetParam()->parent = worldTransform_.get();
 
 	// 色を設定
-	buttonInSprite_->param_.material.color = Vector4(initData.color.x, initData.color.y, initData.color.z, 1.0f);
-	buttonOutSprite_->param_.material.color = Vector4(initData.color.x, initData.color.y, initData.color.z, 1.0f);
+	buttonInSprite_->GetParam()->material.color = Vector4(initData.color.x, initData.color.y, initData.color.z, 1.0f);
+	buttonOutSprite_->GetParam()->material.color = Vector4(initData.color.x, initData.color.y, initData.color.z, 1.0f);
 
 	// 位置を設定
-	worldTransform_->translate_ = initData.position;
-	worldTransform_->scale_ = initData.scale;
+	worldTransform_->SetTranslate(initData.position);
+	worldTransform_->SetScale(initData.scale);
 	worldTransform_->Update();
 }
 
@@ -67,7 +67,7 @@ void TriggerButton::Update()
 
 		// 外側のスプライトのスケールを設定
 		float scale = Lerp(0.0f, kInputOutScale, scaleRate);
-		buttonOutSprite_->param_.transform.scale = Vector2(scale, scale);
+		buttonOutSprite_->GetParam()->transform.scale = Vector2(scale, scale);
 
 		// α値を設定
 		outAlphaRate_ = 1.0f - scaleRate;
@@ -75,7 +75,7 @@ void TriggerButton::Update()
 		if (inputTimer_ <= 0.0f)
 		{
 			state_ = State::FadeOut;
-			buttonOutSprite_->param_.transform.scale = Vector2(kInputOutScale, kInputOutScale);
+			buttonOutSprite_->GetParam()->transform.scale = Vector2(kInputOutScale, kInputOutScale);
 			outAlphaRate_ = 0.0f;
 		}
 	}
@@ -88,7 +88,7 @@ void TriggerButton::Update()
 
 		// 外側のスプライトのスケールを設定
 		float scale = Lerp(kOutScale, 0.0f, scaleRate);
-		buttonOutSprite_->param_.transform.scale = Vector2(scale, scale);
+		buttonOutSprite_->GetParam()->transform.scale = Vector2(scale, scale);
 
 		// α値を設定
 		alphaRate_ = fadeOutTimer_ / kFadeOutTime;
@@ -96,7 +96,7 @@ void TriggerButton::Update()
 		if (fadeOutTimer_ <= 0.0f)
 		{
 			state_ = State::None;
-			buttonOutSprite_->param_.transform.scale = Vector2(0.0f, 0.0f);
+			buttonOutSprite_->GetParam()->transform.scale = Vector2(0.0f, 0.0f);
 		}
 	}
 	else if (state_ == State::None)
@@ -108,7 +108,7 @@ void TriggerButton::Update()
 
 		// 外側のスプライトのスケールを設定
 		float scale = Lerp(0.0f, kOutScale, scaleRate);
-		buttonOutSprite_->param_.transform.scale = Vector2(scale, scale);
+		buttonOutSprite_->GetParam()->transform.scale = Vector2(scale, scale);
 
 		// α値を設定
 		outAlphaRate_ = 1.0f - scaleRate;
@@ -118,9 +118,9 @@ void TriggerButton::Update()
 	}
 
 	// α値を設定
-	buttonSprite_->param_.material.color.w = alphaRate_;
-	buttonInSprite_->param_.material.color.w = alphaRate_;
-	buttonOutSprite_->param_.material.color.w = alphaRate_ * outAlphaRate_;
+	buttonSprite_->GetParam()->material.color.w = alphaRate_;
+	buttonInSprite_->GetParam()->material.color.w = alphaRate_;
+	buttonOutSprite_->GetParam()->material.color.w = alphaRate_ * outAlphaRate_;
 
 	Button::Update();
 }
@@ -141,7 +141,7 @@ void TriggerButton::Input()
 {
 	state_ = State::Input;
 	inputTimer_ = kInputTime;
-	buttonOutSprite_->param_.transform.scale = Vector2(kInputOutScale, kInputOutScale);
+	buttonOutSprite_->GetParam()->transform.scale = Vector2(kInputOutScale, kInputOutScale);
 	outAlphaRate_ = 1.0f;
 }
 
@@ -150,7 +150,7 @@ void TriggerButton::FadeIn()
 {
 	state_ = State::FadeIn;
 	fadeInTimer_ = kFadeInTime;
-	buttonOutSprite_->param_.transform.scale = Vector2(0.0f, 0.0f);
+	buttonOutSprite_->GetParam()->transform.scale = Vector2(0.0f, 0.0f);
 }
 
 /// @brief フェードアウトを開始する

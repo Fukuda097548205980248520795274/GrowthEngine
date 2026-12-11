@@ -24,8 +24,13 @@ namespace Engine
 		/// @brief 削除
 		void Delete() { isDelete_ = true; }
 
+		/// @brief 衝突の有無を設定する
+		/// @param isCollision 
+		void SetCollision(bool isCollision) { isCollision_ = isCollision; }
+
 		/// @brief 衝突したかどうか
-		bool isCollision_ = false;
+		/// @return 
+		bool IsCollision()const { return isCollision_; }
 
 	protected:
 
@@ -36,5 +41,8 @@ namespace Engine
 
 		/// @brief 削除フラグ
 		bool isDelete_ = false;
+
+		/// @brief 衝突したかどうか
+		bool isCollision_ = false;
 	};
 }

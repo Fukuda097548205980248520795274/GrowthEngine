@@ -4,8 +4,8 @@
 /// @return 
 SharedTreeEditorClipboard& SharedTreeEditorClipboard::GetInstance()
 {
-    static SharedTreeEditorClipboard instance;
-    return instance;
+    static SharedTreeEditorClipboard sInstance;
+    return sInstance;
 }
 
 /// @brief クリップボードをクリアする

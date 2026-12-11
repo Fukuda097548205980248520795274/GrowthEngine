@@ -39,7 +39,7 @@ void NPC::Initialize(const CharacterInitData& initData, CharacterTag characterTa
 	isReleaseWeaponTree_ = false;
 
 	// インスタンスリストに登録する
-	characters_.push_back(this);
+	sCharacters_.push_back(this);
 
 	// タグを設定する
 	characterTag_ = characterTag;
@@ -92,7 +92,7 @@ void NPC::Update()
 	}
 
 	// カットシーン中は移動を停止して、基底クラスの更新処理のみ行う
-	if (Character::IsCutsceneActive() || !updateEnabled_)
+	if (Character::IsCutsceneActive() || !sUpdateEnabled_)
 	{
 		// ステートをNoneに変更する
 		if(stateMachine_->GetCurrentStateName() != "None")stateMachine_->ChangeState("None");
@@ -616,7 +616,7 @@ void NPC::SearchLockOnTarget()
 	// ロックオン対象の側を決定する
 	const bool kIsSelfPlayerSide = IsPlayerSide();
 
-	for (Character* character : characters_)
+	for (Character* character : sCharacters_)
 	{
 		// 無効または自分自身は除外する
 		if (!character || character == this) continue;
@@ -637,7 +637,7 @@ void NPC::SearchLockOnTarget()
 
 		// 自分と同勢力のキャラクターから何人にターゲットされているかをカウント
 		int targetedCount = 0;
-		for (Character* other : characters_)
+		for (Character* other : sCharacters_)
 		{
 			if (other == this || other->IsDead()) continue;
 

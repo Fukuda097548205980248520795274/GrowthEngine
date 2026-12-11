@@ -37,11 +37,12 @@ void Engine::Collision3DSphereData::DebugDrawLine()
 		// Sphereに型変換
 		Collision3DInstanceSphere* sphereInstance = static_cast<Collision3DInstanceSphere*>(instance.get());
 
-		Vector3 min = sphereInstance->param_->center - Vector3(sphereInstance->param_->radius , sphereInstance->param_->radius, sphereInstance->param_->radius);
-		Vector3 max = sphereInstance->param_->center + Vector3(sphereInstance->param_->radius , sphereInstance->param_->radius, sphereInstance->param_->radius);
+
+		Vector3 min = sphereInstance->GetParam()->center - Vector3(sphereInstance->GetParam()->radius , sphereInstance->GetParam()->radius, sphereInstance->GetParam()->radius);
+		Vector3 max = sphereInstance->GetParam()->center + Vector3(sphereInstance->GetParam()->radius , sphereInstance->GetParam()->radius, sphereInstance->GetParam()->radius);
 
 		Vector4 color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-		if (sphereInstance->isCollision_)
+		if (sphereInstance->IsCollision())
 			color = Vector4(1.0f, 0.0f, 0.0f, 1.0f);
 
 		engine_->DrawDebugLine3D(min, Vector3(max.x, min.y, min.z), color);

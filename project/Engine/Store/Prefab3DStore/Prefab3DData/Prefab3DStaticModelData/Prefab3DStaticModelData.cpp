@@ -177,7 +177,7 @@ void Engine::Prefab3DStaticModelData::Initialize(ModelStore* modelStore, Texture
 void Engine::Prefab3DStaticModelData::Update()
 {
 	// 削除されたインスタンスをリストから除外する
-	instanceTable_.remove_if([](std::unique_ptr<PrefabInstanceStaticModel>& instance) {if (instance->isDelete_) { return true; }return false; });
+	instanceTable_.remove_if([](std::unique_ptr<PrefabInstanceStaticModel>& instance) {if (instance->IsDelete()) { return true; }return false; });
 }
 
 /// @brief リセット

@@ -16,6 +16,13 @@ public:
 	/// @brief 描画処理
 	void Draw() override;
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::PostEffect::Grayscale* GetParam()const { return param_; }
+
+
+private:
+
 	/// @brief パラメータ
 	Engine::PostEffect::Grayscale* param_ = nullptr;
 };

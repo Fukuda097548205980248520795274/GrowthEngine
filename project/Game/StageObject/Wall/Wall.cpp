@@ -30,13 +30,13 @@ void Wall::Initialize(const InitData& initData)
 	assert(initData.collision != nullptr);
 
 	// 位置
-	worldTransform_->translate_ = initData.position;
+	worldTransform_->SetTranslate(initData.position);
 
 	// 回転
-	worldTransform_->rotate_ = Vector3(0.0f, initData.rotateY, 0.0f);
+	worldTransform_->SetRotate(Vector3(0.0f, initData.rotateY, 0.0f));
 
 	//　大きさ
-	worldTransform_->scale_ = initData.scale;
+	worldTransform_->SetScale(initData.scale);
 
 	// ワールドトランスフォームを更新する
 	worldTransform_->Update();
@@ -52,11 +52,11 @@ void Wall::Initialize(const InitData& initData)
 		Matrix4x4 rotate = Make3DRotateMatrix4x4(rotation);
 
 		// 衝突判定のパラメータを更新
-		collision_->param_->center = GetWorldPosition();
-		collision_->param_->radius = worldTransform_->scale_;
-		collision_->param_->oriented[0] = Vector3(rotate.m[0][0], rotate.m[0][1], rotate.m[0][2]);
-		collision_->param_->oriented[1] = Vector3(rotate.m[1][0], rotate.m[1][1], rotate.m[1][2]);
-		collision_->param_->oriented[2] = Vector3(rotate.m[2][0], rotate.m[2][1], rotate.m[2][2]);
+		collision_->GetParam()->center = GetWorldPosition();
+		collision_->GetParam()->radius = worldTransform_->GetScale();
+		collision_->GetParam()->oriented[0] = Vector3(rotate.m[0][0], rotate.m[0][1], rotate.m[0][2]);
+		collision_->GetParam()->oriented[1] = Vector3(rotate.m[1][0], rotate.m[1][1], rotate.m[1][2]);
+		collision_->GetParam()->oriented[2] = Vector3(rotate.m[2][0], rotate.m[2][1], rotate.m[2][2]);
 	}
 }
 
@@ -73,11 +73,11 @@ void Wall::Update()
 		Quaternion rotation = worldTransform_->GetQuaternion();
 		Matrix4x4 rotate = Make3DRotateMatrix4x4(rotation);
 
-		collision_->param_->center = GetWorldPosition();
-		collision_->param_->radius = worldTransform_->scale_;
-		collision_->param_->oriented[0] = Vector3(rotate.m[0][0], rotate.m[0][1], rotate.m[0][2]);
-		collision_->param_->oriented[1] = Vector3(rotate.m[1][0], rotate.m[1][1], rotate.m[1][2]);
-		collision_->param_->oriented[2] = Vector3(rotate.m[2][0], rotate.m[2][1], rotate.m[2][2]);
+		collision_->GetParam()->center = GetWorldPosition();
+		collision_->GetParam()->radius = worldTransform_->GetScale();
+		collision_->GetParam()->oriented[0] = Vector3(rotate.m[0][0], rotate.m[0][1], rotate.m[0][2]);
+		collision_->GetParam()->oriented[1] = Vector3(rotate.m[1][0], rotate.m[1][1], rotate.m[1][2]);
+		collision_->GetParam()->oriented[2] = Vector3(rotate.m[2][0], rotate.m[2][1], rotate.m[2][2]);
 	}
 }
 

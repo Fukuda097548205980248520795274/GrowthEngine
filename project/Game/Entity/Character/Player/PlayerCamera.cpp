@@ -37,18 +37,18 @@ void GameScene::InitializeCameraControl()
 	PivotPoint::Data* pivotData = pivotPoint_->GetData();
 
 	// カメラ座標の即時適用
-	mainCamera_->param_->transform.translate = pivotData->sphericalCoordinates;
+	mainCamera_->GetParam()->transform.translate = pivotData->sphericalCoordinates;
 
 	// カメラ回転（オイラー角）の即時適用
 	const Vector3 kLookDirection = pivotData->toCenter;
 	const float kYaw = std::atan2(kLookDirection.x, kLookDirection.z);
 	const float kHorizontal = std::sqrt(kLookDirection.x * kLookDirection.x + kLookDirection.z * kLookDirection.z);
 	const float kPitch = std::atan2(-kLookDirection.y, kHorizontal);
-	mainCamera_->param_->transform.rotate = Vector3(kPitch, kYaw, 0.0f);
+	mainCamera_->GetParam()->transform.rotate = Vector3(kPitch, kYaw, 0.0f);
 
 	// 次フレームの当たり判定（カメラセグメント）用に初期値をセット
-	cameraSegmentInstance_->param_->start = pivotData->center;
-	cameraSegmentInstance_->param_->diff = pivotData->sphericalCoordinates - pivotData->center;
+	cameraSegmentInstance_->GetParam()->start = pivotData->center;
+	cameraSegmentInstance_->GetParam()->diff = pivotData->sphericalCoordinates - pivotData->center;
 
 	// バトル制御用（カメラの前方向）の即時適用
 	Vector3 cameraForward = kLookDirection;
@@ -148,9 +148,9 @@ void GameScene::UpdatePivotRotateInput(float deltaTime)
 
 	// ゲームパッドの右スティック入力を取得する
 	Vector2 rightStick(0.0f, 0.0f);
-	if (inputCameraRotate_ && inputCameraRotate_->param_)
+	if (inputCameraRotate_ && inputCameraRotate_->GetParam())
 	{
-		rightStick = engine_->GetGamepadRightStick(inputCameraRotate_->param_->controller);
+		rightStick = engine_->GetGamepadRightStick(inputCameraRotate_->GetParam()->controller);
 	}
 
 	// キー入力または右スティック入力がある場合は手動でカメラ回転しているとみなす
@@ -220,20 +220,20 @@ void GameScene::ApplyCameraFromPivot(float deltaTime)
 	Vector3 finalCameraPos = pivotData->sphericalCoordinates;
 
 	// カメラセグメントのパラメータを更新する
-	cameraSegmentInstance_->param_->start = pivotData->center;
-	cameraSegmentInstance_->param_->diff = finalCameraPos - pivotData->center;
+	cameraSegmentInstance_->GetParam()->start = pivotData->center;
+	cameraSegmentInstance_->GetParam()->diff = finalCameraPos - pivotData->center;
 
 	// 係数Tの初期値を1.0fに設定する 
 	float targetT = 1.0f;
 
 	// カメラセグメントの衝突判定が有効な場合は、カメラの位置を調整する
-	if (cameraSegmentInstance_->isCollision_)
+	if (cameraSegmentInstance_->IsCollision())
 	{
 		// 複数の壁（OBB）と衝突している可能性があるため、最も近い交点を探す
-		for (auto* opponent : cameraSegmentInstance_->hitOpponents_)
+		for (auto* opponent : cameraSegmentInstance_->GetHitOpponents())
 		{
 			auto* obb = dynamic_cast<Collision3DInstanceOBB*>(opponent);
-			float t = Engine::IntersectSegmentOBB(*cameraSegmentInstance_->param_, *obb->param_);
+			float t = Engine::IntersectSegmentOBB(*cameraSegmentInstance_->GetParam(), *obb->GetParam());
 
 			// 最もピボット中心に近い交点を採用する
 			if (t >= 0.0f && t < targetT)
@@ -252,13 +252,13 @@ void GameScene::ApplyCameraFromPivot(float deltaTime)
 	cameraCurrentT_ = std::clamp(cameraCurrentT_, 0.0f, 1.0f);
 
 	// 補間された割合を使って、最終的なカメラ位置を計算
-	Vector3 hitPosition = pivotData->center + (cameraSegmentInstance_->param_->diff * cameraCurrentT_);
+	Vector3 hitPosition = pivotData->center + (cameraSegmentInstance_->GetParam()->diff * cameraCurrentT_);
 
 	// 壁に近づいている（Tが1.0未満）場合はニアクリップ対策のオフセットを適用
 	if (cameraCurrentT_ < 0.99f)
 	{
 		constexpr float kCameraOffset = 0.2f;
-		Vector3 dir = cameraSegmentInstance_->param_->diff;
+		Vector3 dir = cameraSegmentInstance_->GetParam()->diff;
 		dir = dir.Normalize();
 		finalCameraPos = hitPosition - (dir * kCameraOffset);
 	}
@@ -271,14 +271,14 @@ void GameScene::ApplyCameraFromPivot(float deltaTime)
 	if (cameraShake_) finalCameraPos += cameraShake_->GetShakeOffset();
 
 	// カメラの位置を更新する
-	mainCamera_->param_->transform.translate = finalCameraPos;
+	mainCamera_->GetParam()->transform.translate = finalCameraPos;
 
 	// center方向を向くようにオイラー角を計算する
 	const Vector3 kLookDirection = pivotData->toCenter;
 	const float kYaw = std::atan2(kLookDirection.x, kLookDirection.z);
 	const float kHorizontal = std::sqrt(kLookDirection.x * kLookDirection.x + kLookDirection.z * kLookDirection.z);
 	const float kPitch = std::atan2(-kLookDirection.y, kHorizontal);
-	mainCamera_->param_->transform.rotate = Vector3(kPitch, kYaw, 0.0f);
+	mainCamera_->GetParam()->transform.rotate = Vector3(kPitch, kYaw, 0.0f);
 
 	// カメラの前方向ベクトルを計算する
 	Vector3 cameraForward = kLookDirection;

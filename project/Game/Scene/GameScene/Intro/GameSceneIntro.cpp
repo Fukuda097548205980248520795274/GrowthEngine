@@ -29,7 +29,7 @@ void GameScene::IntroPhaseUpdate()
 		if (playerHP_)playerHP_->Update();
 
 		// 太陽光をプレイヤーに追従させる
-		sunLight_->param_->position = player_->GetPosition() + Vector3(-5.0f, 10.0f, -5.0f);
+		sunLight_->GetParam()->position = player_->GetPosition() + Vector3(-5.0f, 10.0f, -5.0f);
 	}
 
 	navigationArrow_->Update();
@@ -52,7 +52,7 @@ void GameScene::IntroPhaseUpdate()
 				if (npcModel.get() == model)
 				{
 					// NPCモデルの更新を停止する
-					npcModel->param_->isUpdate = false;
+					npcModel->GetParam()->isUpdate = false;
 
 					npcModelPool_->Release(std::move(npcModel));
 					npcModels_.remove(npcModel);
@@ -68,7 +68,7 @@ void GameScene::IntroPhaseUpdate()
 				if (npcTrail.get() == trail)
 				{
 					// 更新を停止する
-					trail->param_->isUpdate_ = false;
+					trail->GetParam()->isUpdate_ = false;
 
 					npcTrailPool_->Release(std::move(npcTrail));
 					npcTrails_.remove(npcTrail);
@@ -167,13 +167,13 @@ void GameScene::IntroPhaseUpdate()
 	float t = 1.0f - (introTimer_ / kIntroTime);
 	auto roadBgm = SoundManager::GetInstance()->GetTutorialRoadBgm();
 	auto bossBgm = SoundManager::GetInstance()->GetTutorialBossBgm();
-	roadBgm->param_->volume = Lerp(0.0f, 0.2f, t);
-	bossBgm->param_->volume = Lerp(0.0f, 0.2f, t);
+	roadBgm->GetParam()->volume = Lerp(0.0f, 0.2f, t);
+	bossBgm->GetParam()->volume = Lerp(0.0f, 0.2f, t);
 
 	// フェードスプライトのアルファ値を更新
 	if (fadeSprite_)
 	{
-		fadeSprite_->param_->material.color.w = introTimer_ / kIntroTime;
+		fadeSprite_->GetParam()->material.color.w = introTimer_ / kIntroTime;
 	}
 
 	// イントロフェーズが終了したら探索フェーズに遷移

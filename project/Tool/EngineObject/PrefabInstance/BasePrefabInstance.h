@@ -19,6 +19,17 @@ namespace Engine
 		/// @brief 描画処理
 		virtual void Draw() = 0;
 
+		/// @brief 削除フラグを設定する
+		/// @param isDelete 
+		void SetIsDelete(bool isDelete) { isDelete_ = isDelete; }
+
+		/// @brief 削除したかどうか
+		/// @return 
+		bool IsDelete()const { return isDelete_; }
+
+
+	private:
+
 		/// @brief 削除フラグ
 		bool isDelete_ = false;
 	};

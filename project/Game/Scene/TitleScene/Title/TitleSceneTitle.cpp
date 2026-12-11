@@ -19,15 +19,15 @@ void TitleScene::TitleUpdate()
 
 		// タイトルバーのスプライトのアルファ値を更新
 		auto pushAnyButtonBG = uiEditor_->GetSprite("pushAnyButton_BG");
-		pushAnyButtonBG->param_->material.color.w = titleTimer_ / kTitleDuration;
+		pushAnyButtonBG->GetParam()->material.color.w = titleTimer_ / kTitleDuration;
 
 		// タイトルのスプライトのアルファ値を更新
 		auto pushAnyButton = uiEditor_->GetSprite("pushAnyButton");
-		pushAnyButton->param_->material.color.w = titleTimer_ / kTitleDuration;
+		pushAnyButton->GetParam()->material.color.w = titleTimer_ / kTitleDuration;
 
 		// タイトルロゴのスプライトのアルファ値を更新
 		auto titleLogo = uiEditor_->GetSprite("TitleLogo");
-		titleLogo->param_->material.color.w = titleTimer_ / kTitleDuration;
+		titleLogo->GetParam()->material.color.w = titleTimer_ / kTitleDuration;
 
 		// タイトルのタイマーが0以下になったらメインメニューに遷移
 		if (titleTimer_ <= 0.0f)
@@ -41,7 +41,7 @@ void TitleScene::TitleUpdate()
 		titleSpriteParamAlpha_ += 0.05f;
 		titleSpriteParamAlpha_ = std::fmod(titleSpriteParamAlpha_, std::numbers::pi_v<float>);
 		auto pushAnyButtonBG = uiEditor_->GetSprite("pushAnyButton_BG");
-		pushAnyButtonBG->param_->material.color.w = 1.0f - std::sin(titleSpriteParamAlpha_) * 0.6f;
+		pushAnyButtonBG->GetParam()->material.color.w = 1.0f - std::sin(titleSpriteParamAlpha_) * 0.6f;
 
 		// タイトルの選択肢を処理する
 		ExecuteTitleOption();
@@ -63,14 +63,14 @@ void TitleScene::ExecuteTitleOption()
 
 		// タイトルバーのスプライトのアルファ値をリセット
 		auto pushAnyButtonBG = uiEditor_->GetSprite("pushAnyButton_BG");
-		pushAnyButtonBG->param_->material.color.w = 1.0f;
+		pushAnyButtonBG->GetParam()->material.color.w = 1.0f;
 
 		// タイトルのスプライトのアルファ値をリセット
 		auto pushAnyButton = uiEditor_->GetSprite("pushAnyButton");
-		pushAnyButton->param_->material.color.w = 1.0f;
+		pushAnyButton->GetParam()->material.color.w = 1.0f;
 
 		// タイトルロゴ
 		auto titleLogo = uiEditor_->GetSprite("TitleLogo");
-		titleLogo->param_->material.color.w = 1.0f;
+		titleLogo->GetParam()->material.color.w = 1.0f;
 	}
 }

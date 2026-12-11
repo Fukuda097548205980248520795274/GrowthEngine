@@ -110,7 +110,7 @@ public:
 	virtual void OnGrabDamage(int damage, DamageReaction damageReaction, Character* attacker = nullptr, std::optional<Vector3> hitPosition = std::nullopt, bool isChargeAttack = false);
 
 	/// @brief 全キャラクターのリストを取得
-	static const std::vector<Character*>& GetCharacters() { return characters_; }
+	static const std::vector<Character*>& GetCharacters() { return sCharacters_; }
 
 	/// @brief 体力を設定する
 	/// @param hp 
@@ -264,7 +264,7 @@ public:
 
 	/// @brief 現在のアニメーションの再生時間を取得する
 	/// @return 
-	float GetAnimationTimer()const { return model_->param_->animation.timer; }
+	float GetAnimationTimer()const { return model_->GetParam()->animation.timer; }
 
 	/// @brief バッファされた攻撃入力を取得する
 	/// @return 
@@ -602,27 +602,27 @@ public:
 
 	/// @brief カットシーンの有効化を設定する
 	/// @param isCutscene 
-	static void SetIsCutsceneActive(bool isCutscene) { isCutsceneActive_ = isCutscene; }
+	static void SetIsCutsceneActive(bool isCutscene) { sIsCutsceneActive_ = isCutscene; }
 
 	/// @brief カットシーンが有効かどうかを取得する
 	/// @return 
-	static bool IsCutsceneActive() { return isCutsceneActive_; }
+	static bool IsCutsceneActive() { return sIsCutsceneActive_; }
 
 	/// @brief ゲームが終了したかどうかを設定する
 	/// @param isFinished 
-	static void SetIsGameFinished(bool isFinished) { isGameFinished_ = isFinished; }
+	static void SetIsGameFinished(bool isFinished) { sIsGameFinished_ = isFinished; }
 
 	/// @brief ゲームが終了したかどうかを取得する
 	/// @return 
-	static bool IsGameFinished() { return isGameFinished_; }
+	static bool IsGameFinished() { return sIsGameFinished_; }
 
 	/// @brief ゲーム開始時のイントロ中かどうかを設定する
 	/// @param isIntro 
-	static void SetIsGameIntro(bool isIntro) { isGameIntro_ = isIntro; }
+	static void SetIsGameIntro(bool isIntro) { sIsGameIntro_ = isIntro; }
 
 	/// @brief ゲーム開始時のイントロ中かどうかを取得する
 	/// @return 
-	static bool IsGameIntro() { return isGameIntro_; }
+	static bool IsGameIntro() { return sIsGameIntro_; }
 
 	/// @brief 攻撃性の値を取得する
 	/// @return 
@@ -815,7 +815,7 @@ protected:
 	virtual void SearchLockOnTarget() = 0;
 
 	// Characterインスタンスのリスト
-	static std::vector<Character*> characters_;
+	static std::vector<Character*> sCharacters_;
 
 	/// @brief スロットシステムによる距離
 	float slotDistance_ = 6.0f;
@@ -1100,13 +1100,13 @@ protected:
 protected:
 
 	/// @brief カットシーン中かどうか
-	static bool isCutsceneActive_;
+	static bool sIsCutsceneActive_;
 
 	/// @brief ゲーム開始時のイントロ中かどうか
-	static bool isGameIntro_;
+	static bool sIsGameIntro_;
 
 	/// @brief ゲーム終了フラグ
-	static bool isGameFinished_;
+	static bool sIsGameFinished_;
 
 
 protected:

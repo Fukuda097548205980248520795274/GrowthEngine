@@ -309,7 +309,7 @@ size_t Engine::TextureStore::CalculateTextureHash(const DirectX::Image& image)
 /// @brief UIを描画する
 void Engine::TextureStore::DrawUI()
 {
-	static int selected = -1;
+	static int sSelected = -1;
 
 	// サムネイルのサイズ
 	const int kThumbSize = 32;
@@ -336,7 +336,7 @@ void Engine::TextureStore::DrawUI()
 
 		// クリックされたら選択状態にする
 		if (clicked)
-			selected = i;
+			sSelected = i;
 
 		// ドラッグ処理
 		if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_SourceAllowNullID))

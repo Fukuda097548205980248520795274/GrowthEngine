@@ -120,7 +120,7 @@ void ComboTreeEditorClipboard::HandlePaste(ComboTreeEditor& editor)
 			cNode.targetMotionName = bNode.targetMotionName;
 
 			// エディタへ追加
-			editor.nodes_.push_back(cNode);
+			editor.GetNodes().push_back(cNode);
 
 			// 座標を反映し、選択状態にする
 			ImNodes::SetNodeScreenSpacePos(cNode.id, centerPos); // または計算した相対座標
@@ -196,7 +196,7 @@ void ComboTreeEditorClipboard::HandlePaste(ComboTreeEditor& editor)
 		}
 
 		// エディタへ追加
-		editor.nodes_.push_back(node);
+		editor.GetNodes().push_back(node);
 
 		// ImNodesの表示座標を更新し、ペーストしたノードを選択状態にする
 		ImNodes::SetNodeGridSpacePos(node.id, node.pos);
@@ -212,7 +212,7 @@ void ComboTreeEditorClipboard::HandlePaste(ComboTreeEditor& editor)
 			link.id = editor.GetNextId();
 			link.startPinId = pinIdMap[link.startPinId];
 			link.endPinId = pinIdMap[link.endPinId];
-			editor.links_.push_back(link);
+			editor.GetLinks().push_back(link);
 		}
 	}
 }

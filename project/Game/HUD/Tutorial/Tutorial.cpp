@@ -43,13 +43,13 @@ void Tutorial::Draw()
 	if (t_ <= 0.0f)
 	{
 		for (auto& sprite : sprites_)
-			sprite->param_->material.color.w = 0.0f;
+			sprite->GetParam()->material.color.w = 0.0f;
 
 		return;
 	}
 
 	for (auto& sprite : sprites_)
 	{
-		sprite->param_->material.color.w = t_;
+		sprite->GetParam()->material.color.w = t_;
 	}
 }

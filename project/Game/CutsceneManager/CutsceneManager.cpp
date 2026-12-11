@@ -49,9 +49,9 @@ void CutsceneManager::Update(float dt)
 	CameraSample sample = SampleCutscene(*currentData_, timer_);
 
 	// カットシーン用カメラのパラメータを更新
-	if (!currentData_->positionKeys.empty()) cutsceneCamera_->param_->transform.translate = sample.position;
-	if (!currentData_->rotationKeys.empty()) cutsceneCamera_->param_->transform.rotate = sample.rotation;
-	if (!currentData_->fovKeys.empty()) cutsceneCamera_->param_->setting.fov = sample.fov;
+	if (!currentData_->positionKeys.empty()) cutsceneCamera_->GetParam()->transform.translate = sample.position;
+	if (!currentData_->rotationKeys.empty()) cutsceneCamera_->GetParam()->transform.rotate = sample.rotation;
+	if (!currentData_->fovKeys.empty()) cutsceneCamera_->GetParam()->setting.fov = sample.fov;
 
 	// キャラクターのキーフレームをサンプリングして座標を更新
 	for (const auto& track : currentData_->characterTracks)

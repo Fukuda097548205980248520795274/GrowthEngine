@@ -62,8 +62,8 @@ void CharacterStateGrabbed::Update(float dt)
 			grabber_->OnDamage(0, DamageReaction::LightStagger, 0.1f, Vector3(0.0f, 0.0f, -1.0f), ownerPosition);
 
 			// 掴んでいる相手から離れる
-			ownerTransform->rotate_ = Vector3(0.0f, grabber_->GetWorldTransform()->rotate_.y + std::numbers::pi_v<float>, 0.0f);
-			ownerTransform->translate_.y = grabber_->GetWorldPosition().y;
+			ownerTransform->SetRotate(Vector3(0.0f, grabber_->GetWorldTransform()->GetRotate().y + std::numbers::pi_v<float>, 0.0f));
+			ownerTransform->SetTranslate(Vector3(ownerTransform->GetTranslate().x, grabber_->GetWorldPosition().y, ownerTransform->GetTranslate().z));
 
 			// 掴んでいる相手から離れる
 			grabber_->SetGrabTarget(nullptr);

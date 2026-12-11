@@ -21,13 +21,13 @@ void TitleScene::StageSelectInitialize()
 		targetPosition.y -= static_cast<float>(i - stageSelectIndex_) * kStageSelectOptionSpriteSpacing;
 
 		// ステージセレクトの選択肢のスプライトの現在位置を取得
-		auto& currentPos = stageSelectOptionSprites_[i]->param_.transform.translate;
+		auto& currentPos = stageSelectOptionSprites_[i]->GetParam()->transform.translate;
 		currentPos = targetPosition;
-		stageSelectOptionTextSprites_[i]->param_->transform.translate = currentPos;
+		stageSelectOptionTextSprites_[i]->GetParam()->transform.translate = currentPos;
 
 		// ステージセレクトの選択肢のスプライトのアルファ値を更新
-		stageSelectOptionSprites_[i]->param_.material.color.w = 0.0f;
-		stageSelectOptionTextSprites_[i]->param_->material.color.w = 0.0f;
+		stageSelectOptionSprites_[i]->GetParam()->material.color.w = 0.0f;
+		stageSelectOptionTextSprites_[i]->GetParam()->material.color.w = 0.0f;
 
 		// ステージセレクトの選択肢のスプライトを描画
 		stageSelectOptionSprites_[i]->Draw();
@@ -152,7 +152,7 @@ void TitleScene::StageSelectBgSpriteUpdate()
 	if (!isStageSelectExecuted_ && !isBackToMainMenu_)
 	{
 		auto phaseView = uiEditor_->GetSprite("Phase_View");
-		phaseView->param_->material.color.w = Lerp(phaseView->param_->material.color.w, 1.0f, 0.3f);
+		phaseView->GetParam()->material.color.w = Lerp(phaseView->GetParam()->material.color.w, 1.0f, 0.3f);
 	}
 
 	for (int i = 0; i < stageSelectOptionSprites_.size(); ++i)
@@ -164,14 +164,14 @@ void TitleScene::StageSelectBgSpriteUpdate()
 		targetPosition.y -= static_cast<float>(i - stageSelectIndex_) * kStageSelectOptionSpriteSpacing;
 
 		// ステージセレクトの選択肢のスプライトの現在位置を取得
-		auto& currentPos = stageSelectOptionSprites_[i]->param_.transform.translate;
+		auto& currentPos = stageSelectOptionSprites_[i]->GetParam()->transform.translate;
 		currentPos.x = Lerp(currentPos.x, targetPosition.x, dt * 15.0f);
 		currentPos.y = Lerp(currentPos.y, targetPosition.y, dt * 15.0f);
-		stageSelectOptionTextSprites_[i]->param_->transform.translate = currentPos;
+		stageSelectOptionTextSprites_[i]->GetParam()->transform.translate = currentPos;
 
 		// 現在のアルファ値とスケールの参照を取得
-		auto& currentAlpha = stageSelectOptionSprites_[i]->param_.material.color.w;
-		auto& currentScale = stageSelectOptionSprites_[i]->param_.transform.scale;
+		auto& currentAlpha = stageSelectOptionSprites_[i]->GetParam()->material.color.w;
+		auto& currentScale = stageSelectOptionSprites_[i]->GetParam()->transform.scale;
 
 		// 決定時の演出
 		if (isStageSelectExecuted_)
@@ -186,14 +186,14 @@ void TitleScene::StageSelectBgSpriteUpdate()
 				currentAlpha = Lerp(1.0f, 0.0f, easing);
 				currentScale = Lerp(Vector2(0.75f, 0.75f), Vector2(1.5f, 1.5f), easing);
 
-				stageSelectOptionTextSprites_[i]->param_->material.color.w = Lerp(1.0f, 0.0f, t);
+				stageSelectOptionTextSprites_[i]->GetParam()->material.color.w = Lerp(1.0f, 0.0f, t);
 			}
 			else
 			{
 				// 選択されていない項目はそのままフェードアウト
 				currentAlpha = Lerp(currentAlpha, 0.0f, t);
 
-				stageSelectOptionTextSprites_[i]->param_->material.color.w = Lerp(stageSelectOptionTextSprites_[i]->param_->material.color.w, 0.0f, t);
+				stageSelectOptionTextSprites_[i]->GetParam()->material.color.w = Lerp(stageSelectOptionTextSprites_[i]->GetParam()->material.color.w, 0.0f, t);
 			}
 		}
 		// メインメニューに戻る時の演出
@@ -202,7 +202,7 @@ void TitleScene::StageSelectBgSpriteUpdate()
 			float t = 1.0f - (stageSelectTimer_ / kStageSelectDuration);
 			currentAlpha = Lerp(currentAlpha, 0.0f, t);
 
-			stageSelectOptionTextSprites_[i]->param_->material.color.w = Lerp(stageSelectOptionTextSprites_[i]->param_->material.color.w, 0.0f, t);
+			stageSelectOptionTextSprites_[i]->GetParam()->material.color.w = Lerp(stageSelectOptionTextSprites_[i]->GetParam()->material.color.w, 0.0f, t);
 		}
 		// 通常時（選択中）の演出
 		else
@@ -230,11 +230,11 @@ void TitleScene::StageSelectBgSpriteUpdate()
 			// スケールは通常のサイズに維持・補間
 			currentScale = Lerp(currentScale, Vector2(0.75f, 0.75f), dt * 15.0f);
 
-			stageSelectOptionTextSprites_[i]->param_->material.color.w = Lerp(stageSelectOptionTextSprites_[i]->param_->material.color.w, 1.0f, dt * 15.0f);
+			stageSelectOptionTextSprites_[i]->GetParam()->material.color.w = Lerp(stageSelectOptionTextSprites_[i]->GetParam()->material.color.w, 1.0f, dt * 15.0f);
 		}
 
 		
-		stageSelectOptionTextSprites_[i]->param_->transform.scale = currentScale;
+		stageSelectOptionTextSprites_[i]->GetParam()->transform.scale = currentScale;
 
 		// ステージセレクトの選択肢のスプライトを描画
 		stageSelectOptionSprites_[i]->Draw();
@@ -248,7 +248,7 @@ void TitleScene::StageSelectBgSpriteUpdate()
 		auto phaseView = uiEditor_->GetSprite("Phase_View");
 		if (phaseView)
 		{
-			phaseView->param_->material.color.w = Lerp(1.0f, 0.0f, t);
+			phaseView->GetParam()->material.color.w = Lerp(1.0f, 0.0f, t);
 		}
 	}
 
@@ -260,7 +260,7 @@ void TitleScene::StageSelectBgSpriteUpdate()
 		auto stageSelectText = uiEditor_->GetSprite("stageSelect");
 		if (stageSelectText)
 		{
-			stageSelectText->param_->material.color.w = Lerp(stageSelectText->param_->material.color.w, 0.0f, t);
+			stageSelectText->GetParam()->material.color.w = Lerp(stageSelectText->GetParam()->material.color.w, 0.0f, t);
 		}
 	}
 	else
@@ -268,7 +268,7 @@ void TitleScene::StageSelectBgSpriteUpdate()
 		auto stageSelectText = uiEditor_->GetSprite("stageSelect");
 		if (stageSelectText)
 		{
-			stageSelectText->param_->material.color.w = Lerp(stageSelectText->param_->material.color.w, 1.0f, dt * 10.0f);
+			stageSelectText->GetParam()->material.color.w = Lerp(stageSelectText->GetParam()->material.color.w, 1.0f, dt * 10.0f);
 		}
 	}
 }

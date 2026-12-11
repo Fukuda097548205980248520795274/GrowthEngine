@@ -10,6 +10,13 @@ public:
 	/// @param param 
 	Collision3DInstanceSphere(Engine::Collision3D::Sphere* param);
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Collision3D::Sphere* GetParam()const { return param_.get(); }
+
+
+private:
+
 	/// @brief パラメータ
 	std::unique_ptr<Engine::Collision3D::Sphere> param_ = nullptr;
 };

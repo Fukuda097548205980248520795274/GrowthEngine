@@ -112,7 +112,7 @@ void BehaviorTreeEditorClipboard::HandlePaste(BehaviorTreeEditor& editor)
 			if (shared.comboNodes.empty()) return;
 
 			// ノード追加前の状態を履歴に保存する
-			editor.history_->SaveHistory(editor.nodes_, editor.links_, editor.currentId_);
+			editor.GetHistory()->SaveHistory(editor.GetNodes(), editor.GetLinks(), editor.GetCurrentId());
 
 			// ペースト時に既存の選択状態を解除する
 			ImNodes::ClearNodeSelection();
@@ -177,7 +177,7 @@ void BehaviorTreeEditorClipboard::HandlePaste(BehaviorTreeEditor& editor)
 				float offsetY = cNode.pos.y - minY;
 				bNode.pos = Vector2(mouseScreenPos.x + offsetX, mouseScreenPos.y + offsetY);
 
-				editor.nodes_.push_back(bNode);
+				editor.GetNodes().push_back(bNode);
 				newlyAddedNodeIds.push_back(bNode.id);
 
 				// ImNodesに座標をセット
@@ -190,7 +190,7 @@ void BehaviorTreeEditorClipboard::HandlePaste(BehaviorTreeEditor& editor)
 				ImNodes::SelectNode(id);
 			}
 
-			editor.isDirty_ = true; // 変更フラグを立てる
+			editor.SetIsDirty(true); // 変更フラグを立てる
 
 			return; // コンボツリーからのペーストが完了したらここで終了
 		}
@@ -199,7 +199,7 @@ void BehaviorTreeEditorClipboard::HandlePaste(BehaviorTreeEditor& editor)
 		if (clipboardNodes_.empty()) return;
 
 		// ノード追加前の状態を履歴に保存する
-		editor.history_->SaveHistory(editor.nodes_, editor.links_, editor.currentId_);
+		editor.GetHistory()->SaveHistory(editor.GetNodes(), editor.GetLinks(), editor.GetCurrentId());
 
 		// ペースト時に既存の選択状態を解除する
 		ImNodes::ClearNodeSelection();
@@ -239,7 +239,7 @@ void BehaviorTreeEditorClipboard::HandlePaste(BehaviorTreeEditor& editor)
 			float offsetX = clipNode.pos.x - minX;
 			float offsetY = clipNode.pos.y - minY;
 
-			editor.nodes_.push_back(newNode);
+			editor.GetNodes().push_back(newNode);
 			newlyAddedNodeIds.push_back(newNode.id);
 
 			// ノードの位置をマウス位置に合わせて設定
@@ -261,7 +261,7 @@ void BehaviorTreeEditorClipboard::HandlePaste(BehaviorTreeEditor& editor)
 			newLink.startNodeId = editor.GetNodeIdFromPinId(newLink.startPinId);
 			newLink.endNodeId = editor.GetNodeIdFromPinId(newLink.endPinId);
 
-			editor.links_.push_back(newLink);
+			editor.GetLinks().push_back(newLink);
 		}
 
 		// ペーストしたノードを選択状態にする

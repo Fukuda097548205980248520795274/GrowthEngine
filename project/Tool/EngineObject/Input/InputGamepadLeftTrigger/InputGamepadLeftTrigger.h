@@ -13,6 +13,13 @@ public:
 	/// @param threshold 
 	InputGamepadLeftTrigger(const std::string& name, InputState inputState, DWORD controller, float threshold);
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::InputData::GamepadTriggerParam* GetParam()const { return param_; }
+
+
+private:
+
 	/// @brief パラメータ
 	Engine::InputData::GamepadTriggerParam* param_ = nullptr;
 };

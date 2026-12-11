@@ -5,15 +5,15 @@
 PressButton::~PressButton()
 {
 	// ボタンのスプライトを削除
-	if (buttonSprite_)buttonSprite_->isDelete_ = true;
+	if (buttonSprite_)buttonSprite_->SetIsDelete(true);
 	buttonSprite_ = nullptr;
 
 	// ボタンの内側スプライトを削除
-	if (buttonInSprite_)buttonInSprite_->isDelete_ = true;
+	if (buttonInSprite_)buttonInSprite_->SetIsDelete(true);
 	buttonInSprite_ = nullptr;
 
 	// ボタンの外側スプライトを削除
-	if (buttonOutSprite_)buttonOutSprite_->isDelete_ = true;
+	if (buttonOutSprite_)buttonOutSprite_->SetIsDelete(true);
 	buttonOutSprite_ = nullptr;
 }
 
@@ -31,17 +31,17 @@ void PressButton::Initialize(const InitData& initData)
 	buttonOutSprite_ = initData.buttonOutSprite;
 
 	// 親を設定
-	buttonSprite_->param_.parent = worldTransform_.get();
-	buttonInSprite_->param_.parent = worldTransform_.get();
-	buttonOutSprite_->param_.parent = worldTransform_.get();
+	buttonSprite_->GetParam()->parent = worldTransform_.get();
+	buttonInSprite_->GetParam()->parent = worldTransform_.get();
+	buttonOutSprite_->GetParam()->parent = worldTransform_.get();
 
 	// 色を設定
-	buttonInSprite_->param_.material.color = Vector4(initData.color.x, initData.color.y, initData.color.z, 1.0f);
-	buttonOutSprite_->param_.material.color = Vector4(initData.color.x, initData.color.y, initData.color.z, 1.0f);
+	buttonInSprite_->GetParam()->material.color = Vector4(initData.color.x, initData.color.y, initData.color.z, 1.0f);
+	buttonOutSprite_->GetParam()->material.color = Vector4(initData.color.x, initData.color.y, initData.color.z, 1.0f);
 
 	// 位置を設定
-	worldTransform_->translate_ = initData.position;
-	worldTransform_->scale_ = initData.scale;
+	worldTransform_->SetTranslate(initData.position);
+	worldTransform_->SetScale(initData.scale);
 	worldTransform_->Update();
 }
 
@@ -77,12 +77,12 @@ void PressButton::Update()
 		scaleRate = 1.0f - std::powf(1.0f - scaleRate, 2.0f);
 
 		float scale = Lerp(kInputOutScale, 1.0f, scaleRate);
-		buttonOutSprite_->param_.transform.scale = Vector2(scale, scale);
+		buttonOutSprite_->GetParam()->transform.scale = Vector2(scale, scale);
 
 		if (inputTimer_ <= 0.0f)
 		{
 			state_ = State::None;
-			buttonOutSprite_->param_.transform.scale = Vector2(1.0f, 1.0f);
+			buttonOutSprite_->GetParam()->transform.scale = Vector2(1.0f, 1.0f);
 			outScaleParameter_ = 0.0f;
 		}
 	}
@@ -92,13 +92,13 @@ void PressButton::Update()
 		float scale = 1.0f + std::sin(outScaleParameter_) * 0.0125f;
 		outAlphaRate_ = 1.0f - std::sin(std::fabs(outScaleParameter_)) * 0.5f;
 
-		buttonOutSprite_->param_.transform.scale = Vector2(scale, scale);
+		buttonOutSprite_->GetParam()->transform.scale = Vector2(scale, scale);
 	}
 
 	// α値を設定
-	buttonSprite_->param_.material.color.w = alphaRate_;
-	buttonInSprite_->param_.material.color.w = alphaRate_;
-	buttonOutSprite_->param_.material.color.w = alphaRate_ * outAlphaRate_;
+	buttonSprite_->GetParam()->material.color.w = alphaRate_;
+	buttonInSprite_->GetParam()->material.color.w = alphaRate_;
+	buttonOutSprite_->GetParam()->material.color.w = alphaRate_ * outAlphaRate_;
 
 	Button::Update();
 }
@@ -119,7 +119,7 @@ void  PressButton::Input()
 {
 	state_ = State::Input;
 	inputTimer_ = kInputTime;
-	buttonOutSprite_->param_.transform.scale = Vector2(kInputOutScale, kInputOutScale);
+	buttonOutSprite_->GetParam()->transform.scale = Vector2(kInputOutScale, kInputOutScale);
 
 	// 外側のスプライトのα値をリセット
 	outAlphaRate_ = 1.0f;

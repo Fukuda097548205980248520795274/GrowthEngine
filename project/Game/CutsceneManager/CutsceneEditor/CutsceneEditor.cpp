@@ -37,9 +37,9 @@ void CutsceneEditor::OnEnableEditor()
 		// メインカメラの位置・回転・画角をカットシーン用カメラにコピー
 		if (mainCamera_)
 		{
-			cutsceneCamera_->param_->transform.translate = mainCamera_->param_->transform.translate;
-			cutsceneCamera_->param_->transform.rotate = mainCamera_->param_->transform.rotate;
-			cutsceneCamera_->param_->setting.fov = mainCamera_->param_->setting.fov;
+			cutsceneCamera_->GetParam()->transform.translate = mainCamera_->GetParam()->transform.translate;
+			cutsceneCamera_->GetParam()->transform.rotate = mainCamera_->GetParam()->transform.rotate;
+			cutsceneCamera_->GetParam()->setting.fov = mainCamera_->GetParam()->setting.fov;
 		}
 	}
 }
@@ -110,9 +110,9 @@ void CutsceneEditor::Update(float dt)
 		CameraSample sample = SampleCutscene(editingData_, currentTime_);
 
 		// カットシーン用カメラのパラメータを更新
-		if (!editingData_.positionKeys.empty()) cutsceneCamera_->param_->transform.translate = sample.position;
-		if (!editingData_.rotationKeys.empty()) cutsceneCamera_->param_->transform.rotate = sample.rotation;
-		if (!editingData_.fovKeys.empty()) cutsceneCamera_->param_->setting.fov = sample.fov;
+		if (!editingData_.positionKeys.empty()) cutsceneCamera_->GetParam()->transform.translate = sample.position;
+		if (!editingData_.rotationKeys.empty()) cutsceneCamera_->GetParam()->transform.rotate = sample.rotation;
+		if (!editingData_.fovKeys.empty()) cutsceneCamera_->GetParam()->setting.fov = sample.fov;
 
 		// キャラクターのキーフレームをサンプリングして座標を更新
 		for (const auto& track : editingData_.characterTracks)
@@ -219,12 +219,12 @@ void CutsceneEditor::DrawEditorUI()
 		ImGui::Separator();
 
 		// 新規保存とデータリセットの処理
-		static char saveFilename[128] = "cutscene_new";
-		ImGui::InputText("保存するファイル名", saveFilename, IM_ARRAYSIZE(saveFilename));
+		static char sSaveFilename[128] = "cutscene_new";
+		ImGui::InputText("保存するファイル名", sSaveFilename, IM_ARRAYSIZE(sSaveFilename));
 
 		if (ImGui::Button("保存"))
 		{
-			std::string filenameStr(saveFilename);
+			std::string filenameStr(sSaveFilename);
 			// 拡張子が含まれていなければ追加
 			if (filenameStr.find(".json") == std::string::npos) {
 				filenameStr += ".json";
@@ -246,7 +246,7 @@ void CutsceneEditor::DrawEditorUI()
 			editingData_.name = "NewCutscene";
 			editingData_.duration = 5.0f;
 			currentTime_ = 0.0f;
-			strcpy_s(saveFilename, "cutscene_new");
+			strcpy_s(sSaveFilename, "cutscene_new");
 		}
 
 
@@ -254,11 +254,11 @@ void CutsceneEditor::DrawEditorUI()
 		ImGui::Text("--- カットシーン編集 ---");
 
 		// カットシーン基本情報
-		static char sceneName[64] = "";
-		strcpy_s(sceneName, editingData_.name.c_str());
-		if (ImGui::InputText("カットシーン名", sceneName, IM_ARRAYSIZE(sceneName)))
+		static char sSceneName[64] = "";
+		strcpy_s(sSceneName, editingData_.name.c_str());
+		if (ImGui::InputText("カットシーン名", sSceneName, IM_ARRAYSIZE(sSceneName)))
 		{
-			editingData_.name = sceneName;
+			editingData_.name = sSceneName;
 		}
 		ImGui::DragFloat("総時間 (秒)", &editingData_.duration, 0.1f, 0.1f, 60.0f);
 
@@ -268,8 +268,8 @@ void CutsceneEditor::DrawEditorUI()
 		ImGui::Text("キーフレーム管理");
 		if (cutsceneCamera_)
 		{
-			auto& trans = cutsceneCamera_->param_->transform;
-			auto& setting = cutsceneCamera_->param_->setting;
+			auto& trans = cutsceneCamera_->GetParam()->transform;
+			auto& setting = cutsceneCamera_->GetParam()->setting;
 
 			ImGui::DragFloat3("カメラ 位置", &trans.translate.x, 0.1f);
 			if (ImGui::Button("今の時間に位置キーを追加"))AddKeyframeToTrack(editingData_.positionKeys, currentTime_, trans.translate);
@@ -343,7 +343,7 @@ void CutsceneEditor::DrawEditorUI()
 			WorldTransform3D* transform = selectedChar->GetWorldTransform();
 
 			ImGui::Text("選択中: %s", selectedCharacterName_.c_str());
-			ImGui::DragFloat3("キャラ位置", &transform->translate_.x, 0.1f);
+			ImGui::DragFloat3("キャラ位置", &transform->GetTranslatePtr()->x, 0.1f);
 
 			if (ImGui::Button("今の時間にキャラ位置キーを追加"))
 			{
@@ -351,7 +351,7 @@ void CutsceneEditor::DrawEditorUI()
 					[this](const CharacterCutsceneTrack& t) { return t.characterName == selectedCharacterName_; });
 
 				if(it != editingData_.characterTracks.end())
-					AddKeyframeToTrack(it->positionKeys, currentTime_, transform->translate_);
+					AddKeyframeToTrack(it->positionKeys, currentTime_, transform->GetTranslate());
 			}
 
 			if (ImGui::Button("このキャラの全トラックを削除"))
@@ -463,9 +463,9 @@ void CutsceneEditor::DrawTimelineUI()
 
 			// カメラの姿勢を0秒の状態に更新
 			CameraSample sample = SampleCutscene(editingData_, currentTime_);
-			if (!editingData_.positionKeys.empty()) cutsceneCamera_->param_->transform.translate = sample.position;
-			if (!editingData_.rotationKeys.empty()) cutsceneCamera_->param_->transform.rotate = sample.rotation;
-			if (!editingData_.fovKeys.empty()) cutsceneCamera_->param_->setting.fov = sample.fov;
+			if (!editingData_.positionKeys.empty()) cutsceneCamera_->GetParam()->transform.translate = sample.position;
+			if (!editingData_.rotationKeys.empty()) cutsceneCamera_->GetParam()->transform.rotate = sample.rotation;
+			if (!editingData_.fovKeys.empty()) cutsceneCamera_->GetParam()->setting.fov = sample.fov;
 		}
 
 		// スナップ機能の設定UI
@@ -644,9 +644,9 @@ void CutsceneEditor::DrawTimelineUI()
 				// カメラパラメータの更新
 				isPlaying_ = false;
 				CameraSample sample = SampleCutscene(editingData_, currentTime_);
-				if (!editingData_.positionKeys.empty()) cutsceneCamera_->param_->transform.translate = sample.position;
-				if (!editingData_.rotationKeys.empty()) cutsceneCamera_->param_->transform.rotate = sample.rotation;
-				if (!editingData_.fovKeys.empty()) cutsceneCamera_->param_->setting.fov = sample.fov;
+				if (!editingData_.positionKeys.empty()) cutsceneCamera_->GetParam()->transform.translate = sample.position;
+				if (!editingData_.rotationKeys.empty()) cutsceneCamera_->GetParam()->transform.rotate = sample.rotation;
+				if (!editingData_.fovKeys.empty()) cutsceneCamera_->GetParam()->setting.fov = sample.fov;
 			}
 
 			// ドラッグを終了した瞬間に、キーフレームの時間をソートして順序を正す

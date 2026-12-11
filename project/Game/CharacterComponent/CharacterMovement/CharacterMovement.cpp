@@ -26,9 +26,9 @@ void CharacterMovement::Update(float dt)
 	// 向きの更新
 	if (worldTransform)
 	{
-		direction_.x = std::sin(worldTransform->rotate_.y);
+		direction_.x = std::sin(worldTransform->GetRotate().y);
 		direction_.y = 0.0f;
-		direction_.z = std::cos(worldTransform->rotate_.y);
+		direction_.z = std::cos(worldTransform->GetRotate().y);
 	}
 
 	// 速度の更新
@@ -38,7 +38,7 @@ void CharacterMovement::Update(float dt)
 	FallUpdate(dt);
 
 	// 移動の更新
-	if (worldTransform)worldTransform->translate_ += (currentVelocity_ + knockbackVelocity_) * dt;
+	if (worldTransform)worldTransform->SetTranslate(worldTransform->GetTranslate() + (currentVelocity_ + knockbackVelocity_) * dt);
 }
 
 /// @brief XZ平面の移動入力を設定する
@@ -152,17 +152,17 @@ void CharacterMovement::TargetDirection(float dt)
 	// ターゲットの方向へ向く処理
 	if (hasTargetYaw_)
 	{
-		float currentYaw = worldTransform->rotate_.y;
+		float currentYaw = worldTransform->GetRotate().y;
 		float deltaYaw = std::atan2(std::sin(targetYaw_ - currentYaw), std::cos(targetYaw_ - currentYaw));
 
 		float rotateLerpT = 1.0f - std::exp(-12.0f * dt);
 
-		worldTransform->rotate_.y = currentYaw + deltaYaw * rotateLerpT;
+		worldTransform->SetRotate(Vector3(0.0f, currentYaw + deltaYaw * rotateLerpT, 0.0f));
 
 		// 角度が十分近くなったら、ターゲットの方向を向ききったとみなす
 		if ((deltaYaw * deltaYaw) <= kRotateThreshold)
 		{
-			worldTransform->rotate_.y = targetYaw_;
+			worldTransform->SetRotate(Vector3(0.0f, targetYaw_, 0.0f));
 			hasTargetYaw_ = false;
 		}
 	}
@@ -183,7 +183,7 @@ void CharacterMovement::FallUpdate(float dt)
 		if (velocityY_ < kMaxFallSpeed) velocityY_ = kMaxFallSpeed;
 
 		// Y方向の位置を更新する
-		worldTransform->translate_.y += velocityY_ * dt;
+		worldTransform->SetTranslate(worldTransform->GetTranslate() + Vector3(0.0f, velocityY_ * dt, 0.0f));
 	}
 }
 

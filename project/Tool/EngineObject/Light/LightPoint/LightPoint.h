@@ -13,6 +13,12 @@ public:
 	/// @param name 
 	LightPoint(const std::string& name);
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Light::PointLightParam* GetParam()const { return param_; }
+
+
+private:
 
 	/// @brief パラメータ
 	Engine::Light::PointLightParam* param_{};

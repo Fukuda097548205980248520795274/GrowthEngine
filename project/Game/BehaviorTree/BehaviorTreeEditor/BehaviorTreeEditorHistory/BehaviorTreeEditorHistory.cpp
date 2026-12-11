@@ -30,7 +30,7 @@ void BehaviorTreeEditorHistory::Undo(BehaviorTreeEditor& editor)
 	if (undoHistory_.empty()) return;
 
 	// 現在の状態をRedo履歴に保存しておく
-	for (auto& node : editor.nodes_)
+	for (auto& node : editor.GetNodes())
 		node.needSetPos = true;
 
 	// 選択されているノードのIDを保存
@@ -49,19 +49,19 @@ void BehaviorTreeEditorHistory::Undo(BehaviorTreeEditor& editor)
 		ImNodes::GetSelectedLinks(currentSelectedLinks.data());
 	}
 
-	EditorSnapshot currentSnapshot = { editor.nodes_, editor.links_, editor.currentId_ };
+	EditorSnapshot currentSnapshot = { editor.GetNodes() , editor.GetLinks(), editor.GetCurrentId()};
 	redoHistory_.push_back(currentSnapshot);
 
 	// Undo履歴の最後尾から状態を復元
 	EditorSnapshot snapshot = undoHistory_.back();
 	undoHistory_.pop_back();
 
-	editor.nodes_ = snapshot.nodes;
-	editor.links_ = snapshot.links;
-	editor.currentId_ = snapshot.currentId;
+	editor.SetNodes(snapshot.nodes);
+	editor.SetLinks(snapshot.links);
+	editor.SetCurrentId(snapshot.currentId);
 
 	// 復元した座標をImNodesに反映
-	for (const auto& node : editor.nodes_)
+	for (const auto& node : editor.GetNodes())
 	{
 		ImNodes::SetNodeGridSpacePos(node.id, ImVec2(node.pos.x, node.pos.y));
 	}
@@ -90,7 +90,7 @@ void BehaviorTreeEditorHistory::Redo(BehaviorTreeEditor& editor)
 	if (redoHistory_.empty()) return;
 
 	// 現在の状態をUndo履歴に保存しておく
-	for (auto& node : editor.nodes_)
+	for (auto& node : editor.GetNodes())
 		node.needSetPos = true;
 
 	// 選択されているノードのIDを保存
@@ -109,19 +109,19 @@ void BehaviorTreeEditorHistory::Redo(BehaviorTreeEditor& editor)
 		ImNodes::GetSelectedLinks(currentSelectedLinks.data());
 	}
 
-	EditorSnapshot currentSnapshot = { editor.nodes_, editor.links_, editor.currentId_ };
+	EditorSnapshot currentSnapshot = { editor.GetNodes() , editor.GetLinks(), editor.GetCurrentId() };
 	undoHistory_.push_back(currentSnapshot);
 
 	// Redo履歴の最後尾から状態を復元
 	EditorSnapshot snapshot = redoHistory_.back();
 	redoHistory_.pop_back();
 
-	editor.nodes_ = snapshot.nodes;
-	editor.links_ = snapshot.links;
-	editor.currentId_ = snapshot.currentId;
+	editor.SetNodes(snapshot.nodes);
+	editor.SetLinks(snapshot.links);
+	editor.SetCurrentId(snapshot.currentId);
 
 	// 復元した座標をImNodesに反映
-	for (const auto& node : editor.nodes_)
+	for (const auto& node : editor.GetNodes())
 	{
 		ImNodes::SetNodeGridSpacePos(node.id, ImVec2(node.pos.x, node.pos.y));
 	}

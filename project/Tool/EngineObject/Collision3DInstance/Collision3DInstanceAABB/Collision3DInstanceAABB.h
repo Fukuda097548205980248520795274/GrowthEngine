@@ -10,6 +10,13 @@ public:
 	/// @param param 
 	Collision3DInstanceAABB(Engine::Collision3D::AABB* param);
 
+	/// @brief パラメータを取得する
+	/// @return 
+	Engine::Collision3D::AABB* GetParam()const { return param_.get(); }
+
+
+private:
+
 	/// @brief パラメータ
 	std::unique_ptr<Engine::Collision3D::AABB> param_ = nullptr;
 };

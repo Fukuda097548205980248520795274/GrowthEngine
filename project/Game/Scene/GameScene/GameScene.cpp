@@ -51,16 +51,16 @@ void GameScene::Initialize()
 
 	// 攻撃者の方向を示す矢印カメラの生成
 	attackerArrowCamera_ = std::make_unique<MainCamera3D>("AttackerArrowCamera");
-	attackerArrowCamera_->param_->transform.rotate.x = 0.6f;
-	attackerArrowCamera_->param_->transform.translate = Vector3(0.0f, 35.0f, -16.0f);
+	attackerArrowCamera_->GetParam()->transform.rotate.x = 0.6f;
+	attackerArrowCamera_->GetParam()->transform.translate = Vector3(0.0f, 35.0f, -16.0f);
 
 	// 攻撃者の方向を示す矢印モデルの生成
 	attackerArrowModel_ = std::make_unique<Render3DStaticModel>(engine_->LoadModel("./Assets/Models/attackerArrow" , "attackerArrow.obj"), "AttackerArrowModel");
-	attackerArrowModel_->param_->meshMaterial[0].enableLighting = false;
-	attackerArrowModel_->param_->modelTransform.rotate = Vector3(0.0f, 0.0f, 0.0f);
-	attackerArrowModel_->param_->modelTransform.translate = Vector3(0.0f, 0.0f, 20.0f);
-	attackerArrowModel_->param_->blendMode = BlendMode::kNormal;
-	attackerArrowModel_->param_->meshMaterial[0].color.w = 0.0f;
+	attackerArrowModel_->GetParam()->meshMaterial[0].enableLighting = false;
+	attackerArrowModel_->GetParam()->modelTransform.rotate = Vector3(0.0f, 0.0f, 0.0f);
+	attackerArrowModel_->GetParam()->modelTransform.translate = Vector3(0.0f, 0.0f, 20.0f);
+	attackerArrowModel_->GetParam()->blendMode = BlendMode::kNormal;
+	attackerArrowModel_->GetParam()->meshMaterial[0].color.w = 0.0f;
 
 	// AI計測用エディタの生成
 	aiMetricsEditor_ = std::make_unique<AIMetricsEditor>();
@@ -68,8 +68,8 @@ void GameScene::Initialize()
 
 	// 太陽光の生成と初期化
 	sunLight_ = std::make_unique<LightDirectional>("SunLight");
-	sunLight_->param_->intensity = 1.0f;
-	sunLight_->param_->color = Vector3(0.5f, 0.5f, 1.0f);
+	sunLight_->GetParam()->intensity = 1.0f;
+	sunLight_->GetParam()->color = Vector3(0.5f, 0.5f, 1.0f);
 
 	// UIエディタの生成と初期化
 	uiEditor_ = std::make_unique<UIEditor>();
@@ -144,7 +144,7 @@ void GameScene::Initialize()
 
 			std::unique_ptr<Render3DSkinningModel> model = 
 				std::make_unique<Render3DSkinningModel>(hCharacterModel_, hCharacterAnimation_, hCharacterSkeleton_, "NPC_Model_" + std::to_string(count - 1));
-			model->param_->isUpdate = false;
+			model->GetParam()->isUpdate = false;
 
 			return std::move(model); 
 		}
@@ -158,7 +158,7 @@ void GameScene::Initialize()
 			npcTrailPool_->SetCount(count);
 
 			std::unique_ptr<Trail3D> trail = std::make_unique<Trail3D>("NPC_Trail_" + std::to_string(count - 1), 0.15f, engine_->LoadTexture("./Assets/Textures/trail_000.png"));
-			trail->param_->isUpdate_ = false;
+			trail->GetParam()->isUpdate_ = false;
 			return std::move(trail);
 		}
 	);
@@ -174,8 +174,8 @@ void GameScene::Initialize()
 
 	// プレイヤーのモデルの生成と初期化
 	playerModel_ = std::make_unique<Render3DSkinningModel>(hCharacterModel_, hCharacterAnimation_, hCharacterSkeleton_, "Player_Model");
-	playerModel_->param_->meshOutline[0].enableOutline = true;
-	playerModel_->param_->meshOutline[0].color = Vector4(0.1f, 0.1f, 0.1f, 1.0f);
+	playerModel_->GetParam()->meshOutline[0].enableOutline = true;
+	playerModel_->GetParam()->meshOutline[0].color = Vector4(0.1f, 0.1f, 0.1f, 1.0f);
 
 	// プレイヤーの生成と初期化
 	playerTrail_ = std::make_unique<Trail3D>("Player_Trail", 0.15f, engine_->LoadTexture("./Assets/Textures/trail_000.png"));
@@ -501,15 +501,15 @@ void GameScene::Update()
 
 		// 角度をラジアンに変換する
 		float radian = std::atan2(direction.x, direction.y);
-		attackerArrowModel_->param_->modelTransform.rotate.y = Lerp(attackerArrowModel_->param_->modelTransform.rotate.y, radian, 10.0f * kDt);
+		attackerArrowModel_->GetParam()->modelTransform.rotate.y = Lerp(attackerArrowModel_->GetParam()->modelTransform.rotate.y, radian, 10.0f * kDt);
 
 		// 攻撃者が一定距離以上離れている場合は矢印を白色にする
-		attackerArrowModel_->param_->meshMaterial[0].color = Lerp(attackerArrowModel_->param_->meshMaterial[0].color, Vector4(1.0f, 1.0f, 1.0f, 1.0f), 10.0f * kDt);
+		attackerArrowModel_->GetParam()->meshMaterial[0].color = Lerp(attackerArrowModel_->GetParam()->meshMaterial[0].color, Vector4(1.0f, 1.0f, 1.0f, 1.0f), 10.0f * kDt);
 	}
 	else
 	{
 		// 攻撃者がいない場合は矢印を非表示にする
-		attackerArrowModel_->param_->meshMaterial[0].color = Lerp(attackerArrowModel_->param_->meshMaterial[0].color, Vector4(1.0f, 1.0f, 1.0f, 0.0f), 10.0f * kDt);
+		attackerArrowModel_->GetParam()->meshMaterial[0].color = Lerp(attackerArrowModel_->GetParam()->meshMaterial[0].color, Vector4(1.0f, 1.0f, 1.0f, 0.0f), 10.0f * kDt);
 	}
 
 
@@ -613,59 +613,59 @@ void GameScene::LoadHUDs()
 {
 	// 体力バーの枠
 	hpFrameLeftSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_left_frame.png"), 100, "HP_Frame_Left_Sprite");
-	hpFrameLeftSprite_->param_->texture.anchor = Vector2(1.0f, 0.5f);
+	hpFrameLeftSprite_->GetParam()->texture.anchor = Vector2(1.0f, 0.5f);
 
 	hpFrameMiddleSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_middle_frame.png"), 100, "HP_Frame_Middle_Sprite");
-	hpFrameMiddleSprite_->param_->texture.anchor = Vector2(0.5f, 0.5f);
+	hpFrameMiddleSprite_->GetParam()->texture.anchor = Vector2(0.5f, 0.5f);
 
 	hpFrameRightSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_right_frame.png"), 100, "HP_Frame_Right_Sprite");
-	hpFrameRightSprite_->param_->texture.anchor = Vector2(0.0f, 0.5f);
+	hpFrameRightSprite_->GetParam()->texture.anchor = Vector2(0.0f, 0.5f);
 
 	// 体力バー
 	hpLeftSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_left.png"), 100, "HP_Left_Sprite");
-	hpLeftSprite_->param_->texture.anchor = Vector2(1.0f, 0.5f);
+	hpLeftSprite_->GetParam()->texture.anchor = Vector2(1.0f, 0.5f);
 
 	hpMiddleSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_middle.png"), 100, "HP_Middle_Sprite");
-	hpMiddleSprite_->param_->texture.anchor = Vector2(0.0f, 0.5f);
+	hpMiddleSprite_->GetParam()->texture.anchor = Vector2(0.0f, 0.5f);
 
 	hpRightSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_right.png"), 100, "HP_Right_Sprite");
-	hpRightSprite_->param_->texture.anchor = Vector2(0.0f, 0.5f);
+	hpRightSprite_->GetParam()->texture.anchor = Vector2(0.0f, 0.5f);
 
 	// 後ろ側の体力バー
 	hpBackLeftSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_left.png"), 100, "HP_Back_Left_Sprite");
-	hpBackLeftSprite_->param_->texture.anchor = Vector2(1.0f, 0.5f);
+	hpBackLeftSprite_->GetParam()->texture.anchor = Vector2(1.0f, 0.5f);
 
 	hpBackMiddleSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_middle.png"), 100, "HP_Back_Middle_Sprite");
-	hpBackMiddleSprite_->param_->texture.anchor = Vector2(0.0f, 0.5f);
+	hpBackMiddleSprite_->GetParam()->texture.anchor = Vector2(0.0f, 0.5f);
 
 	hpBackRightSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_right.png"), 100, "HP_Back_Right_Sprite");
-	hpBackRightSprite_->param_->texture.anchor = Vector2(0.0f, 0.5f);
+	hpBackRightSprite_->GetParam()->texture.anchor = Vector2(0.0f, 0.5f);
 
 	// 遅延体力バー
 	delayHpLeftSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_left.png"), 100, "Delay_HP_Left_Sprite");
-	delayHpLeftSprite_->param_->texture.anchor = Vector2(1.0f, 0.5f);
+	delayHpLeftSprite_->GetParam()->texture.anchor = Vector2(1.0f, 0.5f);
 
 	delayHpMiddleSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_middle.png"), 100, "Delay_HP_Middle_Sprite");
-	delayHpMiddleSprite_->param_->texture.anchor = Vector2(0.0f, 0.5f);
+	delayHpMiddleSprite_->GetParam()->texture.anchor = Vector2(0.0f, 0.5f);
 
 	delayHpRightSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_right.png"), 100, "Delay_HP_Right_Sprite");
-	delayHpRightSprite_->param_->texture.anchor = Vector2(0.0f, 0.5f);
+	delayHpRightSprite_->GetParam()->texture.anchor = Vector2(0.0f, 0.5f);
 
 	// 前側の体力バー
 	delayHpFrontLeftSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_left.png"), 100, "Delay_HP_Front_Left_Sprite");
-	delayHpFrontLeftSprite_->param_->texture.anchor = Vector2(1.0f, 0.5f);
+	delayHpFrontLeftSprite_->GetParam()->texture.anchor = Vector2(1.0f, 0.5f);
 
 	delayHpFrontMiddleSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_middle.png"), 100, "Delay_HP_Front_Middle_Sprite");
-	delayHpFrontMiddleSprite_->param_->texture.anchor = Vector2(0.0f, 0.5f);
+	delayHpFrontMiddleSprite_->GetParam()->texture.anchor = Vector2(0.0f, 0.5f);
 
 	delayHpFrontRightSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_right.png"), 100, "Delay_HP_Front_Right_Sprite");
-	delayHpFrontRightSprite_->param_->texture.anchor = Vector2(0.0f, 0.5f);
+	delayHpFrontRightSprite_->GetParam()->texture.anchor = Vector2(0.0f, 0.5f);
 
 	// 体力区切り
 	hpSeparatorSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/hp_separator.png"), 100, "HP_Separator_Sprite");
-	hpSeparatorSprite_->param_->texture.anchor = Vector2(0.5f, 0.5f);
-	hpSeparatorSprite_->param_->transform.scale = Vector2(0.1f, 0.1f);
-	hpSeparatorSprite_->param_->transform.rotate = -0.5f;
+	hpSeparatorSprite_->GetParam()->texture.anchor = Vector2(0.5f, 0.5f);
+	hpSeparatorSprite_->GetParam()->transform.scale = Vector2(0.1f, 0.1f);
+	hpSeparatorSprite_->GetParam()->transform.rotate = -0.5f;
 
 	// ボタン
 	aButtonPrefab_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/a_button.png"), 50, "Button_A_Sprite");
@@ -678,26 +678,26 @@ void GameScene::LoadHUDs()
 	ltButtonPrefab_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/lt_button.png"), 50, "Button_LT_Sprite");
 
 	buttonInSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/button_in_circle.png"), 50, "Button_In_Sprite");
-	buttonInSprite_->param_->transform.scale = Vector2(0.7f, 0.7f);
+	buttonInSprite_->GetParam()->transform.scale = Vector2(0.7f, 0.7f);
 
 	buttonOutSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/button_out_circle.png"), 50, "Button_Out_Sprite");
 
 	// テキスト枠
 	textFrameMiddleSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/text_frame_middle.png"), 50, "Text_Frame_Middle_Sprite");
-	textFrameMiddleSprite_->param_->texture.anchor = Vector2(0.5f, 0.5f);
+	textFrameMiddleSprite_->GetParam()->texture.anchor = Vector2(0.5f, 0.5f);
 
 	textFrameRightSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/text_frame_right.png"), 50, "Text_Frame_Right_Sprite");
-	textFrameRightSprite_->param_->texture.anchor = Vector2(0.0f, 0.5f);
+	textFrameRightSprite_->GetParam()->texture.anchor = Vector2(0.0f, 0.5f);
 
 	textFrameLeftSprite_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/text_frame_left.png"), 50, "Text_Frame_Left_Sprite");
-	textFrameLeftSprite_->param_->texture.anchor = Vector2(1.0f, 0.5f);
+	textFrameLeftSprite_->GetParam()->texture.anchor = Vector2(1.0f, 0.5f);
 
 	// ボタンの画像
 	rbButtonSprite_ = std::make_unique<Sprite>(engine_->LoadTexture("./Assets/Textures/rb_button.png"), "RB_Button_Sprite");
 	lbButtonSprite_ = std::make_unique<Sprite>(engine_->LoadTexture("./Assets/Textures/lb_button.png"), "LB_Button_Sprite");
 
 	weaponGetButtonSpritePrefab_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/button_get_weapon.png"), 100, "Weapon_Get_Button_Sprite");
-	weaponGetButtonSpritePrefab_->param_->transform.scale = Vector2(0.3f, 0.3f);
+	weaponGetButtonSpritePrefab_->GetParam()->transform.scale = Vector2(0.3f, 0.3f);
 
 
 
@@ -744,9 +744,9 @@ void GameScene::LoadHUDs()
 
 	// 照準枠スプライトを生成する
 	reticleFrameSpritePrefab_ = std::make_unique<PrefabBaseSprite>(engine_->LoadTexture("./Assets/Textures/reticle_frame.png"), 100, "Reticle_Frame_Sprite");
-	reticleFrameSpritePrefab_->param_->transform.scale = Vector2(0.25f, 0.25f);
+	reticleFrameSpritePrefab_->GetParam()->transform.scale = Vector2(0.25f, 0.25f);
 	reticleSprite_ = uiEditor_->GetSprite("Reticle");
-	reticleSprite_->param_->material.color.w = 1.0f; // 初期状態では透明にする
+	reticleSprite_->GetParam()->material.color.w = 1.0f; // 初期状態では透明にする
 	reticle_ = std::make_unique<Reticle>();
 	reticle_->Initialize(reticleFrameSpritePrefab_->CreateInstance(), reticleFrameSpritePrefab_->CreateInstance(),
 		reticleFrameSpritePrefab_->CreateInstance(), reticleFrameSpritePrefab_->CreateInstance(), reticleSprite_);
@@ -761,43 +761,43 @@ void GameScene::LoadHUDs()
 	startTextSprite_ = uiEditor_->GetSprite("Start_Text");
 	if (startTextSprite_)
 	{
-		startTextSprite_->param_->material.color.w = 0.0f; // 初期状態では透明にする
+		startTextSprite_->GetParam()->material.color.w = 0.0f; // 初期状態では透明にする
 	}
 
 	bossTextSprite_ = uiEditor_->GetSprite("Boss_Text");
 	if (bossTextSprite_)
 	{
-		bossTextSprite_->param_->material.color.w = 0.0f; // 初期状態では透明にする
+		bossTextSprite_->GetParam()->material.color.w = 0.0f; // 初期状態では透明にする
 	}
 
 	winTextSprite_ = uiEditor_->GetSprite("Win_Text");
 	if (winTextSprite_)
 	{
-		winTextSprite_->param_->material.color.w = 0.0f; // 初期状態では透明にする
+		winTextSprite_->GetParam()->material.color.w = 0.0f; // 初期状態では透明にする
 	}
 
 	loseTextSprite_ = uiEditor_->GetSprite("Lose_Text");
 	if (loseTextSprite_)
 	{
-		loseTextSprite_->param_->material.color.w = 0.0f; // 初期状態では透明にする
+		loseTextSprite_->GetParam()->material.color.w = 0.0f; // 初期状態では透明にする
 	}
 
 	weaponKnifeSprite_ = uiEditor_->GetSprite("WeaponKnife");
 	if(weaponKnifeSprite_)
 	{
-		weaponKnifeSprite_->param_->material.color.w = 0.0f; // 初期状態では透明にする
+		weaponKnifeSprite_->GetParam()->material.color.w = 0.0f; // 初期状態では透明にする
 	}
 
 	weaponGunSprite_ = uiEditor_->GetSprite("WeaponGun");
 	if (weaponGunSprite_)
 	{
-		weaponGunSprite_->param_->material.color.w = 0.0f; // 初期状態では透明にする
+		weaponGunSprite_->GetParam()->material.color.w = 0.0f; // 初期状態では透明にする
 	}
 
 	// フェード用スプライトを作成する
 	fadeSprite_ = std::make_unique<Sprite>(engine_->LoadTexture("./Assets/Textures/white2x2.png"), "Fade");
-	fadeSprite_->param_->texture.anchor = Vector2(0.0f, 1.0f);
-	fadeSprite_->param_->screenAnchor = Engine::Render2D::ScreenAnchor::LeftBottom;
-	fadeSprite_->param_->transform.scale = Vector2(static_cast<float>(engine_->GetScreenWidth()), static_cast<float>(engine_->GetScreenHeight()));
-	fadeSprite_->param_->material.color = Vector4(0.0f, 0.0f, 0.0f, 1.0f);
+	fadeSprite_->GetParam()->texture.anchor = Vector2(0.0f, 1.0f);
+	fadeSprite_->GetParam()->screenAnchor = Engine::Render2D::ScreenAnchor::LeftBottom;
+	fadeSprite_->GetParam()->transform.scale = Vector2(static_cast<float>(engine_->GetScreenWidth()), static_cast<float>(engine_->GetScreenHeight()));
+	fadeSprite_->GetParam()->material.color = Vector4(0.0f, 0.0f, 0.0f, 1.0f);
 }

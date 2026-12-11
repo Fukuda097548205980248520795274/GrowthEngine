@@ -44,37 +44,37 @@ void Engine::Collision3DOBBData::DebugDrawLine()
 		// ワールド行列
 		Matrix4x4 worldMatrix;
 
-		worldMatrix.m[0][0] = aabbInstance->param_->oriented[0].x;
-		worldMatrix.m[0][1] = aabbInstance->param_->oriented[0].y;
-		worldMatrix.m[0][2] = aabbInstance->param_->oriented[0].z;
+		worldMatrix.m[0][0] = aabbInstance->GetParam()->oriented[0].x;
+		worldMatrix.m[0][1] = aabbInstance->GetParam()->oriented[0].y;
+		worldMatrix.m[0][2] = aabbInstance->GetParam()->oriented[0].z;
 		worldMatrix.m[0][3] = 0.0f;
 
-		worldMatrix.m[1][0] = aabbInstance->param_->oriented[1].x;
-		worldMatrix.m[1][1] = aabbInstance->param_->oriented[1].y;
-		worldMatrix.m[1][2] = aabbInstance->param_->oriented[1].z;
+		worldMatrix.m[1][0] = aabbInstance->GetParam()->oriented[1].x;
+		worldMatrix.m[1][1] = aabbInstance->GetParam()->oriented[1].y;
+		worldMatrix.m[1][2] = aabbInstance->GetParam()->oriented[1].z;
 		worldMatrix.m[1][3] = 0.0f;
 
-		worldMatrix.m[2][0] = aabbInstance->param_->oriented[2].x;
-		worldMatrix.m[2][1] = aabbInstance->param_->oriented[2].y;
-		worldMatrix.m[2][2] = aabbInstance->param_->oriented[2].z;
+		worldMatrix.m[2][0] = aabbInstance->GetParam()->oriented[2].x;
+		worldMatrix.m[2][1] = aabbInstance->GetParam()->oriented[2].y;
+		worldMatrix.m[2][2] = aabbInstance->GetParam()->oriented[2].z;
 		worldMatrix.m[2][3] = 0.0f;
 
-		worldMatrix.m[3][0] = aabbInstance->param_->center.x;
-		worldMatrix.m[3][1] = aabbInstance->param_->center.y;
-		worldMatrix.m[3][2] = aabbInstance->param_->center.z;
+		worldMatrix.m[3][0] = aabbInstance->GetParam()->center.x;
+		worldMatrix.m[3][1] = aabbInstance->GetParam()->center.y;
+		worldMatrix.m[3][2] = aabbInstance->GetParam()->center.z;
 		worldMatrix.m[3][3] = 1.0f;
 
 
 		// ローカル座標
 		Vector3 local[8];
-		local[0] = { -aabbInstance->param_->radius.x , -aabbInstance->param_->radius.y , -aabbInstance->param_->radius.z };
-		local[1] = { aabbInstance->param_->radius.x , -aabbInstance->param_->radius.y , -aabbInstance->param_->radius.z };
-		local[2] = { -aabbInstance->param_->radius.x , -aabbInstance->param_->radius.y , aabbInstance->param_->radius.z };
-		local[3] = { aabbInstance->param_->radius.x , -aabbInstance->param_->radius.y , aabbInstance->param_->radius.z };
-		local[4] = { -aabbInstance->param_->radius.x , aabbInstance->param_->radius.y , -aabbInstance->param_->radius.z };
-		local[5] = { aabbInstance->param_->radius.x , aabbInstance->param_->radius.y , -aabbInstance->param_->radius.z };
-		local[6] = { -aabbInstance->param_->radius.x , aabbInstance->param_->radius.y , aabbInstance->param_->radius.z };
-		local[7] = { aabbInstance->param_->radius.x , aabbInstance->param_->radius.y , aabbInstance->param_->radius.z };
+		local[0] = { -aabbInstance->GetParam()->radius.x , -aabbInstance->GetParam()->radius.y , -aabbInstance->GetParam()->radius.z};
+		local[1] = { aabbInstance->GetParam()->radius.x , -aabbInstance->GetParam()->radius.y , -aabbInstance->GetParam()->radius.z };
+		local[2] = { -aabbInstance->GetParam()->radius.x , -aabbInstance->GetParam()->radius.y , aabbInstance->GetParam()->radius.z };
+		local[3] = { aabbInstance->GetParam()->radius.x , -aabbInstance->GetParam()->radius.y , aabbInstance->GetParam()->radius.z };
+		local[4] = { -aabbInstance->GetParam()->radius.x , aabbInstance->GetParam()->radius.y , -aabbInstance->GetParam()->radius.z };
+		local[5] = { aabbInstance->GetParam()->radius.x , aabbInstance->GetParam()->radius.y , -aabbInstance->GetParam()->radius.z };
+		local[6] = { -aabbInstance->GetParam()->radius.x , aabbInstance->GetParam()->radius.y , aabbInstance->GetParam()->radius.z };
+		local[7] = { aabbInstance->GetParam()->radius.x , aabbInstance->GetParam()->radius.y , aabbInstance->GetParam()->radius.z };
 
 		// 位置
 		Vector3 position[8];
@@ -87,7 +87,7 @@ void Engine::Collision3DOBBData::DebugDrawLine()
 
 		// 色
 		Vector4 color = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-		if (aabbInstance->isCollision_)
+		if (aabbInstance->IsCollision())
 			color = Vector4(1.0f, 0.0f, 0.0f, 1.0f);
 
 		engine_->DrawDebugLine3D(position[0], position[1], color);

@@ -18,9 +18,9 @@ inline json ToJsonData(const std::vector<UIElementData>& elements)
 		elemJson["name"] = elem.name;
 		elemJson["textureFilename"] = elem.textureFilename;
 
-		if (elem.sprite && elem.sprite->param_)
+		if (elem.sprite && elem.sprite->GetParam())
 		{
-			auto* param = elem.sprite->param_;
+			auto* param = elem.sprite->GetParam();
 			elemJson["blendMode"] = static_cast<int>(param->blendMode);
 			elemJson["screenAnchor"] = static_cast<int>(param->screenAnchor);
 			elemJson["transform"] = {
@@ -56,7 +56,7 @@ inline std::vector<UIElementData> FromJsonData(const json& j, const std::unorder
 		if (it != loadedTextures.end()) hTexture = it->second;
 
 		data.sprite = std::make_unique<Sprite>(hTexture, data.name);
-		auto* param = data.sprite->param_;
+		auto* param = data.sprite->GetParam();
 
 		if (param)
 		{

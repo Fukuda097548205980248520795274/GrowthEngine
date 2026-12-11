@@ -30,93 +30,93 @@ inline json ToJsonData(const std::vector<ModelElementData>& elements)
 			auto staticModel = static_cast<Render3DStaticModel*>(elem.render3D.get());
 
 			// ブレンドモード
-			elemJson["blendMode"] = static_cast<int>(staticModel->param_->blendMode);
+			elemJson["blendMode"] = static_cast<int>(staticModel->GetParam()->blendMode);
 			elemJson["translate"] = {
-				staticModel->param_->modelTransform.translate.x,
-				staticModel->param_->modelTransform.translate.y,
-				staticModel->param_->modelTransform.translate.z
+				staticModel->GetParam()->modelTransform.translate.x,
+				staticModel->GetParam()->modelTransform.translate.y,
+				staticModel->GetParam()->modelTransform.translate.z
 			};
 			elemJson["scale"] = {
-				staticModel->param_->modelTransform.scale.x,
-				staticModel->param_->modelTransform.scale.y,
-				staticModel->param_->modelTransform.scale.z
+				staticModel->GetParam()->modelTransform.scale.x,
+				staticModel->GetParam()->modelTransform.scale.y,
+				staticModel->GetParam()->modelTransform.scale.z
 			};
 			elemJson["rotate"] = {
-				staticModel->param_->modelTransform.rotate.x,
-				staticModel->param_->modelTransform.rotate.y,
-				staticModel->param_->modelTransform.rotate.z
+				staticModel->GetParam()->modelTransform.rotate.x,
+				staticModel->GetParam()->modelTransform.rotate.y,
+				staticModel->GetParam()->modelTransform.rotate.z
 			};
 
 			json meshJson = json::array();
-			for (int i = 0; i < static_cast<int>(staticModel->param_->meshTransforms.size()); ++i)
+			for (int i = 0; i < static_cast<int>(staticModel->GetParam()->meshTransforms.size()); ++i)
 			{
 				// メッシュごとのJSONオブジェクト
 				json meshJsonItem;
 
 				// テクスチャパスを取得
-				std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(staticModel->param_->meshMaterial[i].hTexture);
+				std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(staticModel->GetParam()->meshMaterial[i].hTexture);
 				if (!texturePath.empty())
 				{
 					meshJsonItem["texturePath"] = texturePath;
 				}
 
 				// 描画
-				meshJsonItem["isDraw"] = staticModel->param_->meshDraw[i].isDraw;
+				meshJsonItem["isDraw"] = staticModel->GetParam()->meshDraw[i].isDraw;
 
 				// メッシュトランスフォーム
 				meshJsonItem["translate"] = {
-					staticModel->param_->meshTransforms[i].translate.x,
-					staticModel->param_->meshTransforms[i].translate.y,
-					staticModel->param_->meshTransforms[i].translate.z
+					staticModel->GetParam()->meshTransforms[i].translate.x,
+					staticModel->GetParam()->meshTransforms[i].translate.y,
+					staticModel->GetParam()->meshTransforms[i].translate.z
 				};
 				meshJsonItem["scale"] = {
-					staticModel->param_->meshTransforms[i].scale.x,
-					staticModel->param_->meshTransforms[i].scale.y,
-					staticModel->param_->meshTransforms[i].scale.z
+					staticModel->GetParam()->meshTransforms[i].scale.x,
+					staticModel->GetParam()->meshTransforms[i].scale.y,
+					staticModel->GetParam()->meshTransforms[i].scale.z
 				};
 				meshJsonItem["rotate"] = {
-					staticModel->param_->meshTransforms[i].rotate.x,
-					staticModel->param_->meshTransforms[i].rotate.y,
-					staticModel->param_->meshTransforms[i].rotate.z
+					staticModel->GetParam()->meshTransforms[i].rotate.x,
+					staticModel->GetParam()->meshTransforms[i].rotate.y,
+					staticModel->GetParam()->meshTransforms[i].rotate.z
 				};
 
 				// マテリアル
 				meshJsonItem["color"] = {
-					staticModel->param_->meshMaterial[i].color.x,
-					staticModel->param_->meshMaterial[i].color.y,
-					staticModel->param_->meshMaterial[i].color.z,
-					staticModel->param_->meshMaterial[i].color.w
+					staticModel->GetParam()->meshMaterial[i].color.x,
+					staticModel->GetParam()->meshMaterial[i].color.y,
+					staticModel->GetParam()->meshMaterial[i].color.z,
+					staticModel->GetParam()->meshMaterial[i].color.w
 				};
 				meshJsonItem["uvTranslate"] = {
-					staticModel->param_->meshMaterial[i].uv.translate.x,
-					staticModel->param_->meshMaterial[i].uv.translate.y
+					staticModel->GetParam()->meshMaterial[i].uv.translate.x,
+					staticModel->GetParam()->meshMaterial[i].uv.translate.y
 				};
 				meshJsonItem["uvScale"] = {
-					staticModel->param_->meshMaterial[i].uv.scale.x,
-					staticModel->param_->meshMaterial[i].uv.scale.y
+					staticModel->GetParam()->meshMaterial[i].uv.scale.x,
+					staticModel->GetParam()->meshMaterial[i].uv.scale.y
 				};
-				meshJsonItem["uvRotate"] = staticModel->param_->meshMaterial[i].uv.radius;
-				meshJsonItem["environment"] = staticModel->param_->meshMaterial[i].environment;
-				meshJsonItem["shininess"] = staticModel->param_->meshMaterial[i].shininess;
-				meshJsonItem["enableLighting"] = staticModel->param_->meshMaterial[i].enableLighting;
-				meshJsonItem["enableDiffuse"] = staticModel->param_->meshMaterial[i].enableDiffuse;
-				meshJsonItem["enableHalfLambert"] = staticModel->param_->meshMaterial[i].enableHalfLambert;
-				meshJsonItem["enableSpecular"] = staticModel->param_->meshMaterial[i].enableSpecular;
-				meshJsonItem["enableBlinnPhong"] = staticModel->param_->meshMaterial[i].enableBlinnPhong;
-				meshJsonItem["drawShadowMap"] = staticModel->param_->meshMaterial[i].drawShadowMap;
-				meshJsonItem["enableShadow"] = staticModel->param_->meshMaterial[i].enableShadow;
+				meshJsonItem["uvRotate"] = staticModel->GetParam()->meshMaterial[i].uv.radius;
+				meshJsonItem["environment"] = staticModel->GetParam()->meshMaterial[i].environment;
+				meshJsonItem["shininess"] = staticModel->GetParam()->meshMaterial[i].shininess;
+				meshJsonItem["enableLighting"] = staticModel->GetParam()->meshMaterial[i].enableLighting;
+				meshJsonItem["enableDiffuse"] = staticModel->GetParam()->meshMaterial[i].enableDiffuse;
+				meshJsonItem["enableHalfLambert"] = staticModel->GetParam()->meshMaterial[i].enableHalfLambert;
+				meshJsonItem["enableSpecular"] = staticModel->GetParam()->meshMaterial[i].enableSpecular;
+				meshJsonItem["enableBlinnPhong"] = staticModel->GetParam()->meshMaterial[i].enableBlinnPhong;
+				meshJsonItem["drawShadowMap"] = staticModel->GetParam()->meshMaterial[i].drawShadowMap;
+				meshJsonItem["enableShadow"] = staticModel->GetParam()->meshMaterial[i].enableShadow;
 
 				// ブラー
-				meshJsonItem["blurAfterImageMask"] = staticModel->param_->meshBlur[i].afterImageMask;
-				meshJsonItem["blurMotionBlurMask"] = staticModel->param_->meshBlur[i].motionBlurMask;
+				meshJsonItem["blurAfterImageMask"] = staticModel->GetParam()->meshBlur[i].afterImageMask;
+				meshJsonItem["blurMotionBlurMask"] = staticModel->GetParam()->meshBlur[i].motionBlurMask;
 
 				// アウトライン
-				meshJsonItem["outlineEnable"] = staticModel->param_->meshOutline[i].enableOutline;
+				meshJsonItem["outlineEnable"] = staticModel->GetParam()->meshOutline[i].enableOutline;
 				meshJsonItem["outlineColor"] = {
-					staticModel->param_->meshOutline[i].color.x,
-					staticModel->param_->meshOutline[i].color.y,
-					staticModel->param_->meshOutline[i].color.z,
-					staticModel->param_->meshOutline[i].color.w
+					staticModel->GetParam()->meshOutline[i].color.x,
+					staticModel->GetParam()->meshOutline[i].color.y,
+					staticModel->GetParam()->meshOutline[i].color.z,
+					staticModel->GetParam()->meshOutline[i].color.w
 				};
 
 				// メッシュごとのJSONを追加
@@ -131,93 +131,93 @@ inline json ToJsonData(const std::vector<ModelElementData>& elements)
 			auto animationModel = static_cast<Render3DAnimationModel*>(elem.render3D.get());
 
 			// ブレンドモード
-			elemJson["blendMode"] = static_cast<int>(animationModel->param_->blendMode);
+			elemJson["blendMode"] = static_cast<int>(animationModel->GetParam()->blendMode);
 			elemJson["translate"] = {
-				animationModel->param_->modelTransform.translate.x,
-				animationModel->param_->modelTransform.translate.y,
-				animationModel->param_->modelTransform.translate.z
+				animationModel->GetParam()->modelTransform.translate.x,
+				animationModel->GetParam()->modelTransform.translate.y,
+				animationModel->GetParam()->modelTransform.translate.z
 			};
 			elemJson["scale"] = {
-				animationModel->param_->modelTransform.scale.x,
-				animationModel->param_->modelTransform.scale.y,
-				animationModel->param_->modelTransform.scale.z
+				animationModel->GetParam()->modelTransform.scale.x,
+				animationModel->GetParam()->modelTransform.scale.y,
+				animationModel->GetParam()->modelTransform.scale.z
 			};
 			elemJson["rotate"] = {
-				animationModel->param_->modelTransform.rotate.x,
-				animationModel->param_->modelTransform.rotate.y,
-				animationModel->param_->modelTransform.rotate.z
+				animationModel->GetParam()->modelTransform.rotate.x,
+				animationModel->GetParam()->modelTransform.rotate.y,
+				animationModel->GetParam()->modelTransform.rotate.z
 			};
 
 			json meshJson = json::array();
-			for (int i = 0; i < static_cast<int>(animationModel->param_->meshTransforms.size()); ++i)
+			for (int i = 0; i < static_cast<int>(animationModel->GetParam()->meshTransforms.size()); ++i)
 			{
 				// メッシュごとのJSONオブジェクト
 				json meshJsonItem;
 
 				// テクスチャパスを取得
-				std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(animationModel->param_->meshMaterial[i].hTexture);
+				std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(animationModel->GetParam()->meshMaterial[i].hTexture);
 				if (!texturePath.empty())
 				{
 					meshJsonItem["texturePath"] = texturePath;
 				}
 
 				// 描画
-				meshJsonItem["isDraw"] = animationModel->param_->meshDraw[i].isDraw;
+				meshJsonItem["isDraw"] = animationModel->GetParam()->meshDraw[i].isDraw;
 
 				// メッシュトランスフォーム
 				meshJsonItem["translate"] = {
-					animationModel->param_->meshTransforms[i].translate.x,
-					animationModel->param_->meshTransforms[i].translate.y,
-					animationModel->param_->meshTransforms[i].translate.z
+					animationModel->GetParam()->meshTransforms[i].translate.x,
+					animationModel->GetParam()->meshTransforms[i].translate.y,
+					animationModel->GetParam()->meshTransforms[i].translate.z
 				};
 				meshJsonItem["scale"] = {
-					animationModel->param_->meshTransforms[i].scale.x,
-					animationModel->param_->meshTransforms[i].scale.y,
-					animationModel->param_->meshTransforms[i].scale.z
+					animationModel->GetParam()->meshTransforms[i].scale.x,
+					animationModel->GetParam()->meshTransforms[i].scale.y,
+					animationModel->GetParam()->meshTransforms[i].scale.z
 				};
 				meshJsonItem["rotate"] = {
-					animationModel->param_->meshTransforms[i].rotate.x,
-					animationModel->param_->meshTransforms[i].rotate.y,
-					animationModel->param_->meshTransforms[i].rotate.z
+					animationModel->GetParam()->meshTransforms[i].rotate.x,
+					animationModel->GetParam()->meshTransforms[i].rotate.y,
+					animationModel->GetParam()->meshTransforms[i].rotate.z
 				};
 
 				// マテリアル
 				meshJsonItem["color"] = {
-					animationModel->param_->meshMaterial[i].color.x,
-					animationModel->param_->meshMaterial[i].color.y,
-					animationModel->param_->meshMaterial[i].color.z,
-					animationModel->param_->meshMaterial[i].color.w
+					animationModel->GetParam()->meshMaterial[i].color.x,
+					animationModel->GetParam()->meshMaterial[i].color.y,
+					animationModel->GetParam()->meshMaterial[i].color.z,
+					animationModel->GetParam()->meshMaterial[i].color.w
 				};
 				meshJsonItem["uvTranslate"] = {
-					animationModel->param_->meshMaterial[i].uv.translate.x,
-					animationModel->param_->meshMaterial[i].uv.translate.y
+					animationModel->GetParam()->meshMaterial[i].uv.translate.x,
+					animationModel->GetParam()->meshMaterial[i].uv.translate.y
 				};
 				meshJsonItem["uvScale"] = {
-					animationModel->param_->meshMaterial[i].uv.scale.x,
-					animationModel->param_->meshMaterial[i].uv.scale.y
+					animationModel->GetParam()->meshMaterial[i].uv.scale.x,
+					animationModel->GetParam()->meshMaterial[i].uv.scale.y
 				};
-				meshJsonItem["uvRotate"] = animationModel->param_->meshMaterial[i].uv.radius;
-				meshJsonItem["environment"] = animationModel->param_->meshMaterial[i].environment;
-				meshJsonItem["shininess"] = animationModel->param_->meshMaterial[i].shininess;
-				meshJsonItem["enableLighting"] = animationModel->param_->meshMaterial[i].enableLighting;
-				meshJsonItem["enableDiffuse"] = animationModel->param_->meshMaterial[i].enableDiffuse;
-				meshJsonItem["enableHalfLambert"] = animationModel->param_->meshMaterial[i].enableHalfLambert;
-				meshJsonItem["enableSpecular"] = animationModel->param_->meshMaterial[i].enableSpecular;
-				meshJsonItem["enableBlinnPhong"] = animationModel->param_->meshMaterial[i].enableBlinnPhong;
-				meshJsonItem["drawShadowMap"] = animationModel->param_->meshMaterial[i].drawShadowMap;
-				meshJsonItem["enableShadow"] = animationModel->param_->meshMaterial[i].enableShadow;
+				meshJsonItem["uvRotate"] = animationModel->GetParam()->meshMaterial[i].uv.radius;
+				meshJsonItem["environment"] = animationModel->GetParam()->meshMaterial[i].environment;
+				meshJsonItem["shininess"] = animationModel->GetParam()->meshMaterial[i].shininess;
+				meshJsonItem["enableLighting"] = animationModel->GetParam()->meshMaterial[i].enableLighting;
+				meshJsonItem["enableDiffuse"] = animationModel->GetParam()->meshMaterial[i].enableDiffuse;
+				meshJsonItem["enableHalfLambert"] = animationModel->GetParam()->meshMaterial[i].enableHalfLambert;
+				meshJsonItem["enableSpecular"] = animationModel->GetParam()->meshMaterial[i].enableSpecular;
+				meshJsonItem["enableBlinnPhong"] = animationModel->GetParam()->meshMaterial[i].enableBlinnPhong;
+				meshJsonItem["drawShadowMap"] = animationModel->GetParam()->meshMaterial[i].drawShadowMap;
+				meshJsonItem["enableShadow"] = animationModel->GetParam()->meshMaterial[i].enableShadow;
 
 				// ブラー
-				meshJsonItem["blurAfterImageMask"] = animationModel->param_->meshBlur[i].afterImageMask;
-				meshJsonItem["blurMotionBlurMask"] = animationModel->param_->meshBlur[i].motionBlurMask;
+				meshJsonItem["blurAfterImageMask"] = animationModel->GetParam()->meshBlur[i].afterImageMask;
+				meshJsonItem["blurMotionBlurMask"] = animationModel->GetParam()->meshBlur[i].motionBlurMask;
 
 				// アウトライン
-				meshJsonItem["outlineEnable"] = animationModel->param_->meshOutline[i].enableOutline;
+				meshJsonItem["outlineEnable"] = animationModel->GetParam()->meshOutline[i].enableOutline;
 				meshJsonItem["outlineColor"] = {
-					animationModel->param_->meshOutline[i].color.x,
-					animationModel->param_->meshOutline[i].color.y,
-					animationModel->param_->meshOutline[i].color.z,
-					animationModel->param_->meshOutline[i].color.w
+					animationModel->GetParam()->meshOutline[i].color.x,
+					animationModel->GetParam()->meshOutline[i].color.y,
+					animationModel->GetParam()->meshOutline[i].color.z,
+					animationModel->GetParam()->meshOutline[i].color.w
 				};
 
 				// メッシュごとのJSONを追加
@@ -232,93 +232,93 @@ inline json ToJsonData(const std::vector<ModelElementData>& elements)
 			auto skinningModel = static_cast<Render3DSkinningModel*>(elem.render3D.get());
 
 			// ブレンドモード
-			elemJson["blendMode"] = static_cast<int>(skinningModel->param_->blendMode);
+			elemJson["blendMode"] = static_cast<int>(skinningModel->GetParam()->blendMode);
 			elemJson["translate"] = {
-				skinningModel->param_->modelTransform.translate.x,
-				skinningModel->param_->modelTransform.translate.y,
-				skinningModel->param_->modelTransform.translate.z
+				skinningModel->GetParam()->modelTransform.translate.x,
+				skinningModel->GetParam()->modelTransform.translate.y,
+				skinningModel->GetParam()->modelTransform.translate.z
 			};
 			elemJson["scale"] = {
-				skinningModel->param_->modelTransform.scale.x,
-				skinningModel->param_->modelTransform.scale.y,
-				skinningModel->param_->modelTransform.scale.z
+				skinningModel->GetParam()->modelTransform.scale.x,
+				skinningModel->GetParam()->modelTransform.scale.y,
+				skinningModel->GetParam()->modelTransform.scale.z
 			};
 			elemJson["rotate"] = {
-				skinningModel->param_->modelTransform.rotate.x,
-				skinningModel->param_->modelTransform.rotate.y,
-				skinningModel->param_->modelTransform.rotate.z
+				skinningModel->GetParam()->modelTransform.rotate.x,
+				skinningModel->GetParam()->modelTransform.rotate.y,
+				skinningModel->GetParam()->modelTransform.rotate.z
 			};
 
 			json meshJson = json::array();
-			for (int i = 0; i < static_cast<int>(skinningModel->param_->meshTransforms.size()); ++i)
+			for (int i = 0; i < static_cast<int>(skinningModel->GetParam()->meshTransforms.size()); ++i)
 			{
 				// メッシュごとのJSONオブジェクト
 				json meshJsonItem;
 
 				// テクスチャパスを取得
-				std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(skinningModel->param_->meshMaterial[i].hTexture);
+				std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(skinningModel->GetParam()->meshMaterial[i].hTexture);
 				if (!texturePath.empty())
 				{
 					meshJsonItem["texturePath"] = texturePath;
 				}
 
 				// 描画
-				meshJsonItem["isDraw"] = skinningModel->param_->meshDraw[i].isDraw;
+				meshJsonItem["isDraw"] = skinningModel->GetParam()->meshDraw[i].isDraw;
 
 				// メッシュトランスフォーム
 				meshJsonItem["translate"] = {
-					skinningModel->param_->meshTransforms[i].translate.x,
-					skinningModel->param_->meshTransforms[i].translate.y,
-					skinningModel->param_->meshTransforms[i].translate.z
+					skinningModel->GetParam()->meshTransforms[i].translate.x,
+					skinningModel->GetParam()->meshTransforms[i].translate.y,
+					skinningModel->GetParam()->meshTransforms[i].translate.z
 				};
 				meshJsonItem["scale"] = {
-					skinningModel->param_->meshTransforms[i].scale.x,
-					skinningModel->param_->meshTransforms[i].scale.y,
-					skinningModel->param_->meshTransforms[i].scale.z
+					skinningModel->GetParam()->meshTransforms[i].scale.x,
+					skinningModel->GetParam()->meshTransforms[i].scale.y,
+					skinningModel->GetParam()->meshTransforms[i].scale.z
 				};
 				meshJsonItem["rotate"] = {
-					skinningModel->param_->meshTransforms[i].rotate.x,
-					skinningModel->param_->meshTransforms[i].rotate.y,
-					skinningModel->param_->meshTransforms[i].rotate.z
+					skinningModel->GetParam()->meshTransforms[i].rotate.x,
+					skinningModel->GetParam()->meshTransforms[i].rotate.y,
+					skinningModel->GetParam()->meshTransforms[i].rotate.z
 				};
 
 				// マテリアル
 				meshJsonItem["color"] = {
-					skinningModel->param_->meshMaterial[i].color.x,
-					skinningModel->param_->meshMaterial[i].color.y,
-					skinningModel->param_->meshMaterial[i].color.z,
-					skinningModel->param_->meshMaterial[i].color.w
+					skinningModel->GetParam()->meshMaterial[i].color.x,
+					skinningModel->GetParam()->meshMaterial[i].color.y,
+					skinningModel->GetParam()->meshMaterial[i].color.z,
+					skinningModel->GetParam()->meshMaterial[i].color.w
 				};
 				meshJsonItem["uvTranslate"] = {
-					skinningModel->param_->meshMaterial[i].uv.translate.x,
-					skinningModel->param_->meshMaterial[i].uv.translate.y
+					skinningModel->GetParam()->meshMaterial[i].uv.translate.x,
+					skinningModel->GetParam()->meshMaterial[i].uv.translate.y
 				};
 				meshJsonItem["uvScale"] = {
-					skinningModel->param_->meshMaterial[i].uv.scale.x,
-					skinningModel->param_->meshMaterial[i].uv.scale.y
+					skinningModel->GetParam()->meshMaterial[i].uv.scale.x,
+					skinningModel->GetParam()->meshMaterial[i].uv.scale.y
 				};
-				meshJsonItem["uvRotate"] = skinningModel->param_->meshMaterial[i].uv.radius;
-				meshJsonItem["environment"] = skinningModel->param_->meshMaterial[i].environment;
-				meshJsonItem["shininess"] = skinningModel->param_->meshMaterial[i].shininess;
-				meshJsonItem["enableLighting"] = skinningModel->param_->meshMaterial[i].enableLighting;
-				meshJsonItem["enableDiffuse"] = skinningModel->param_->meshMaterial[i].enableDiffuse;
-				meshJsonItem["enableHalfLambert"] = skinningModel->param_->meshMaterial[i].enableHalfLambert;
-				meshJsonItem["enableSpecular"] = skinningModel->param_->meshMaterial[i].enableSpecular;
-				meshJsonItem["enableBlinnPhong"] = skinningModel->param_->meshMaterial[i].enableBlinnPhong;
-				meshJsonItem["drawShadowMap"] = skinningModel->param_->meshMaterial[i].drawShadowMap;
-				meshJsonItem["enableShadow"] = skinningModel->param_->meshMaterial[i].enableShadow;
+				meshJsonItem["uvRotate"] = skinningModel->GetParam()->meshMaterial[i].uv.radius;
+				meshJsonItem["environment"] = skinningModel->GetParam()->meshMaterial[i].environment;
+				meshJsonItem["shininess"] = skinningModel->GetParam()->meshMaterial[i].shininess;
+				meshJsonItem["enableLighting"] = skinningModel->GetParam()->meshMaterial[i].enableLighting;
+				meshJsonItem["enableDiffuse"] = skinningModel->GetParam()->meshMaterial[i].enableDiffuse;
+				meshJsonItem["enableHalfLambert"] = skinningModel->GetParam()->meshMaterial[i].enableHalfLambert;
+				meshJsonItem["enableSpecular"] = skinningModel->GetParam()->meshMaterial[i].enableSpecular;
+				meshJsonItem["enableBlinnPhong"] = skinningModel->GetParam()->meshMaterial[i].enableBlinnPhong;
+				meshJsonItem["drawShadowMap"] = skinningModel->GetParam()->meshMaterial[i].drawShadowMap;
+				meshJsonItem["enableShadow"] = skinningModel->GetParam()->meshMaterial[i].enableShadow;
 
 				// ブラー
-				meshJsonItem["blurAfterImageMask"] = skinningModel->param_->meshBlur[i].afterImageMask;
-				meshJsonItem["blurMotionBlurMask"] = skinningModel->param_->meshBlur[i].motionBlurMask;
+				meshJsonItem["blurAfterImageMask"] = skinningModel->GetParam()->meshBlur[i].afterImageMask;
+				meshJsonItem["blurMotionBlurMask"] = skinningModel->GetParam()->meshBlur[i].motionBlurMask;
 
 				// アウトライン
-				meshJsonItem["outlineEnable"] = skinningModel->param_->meshOutline[i].enableOutline;
+				meshJsonItem["outlineEnable"] = skinningModel->GetParam()->meshOutline[i].enableOutline;
 				meshJsonItem["outlineColor"] = {
-					skinningModel->param_->meshOutline[i].color.x,
-					skinningModel->param_->meshOutline[i].color.y,
-					skinningModel->param_->meshOutline[i].color.z,
-					skinningModel->param_->meshOutline[i].color.w
+					skinningModel->GetParam()->meshOutline[i].color.x,
+					skinningModel->GetParam()->meshOutline[i].color.y,
+					skinningModel->GetParam()->meshOutline[i].color.z,
+					skinningModel->GetParam()->meshOutline[i].color.w
 				};
 
 				// メッシュごとのJSONを追加
@@ -333,76 +333,76 @@ inline json ToJsonData(const std::vector<ModelElementData>& elements)
 			auto uvSphere = static_cast<Render3DUVSphere*>(elem.render3D.get());
 
 			// ブレンドモード
-			elemJson["blendMode"] = static_cast<int>(uvSphere->param_->blendMode);
+			elemJson["blendMode"] = static_cast<int>(uvSphere->GetParam()->blendMode);
 
 			// テクスチャパスを取得
-			std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(uvSphere->param_->material.hTexture);
+			std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(uvSphere->GetParam()->material.hTexture);
 			if (!texturePath.empty())
 			{
 				elemJson["texturePath"] = texturePath;
 			}
 
 			// 描画
-			elemJson["isDraw"] = uvSphere->param_->draw.isDraw;
+			elemJson["isDraw"] = uvSphere->GetParam()->draw.isDraw;
 
 			// トランスフォーム
 			elemJson["translate"] = {
-				uvSphere->param_->transform.translate.x,
-				uvSphere->param_->transform.translate.y,
-				uvSphere->param_->transform.translate.z
+				uvSphere->GetParam()->transform.translate.x,
+				uvSphere->GetParam()->transform.translate.y,
+				uvSphere->GetParam()->transform.translate.z
 			};
 			elemJson["scale"] = {
-				uvSphere->param_->transform.scale.x,
-				uvSphere->param_->transform.scale.y,
-				uvSphere->param_->transform.scale.z
+				uvSphere->GetParam()->transform.scale.x,
+				uvSphere->GetParam()->transform.scale.y,
+				uvSphere->GetParam()->transform.scale.z
 			};
 			elemJson["rotate"] = {
-				uvSphere->param_->transform.rotate.x,
-				uvSphere->param_->transform.rotate.y,
-				uvSphere->param_->transform.rotate.z
+				uvSphere->GetParam()->transform.rotate.x,
+				uvSphere->GetParam()->transform.rotate.y,
+				uvSphere->GetParam()->transform.rotate.z
 			};
 
 			// マテリアル
 			elemJson["color"] = {
-				uvSphere->param_->material.color.x,
-				uvSphere->param_->material.color.y,
-				uvSphere->param_->material.color.z,
-				uvSphere->param_->material.color.w
+				uvSphere->GetParam()->material.color.x,
+				uvSphere->GetParam()->material.color.y,
+				uvSphere->GetParam()->material.color.z,
+				uvSphere->GetParam()->material.color.w
 			};
 			elemJson["uvTranslate"] = {
-				uvSphere->param_->material.uv.translate.x,
-				uvSphere->param_->material.uv.translate.y
+				uvSphere->GetParam()->material.uv.translate.x,
+				uvSphere->GetParam()->material.uv.translate.y
 			};
 			elemJson["uvScale"] = {
-				uvSphere->param_->material.uv.scale.x,
-				uvSphere->param_->material.uv.scale.y
+				uvSphere->GetParam()->material.uv.scale.x,
+				uvSphere->GetParam()->material.uv.scale.y
 			};
-			elemJson["uvRotate"] = uvSphere->param_->material.uv.radius;
-			elemJson["environment"] = uvSphere->param_->material.environment;
-			elemJson["shininess"] = uvSphere->param_->material.shininess;
-			elemJson["enableLighting"] = uvSphere->param_->material.enableLighting;
-			elemJson["enableDiffuse"] = uvSphere->param_->material.enableDiffuse;
-			elemJson["enableHalfLambert"] = uvSphere->param_->material.enableHalfLambert;
-			elemJson["enableSpecular"] = uvSphere->param_->material.enableSpecular;
-			elemJson["enableBlinnPhong"] = uvSphere->param_->material.enableBlinnPhong;
-			elemJson["drawShadowMap"] = uvSphere->param_->material.drawShadowMap;
-			elemJson["enableShadow"] = uvSphere->param_->material.enableShadow;
+			elemJson["uvRotate"] = uvSphere->GetParam()->material.uv.radius;
+			elemJson["environment"] = uvSphere->GetParam()->material.environment;
+			elemJson["shininess"] = uvSphere->GetParam()->material.shininess;
+			elemJson["enableLighting"] = uvSphere->GetParam()->material.enableLighting;
+			elemJson["enableDiffuse"] = uvSphere->GetParam()->material.enableDiffuse;
+			elemJson["enableHalfLambert"] = uvSphere->GetParam()->material.enableHalfLambert;
+			elemJson["enableSpecular"] = uvSphere->GetParam()->material.enableSpecular;
+			elemJson["enableBlinnPhong"] = uvSphere->GetParam()->material.enableBlinnPhong;
+			elemJson["drawShadowMap"] = uvSphere->GetParam()->material.drawShadowMap;
+			elemJson["enableShadow"] = uvSphere->GetParam()->material.enableShadow;
 
 			// 分割
-			elemJson["rings"] = uvSphere->param_->division.rings;
-			elemJson["slices"] = uvSphere->param_->division.slices;
+			elemJson["rings"] = uvSphere->GetParam()->division.rings;
+			elemJson["slices"] = uvSphere->GetParam()->division.slices;
 
 			// ブラー
-			elemJson["blurAfterImageMask"] = uvSphere->param_->blur.afterImageMask;
-			elemJson["blurMotionBlurMask"] = uvSphere->param_->blur.motionBlurMask;
+			elemJson["blurAfterImageMask"] = uvSphere->GetParam()->blur.afterImageMask;
+			elemJson["blurMotionBlurMask"] = uvSphere->GetParam()->blur.motionBlurMask;
 
 			// アウトライン
-			elemJson["outlineEnable"] = uvSphere->param_->outline.enableOutline;
+			elemJson["outlineEnable"] = uvSphere->GetParam()->outline.enableOutline;
 			elemJson["outlineColor"] = {
-				uvSphere->param_->outline.color.x,
-				uvSphere->param_->outline.color.y,
-				uvSphere->param_->outline.color.z,
-				uvSphere->param_->outline.color.w
+				uvSphere->GetParam()->outline.color.x,
+				uvSphere->GetParam()->outline.color.y,
+				uvSphere->GetParam()->outline.color.z,
+				uvSphere->GetParam()->outline.color.w
 			};
 		}
 		else if (elem.render3D && elem.type == Engine::Render3D::Type::Ring)
@@ -410,83 +410,83 @@ inline json ToJsonData(const std::vector<ModelElementData>& elements)
 			auto ring = static_cast<Render3DRing*>(elem.render3D.get());
 
 			// ブレンドモード
-			elemJson["blendMode"] = static_cast<int>(ring->param_->blendMode);
+			elemJson["blendMode"] = static_cast<int>(ring->GetParam()->blendMode);
 
 			// テクスチャパスを取得
-			std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(ring->param_->material.hTexture);
+			std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(ring->GetParam()->material.hTexture);
 			if (!texturePath.empty())
 			{
 				elemJson["texturePath"] = texturePath;
 			}
 
 			// 描画
-			elemJson["isDraw"] = ring->param_->draw.isDraw;
+			elemJson["isDraw"] = ring->GetParam()->draw.isDraw;
 
 			// トランスフォーム
 			elemJson["translate"] = {
-				ring->param_->transform.translate.x,
-				ring->param_->transform.translate.y,
-				ring->param_->transform.translate.z
+				ring->GetParam()->transform.translate.x,
+				ring->GetParam()->transform.translate.y,
+				ring->GetParam()->transform.translate.z
 			};
 			elemJson["scale"] = {
-				ring->param_->transform.scale.x,
-				ring->param_->transform.scale.y,
-				ring->param_->transform.scale.z
+				ring->GetParam()->transform.scale.x,
+				ring->GetParam()->transform.scale.y,
+				ring->GetParam()->transform.scale.z
 			};
 			elemJson["rotate"] = {
-				ring->param_->transform.rotate.x,
-				ring->param_->transform.rotate.y,
-				ring->param_->transform.rotate.z
+				ring->GetParam()->transform.rotate.x,
+				ring->GetParam()->transform.rotate.y,
+				ring->GetParam()->transform.rotate.z
 			};
 
 			// マテリアル
 			elemJson["color"] = {
-				ring->param_->material.color.x,
-				ring->param_->material.color.y,
-				ring->param_->material.color.z,
-				ring->param_->material.color.w
+				ring->GetParam()->material.color.x,
+				ring->GetParam()->material.color.y,
+				ring->GetParam()->material.color.z,
+				ring->GetParam()->material.color.w
 			};
 			elemJson["uvTranslate"] = {
-				ring->param_->material.uv.translate.x,
-				ring->param_->material.uv.translate.y
+				ring->GetParam()->material.uv.translate.x,
+				ring->GetParam()->material.uv.translate.y
 			};
 			elemJson["uvScale"] = {
-				ring->param_->material.uv.scale.x,
-				ring->param_->material.uv.scale.y
+				ring->GetParam()->material.uv.scale.x,
+				ring->GetParam()->material.uv.scale.y
 			};
-			elemJson["uvRotate"] = ring->param_->material.uv.radius;
-			elemJson["environment"] = ring->param_->material.environment;
-			elemJson["shininess"] = ring->param_->material.shininess;
-			elemJson["enableLighting"] = ring->param_->material.enableLighting;
-			elemJson["enableDiffuse"] = ring->param_->material.enableDiffuse;
-			elemJson["enableHalfLambert"] = ring->param_->material.enableHalfLambert;
-			elemJson["enableSpecular"] = ring->param_->material.enableSpecular;
-			elemJson["enableBlinnPhong"] = ring->param_->material.enableBlinnPhong;
-			elemJson["drawShadowMap"] = ring->param_->material.drawShadowMap;
-			elemJson["enableShadow"] = ring->param_->material.enableShadow;
+			elemJson["uvRotate"] = ring->GetParam()->material.uv.radius;
+			elemJson["environment"] = ring->GetParam()->material.environment;
+			elemJson["shininess"] = ring->GetParam()->material.shininess;
+			elemJson["enableLighting"] = ring->GetParam()->material.enableLighting;
+			elemJson["enableDiffuse"] = ring->GetParam()->material.enableDiffuse;
+			elemJson["enableHalfLambert"] = ring->GetParam()->material.enableHalfLambert;
+			elemJson["enableSpecular"] = ring->GetParam()->material.enableSpecular;
+			elemJson["enableBlinnPhong"] = ring->GetParam()->material.enableBlinnPhong;
+			elemJson["drawShadowMap"] = ring->GetParam()->material.drawShadowMap;
+			elemJson["enableShadow"] = ring->GetParam()->material.enableShadow;
 
 			// 分割
-			elemJson["slices"] = ring->param_->division.slices;
+			elemJson["slices"] = ring->GetParam()->division.slices;
 
 			// サイズ
-			elemJson["startAngle"] = ring->param_->size.startAngle;
-			elemJson["endAngle"] = ring->param_->size.endAngle;
-			elemJson["startInRadius"] = ring->param_->size.startInRadius;
-			elemJson["startOutRadius"] = ring->param_->size.startOutRadius;
-			elemJson["endInRadius"] = ring->param_->size.endInRadius;
-			elemJson["endOutRadius"] = ring->param_->size.endOutRadius;
+			elemJson["startAngle"] = ring->GetParam()->size.startAngle;
+			elemJson["endAngle"] = ring->GetParam()->size.endAngle;
+			elemJson["startInRadius"] = ring->GetParam()->size.startInRadius;
+			elemJson["startOutRadius"] = ring->GetParam()->size.startOutRadius;
+			elemJson["endInRadius"] = ring->GetParam()->size.endInRadius;
+			elemJson["endOutRadius"] = ring->GetParam()->size.endOutRadius;
 
 			// ブラー
-			elemJson["blurAfterImageMask"] = ring->param_->blur.afterImageMask;
-			elemJson["blurMotionBlurMask"] = ring->param_->blur.motionBlurMask;
+			elemJson["blurAfterImageMask"] = ring->GetParam()->blur.afterImageMask;
+			elemJson["blurMotionBlurMask"] = ring->GetParam()->blur.motionBlurMask;
 
 			// アウトライン
-			elemJson["outlineEnable"] = ring->param_->outline.enableOutline;
+			elemJson["outlineEnable"] = ring->GetParam()->outline.enableOutline;
 			elemJson["outlineColor"] = {
-				ring->param_->outline.color.x,
-				ring->param_->outline.color.y,
-				ring->param_->outline.color.z,
-				ring->param_->outline.color.w
+				ring->GetParam()->outline.color.x,
+				ring->GetParam()->outline.color.y,
+				ring->GetParam()->outline.color.z,
+				ring->GetParam()->outline.color.w
 			};
 		}
 		else if (elem.render3D && elem.type == Engine::Render3D::Type::Cylinder)
@@ -494,80 +494,80 @@ inline json ToJsonData(const std::vector<ModelElementData>& elements)
 			auto cylinder = static_cast<Render3DCylinder*>(elem.render3D.get());
 
 			// ブレンドモード
-			elemJson["blendMode"] = static_cast<int>(cylinder->param_->blendMode);
+			elemJson["blendMode"] = static_cast<int>(cylinder->GetParam()->blendMode);
 
 			// テクスチャパスを取得
-			std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(cylinder->param_->material.hTexture);
+			std::string texturePath = GrowthEngine::GetInstance()->GetTextureFilePath(cylinder->GetParam()->material.hTexture);
 			if (!texturePath.empty())
 			{
 				elemJson["texturePath"] = texturePath;
 			}
 
 			// 描画
-			elemJson["isDraw"] = cylinder->param_->draw.isDraw;
+			elemJson["isDraw"] = cylinder->GetParam()->draw.isDraw;
 
 			// トランスフォーム
 			elemJson["translate"] = {
-				cylinder->param_->transform.translate.x,
-				cylinder->param_->transform.translate.y,
-				cylinder->param_->transform.translate.z
+				cylinder->GetParam()->transform.translate.x,
+				cylinder->GetParam()->transform.translate.y,
+				cylinder->GetParam()->transform.translate.z
 			};
 			elemJson["scale"] = {
-				cylinder->param_->transform.scale.x,
-				cylinder->param_->transform.scale.y,
-				cylinder->param_->transform.scale.z
+				cylinder->GetParam()->transform.scale.x,
+				cylinder->GetParam()->transform.scale.y,
+				cylinder->GetParam()->transform.scale.z
 			};
 			elemJson["rotate"] = {
-				cylinder->param_->transform.rotate.x,
-				cylinder->param_->transform.rotate.y,
-				cylinder->param_->transform.rotate.z
+				cylinder->GetParam()->transform.rotate.x,
+				cylinder->GetParam()->transform.rotate.y,
+				cylinder->GetParam()->transform.rotate.z
 			};
 
 			// マテリアル
 			elemJson["color"] = {
-				cylinder->param_->material.color.x,
-				cylinder->param_->material.color.y,
-				cylinder->param_->material.color.z,
-				cylinder->param_->material.color.w
+				cylinder->GetParam()->material.color.x,
+				cylinder->GetParam()->material.color.y,
+				cylinder->GetParam()->material.color.z,
+				cylinder->GetParam()->material.color.w
 			};
 			elemJson["uvTranslate"] = {
-				cylinder->param_->material.uv.translate.x,
-				cylinder->param_->material.uv.translate.y
+				cylinder->GetParam()->material.uv.translate.x,
+				cylinder->GetParam()->material.uv.translate.y
 			};
 			elemJson["uvScale"] = {
-				cylinder->param_->material.uv.scale.x,
-				cylinder->param_->material.uv.scale.y
+				cylinder->GetParam()->material.uv.scale.x,
+				cylinder->GetParam()->material.uv.scale.y
 			};
-			elemJson["uvRotate"] = cylinder->param_->material.uv.radius;
-			elemJson["environment"] = cylinder->param_->material.environment;
-			elemJson["shininess"] = cylinder->param_->material.shininess;
-			elemJson["enableLighting"] = cylinder->param_->material.enableLighting;
-			elemJson["enableDiffuse"] = cylinder->param_->material.enableDiffuse;
-			elemJson["enableHalfLambert"] = cylinder->param_->material.enableHalfLambert;
-			elemJson["enableSpecular"] = cylinder->param_->material.enableSpecular;
-			elemJson["enableBlinnPhong"] = cylinder->param_->material.enableBlinnPhong;
-			elemJson["drawShadowMap"] = cylinder->param_->material.drawShadowMap;
-			elemJson["enableShadow"] = cylinder->param_->material.enableShadow;
+			elemJson["uvRotate"] = cylinder->GetParam()->material.uv.radius;
+			elemJson["environment"] = cylinder->GetParam()->material.environment;
+			elemJson["shininess"] = cylinder->GetParam()->material.shininess;
+			elemJson["enableLighting"] = cylinder->GetParam()->material.enableLighting;
+			elemJson["enableDiffuse"] = cylinder->GetParam()->material.enableDiffuse;
+			elemJson["enableHalfLambert"] = cylinder->GetParam()->material.enableHalfLambert;
+			elemJson["enableSpecular"] = cylinder->GetParam()->material.enableSpecular;
+			elemJson["enableBlinnPhong"] = cylinder->GetParam()->material.enableBlinnPhong;
+			elemJson["drawShadowMap"] = cylinder->GetParam()->material.drawShadowMap;
+			elemJson["enableShadow"] = cylinder->GetParam()->material.enableShadow;
 
 			// 分割
-			elemJson["slices"] = cylinder->param_->division.slices;
+			elemJson["slices"] = cylinder->GetParam()->division.slices;
 
 			// サイズ
-			elemJson["topRadius"] = cylinder->param_->size.topRadius;
-			elemJson["bottomRadius"] = cylinder->param_->size.bottomRadius;
-			elemJson["height"] = cylinder->param_->size.height;
+			elemJson["topRadius"] = cylinder->GetParam()->size.topRadius;
+			elemJson["bottomRadius"] = cylinder->GetParam()->size.bottomRadius;
+			elemJson["height"] = cylinder->GetParam()->size.height;
 
 			// ブラー
-			elemJson["blurAfterImageMask"] = cylinder->param_->blur.afterImageMask;
-			elemJson["blurMotionBlurMask"] = cylinder->param_->blur.motionBlurMask;
+			elemJson["blurAfterImageMask"] = cylinder->GetParam()->blur.afterImageMask;
+			elemJson["blurMotionBlurMask"] = cylinder->GetParam()->blur.motionBlurMask;
 
 			// アウトライン
-			elemJson["outlineEnable"] = cylinder->param_->outline.enableOutline;
+			elemJson["outlineEnable"] = cylinder->GetParam()->outline.enableOutline;
 			elemJson["outlineColor"] = {
-				cylinder->param_->outline.color.x,
-				cylinder->param_->outline.color.y,
-				cylinder->param_->outline.color.z,
-				cylinder->param_->outline.color.w
+				cylinder->GetParam()->outline.color.x,
+				cylinder->GetParam()->outline.color.y,
+				cylinder->GetParam()->outline.color.z,
+				cylinder->GetParam()->outline.color.w
 			};
 		}
 
@@ -612,91 +612,91 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 			auto staticModel = static_cast<Render3DStaticModel*>(elem.render3D.get());
 			
 			// ブレンドモードを復元
-			staticModel->param_->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
+			staticModel->GetParam()->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
 
 			// トランスフォームを復元
-			staticModel->param_->modelTransform.translate.x = elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0];
-			staticModel->param_->modelTransform.translate.y = elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1];
-			staticModel->param_->modelTransform.translate.z = elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2];
+			staticModel->GetParam()->modelTransform.translate.x = elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0];
+			staticModel->GetParam()->modelTransform.translate.y = elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1];
+			staticModel->GetParam()->modelTransform.translate.z = elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2];
 
-			staticModel->param_->modelTransform.scale.x = elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0];
-			staticModel->param_->modelTransform.scale.y = elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1];
-			staticModel->param_->modelTransform.scale.z = elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2];
+			staticModel->GetParam()->modelTransform.scale.x = elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0];
+			staticModel->GetParam()->modelTransform.scale.y = elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1];
+			staticModel->GetParam()->modelTransform.scale.z = elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2];
 
-			staticModel->param_->modelTransform.rotate.x = elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0];
-			staticModel->param_->modelTransform.rotate.y = elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1];
-			staticModel->param_->modelTransform.rotate.z = elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2];
+			staticModel->GetParam()->modelTransform.rotate.x = elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0];
+			staticModel->GetParam()->modelTransform.rotate.y = elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1];
+			staticModel->GetParam()->modelTransform.rotate.z = elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2];
 
 			// メッシュデータを復元
 			size_t meshCount = elemJson["meshData"].size();
-			staticModel->param_->meshTransforms.resize(meshCount);
-			staticModel->param_->meshMaterial.resize(meshCount);
-			staticModel->param_->meshBlur.resize(meshCount);
-			staticModel->param_->meshOutline.resize(meshCount);
+			staticModel->GetParam()->meshTransforms.resize(meshCount);
+			staticModel->GetParam()->meshMaterial.resize(meshCount);
+			staticModel->GetParam()->meshBlur.resize(meshCount);
+			staticModel->GetParam()->meshOutline.resize(meshCount);
 
 			
-			for (int i = 0; i < static_cast<int>(staticModel->param_->meshTransforms.size()); ++i)
+			for (int i = 0; i < static_cast<int>(staticModel->GetParam()->meshTransforms.size()); ++i)
 			{
 				// 描画
-				staticModel->param_->meshDraw[i].isDraw = elemJson["meshData"][i].value("isDraw", true);
+				staticModel->GetParam()->meshDraw[i].isDraw = elemJson["meshData"][i].value("isDraw", true);
 
-				staticModel->param_->meshTransforms[i].translate.x = elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0];
-				staticModel->param_->meshTransforms[i].translate.y = elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1];
-				staticModel->param_->meshTransforms[i].translate.z = elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2];
+				staticModel->GetParam()->meshTransforms[i].translate.x = elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0];
+				staticModel->GetParam()->meshTransforms[i].translate.y = elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1];
+				staticModel->GetParam()->meshTransforms[i].translate.z = elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2];
 
-				staticModel->param_->meshTransforms[i].scale.x = elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0];
-				staticModel->param_->meshTransforms[i].scale.y = elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1];
-				staticModel->param_->meshTransforms[i].scale.z = elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2];
+				staticModel->GetParam()->meshTransforms[i].scale.x = elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0];
+				staticModel->GetParam()->meshTransforms[i].scale.y = elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1];
+				staticModel->GetParam()->meshTransforms[i].scale.z = elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2];
 
-				staticModel->param_->meshTransforms[i].rotate.x = elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0];
-				staticModel->param_->meshTransforms[i].rotate.y = elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1];
-				staticModel->param_->meshTransforms[i].rotate.z = elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2];
+				staticModel->GetParam()->meshTransforms[i].rotate.x = elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0];
+				staticModel->GetParam()->meshTransforms[i].rotate.y = elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1];
+				staticModel->GetParam()->meshTransforms[i].rotate.z = elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2];
 
 				// テクスチャパスを取得
 				std::string texturePath = elemJson["meshData"][i].value("texturePath", "");
 				if (!texturePath.empty())
 				{
 					// パスからテクスチャをロード（または取得）し、新しいハンドルを発行する
-					staticModel->param_->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
+					staticModel->GetParam()->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
 				}
 				else
 				{
-					staticModel->param_->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
+					staticModel->GetParam()->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
 				}
 
 				// マテリアルを復元
-				staticModel->param_->meshMaterial[i].color.x = elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[0];
-				staticModel->param_->meshMaterial[i].color.y = elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[1];
-				staticModel->param_->meshMaterial[i].color.z = elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[2];
-				staticModel->param_->meshMaterial[i].color.w = elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[3];
+				staticModel->GetParam()->meshMaterial[i].color.x = elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[0];
+				staticModel->GetParam()->meshMaterial[i].color.y = elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[1];
+				staticModel->GetParam()->meshMaterial[i].color.z = elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[2];
+				staticModel->GetParam()->meshMaterial[i].color.w = elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[3];
 
-				staticModel->param_->meshMaterial[i].uv.translate.x = elemJson["meshData"][i].value("uvTranslate", std::vector<float>{0.0f, 0.0f})[0];
-				staticModel->param_->meshMaterial[i].uv.translate.y = elemJson["meshData"][i].value("uvTranslate", std::vector<float>{0.0f, 0.0f})[1];
+				staticModel->GetParam()->meshMaterial[i].uv.translate.x = elemJson["meshData"][i].value("uvTranslate", std::vector<float>{0.0f, 0.0f})[0];
+				staticModel->GetParam()->meshMaterial[i].uv.translate.y = elemJson["meshData"][i].value("uvTranslate", std::vector<float>{0.0f, 0.0f})[1];
 
 
-				staticModel->param_->meshMaterial[i].uv.scale = {
+				staticModel->GetParam()->meshMaterial[i].uv.scale = {
 					elemJson["meshData"][i].value("uvScale", std::vector<float>{1.0f, 1.0f})[0],
 					elemJson["meshData"][i].value("uvScale", std::vector<float>{1.0f, 1.0f})[1]
 				};
 
-				staticModel->param_->meshMaterial[i].uv.radius = elemJson["meshData"][i].value("uvRotate", 0.0f);
-				staticModel->param_->meshMaterial[i].environment = elemJson["meshData"][i].value("environment", 0.0f);
-				staticModel->param_->meshMaterial[i].shininess = elemJson["meshData"][i].value("shininess", 0.0f);
-				staticModel->param_->meshMaterial[i].enableLighting = elemJson["meshData"][i].value("enableLighting", false);
-				staticModel->param_->meshMaterial[i].enableDiffuse = elemJson["meshData"][i].value("enableDiffuse", false);
-				staticModel->param_->meshMaterial[i].enableHalfLambert = elemJson["meshData"][i].value("enableHalfLambert", false);
-				staticModel->param_->meshMaterial[i].enableSpecular = elemJson["meshData"][i].value("enableSpecular", false);
-				staticModel->param_->meshMaterial[i].enableBlinnPhong = elemJson["meshData"][i].value("enableBlinnPhong", false);
-				staticModel->param_->meshMaterial[i].drawShadowMap = elemJson["meshData"][i].value("drawShadowMap", false);
-				staticModel->param_->meshMaterial[i].enableShadow = elemJson["meshData"][i].value("enableShadow", false);
+				staticModel->GetParam()->meshMaterial[i].uv.radius = elemJson["meshData"][i].value("uvRotate", 0.0f);
+				staticModel->GetParam()->meshMaterial[i].environment = elemJson["meshData"][i].value("environment", 0.0f);
+				staticModel->GetParam()->meshMaterial[i].shininess = elemJson["meshData"][i].value("shininess", 0.0f);
+				staticModel->GetParam()->meshMaterial[i].enableLighting = elemJson["meshData"][i].value("enableLighting", false);
+				staticModel->GetParam()->meshMaterial[i].enableDiffuse = elemJson["meshData"][i].value("enableDiffuse", false);
+				staticModel->GetParam()->meshMaterial[i].enableHalfLambert = elemJson["meshData"][i].value("enableHalfLambert", false);
+				staticModel->GetParam()->meshMaterial[i].enableSpecular = elemJson["meshData"][i].value("enableSpecular", false);
+				staticModel->GetParam()->meshMaterial[i].enableBlinnPhong = elemJson["meshData"][i].value("enableBlinnPhong", false);
+				staticModel->GetParam()->meshMaterial[i].drawShadowMap = elemJson["meshData"][i].value("drawShadowMap", false);
+				staticModel->GetParam()->meshMaterial[i].enableShadow = elemJson["meshData"][i].value("enableShadow", false);
 
 				// ブラーを復元
-				staticModel->param_->meshBlur[i].afterImageMask = elemJson["meshData"][i].value("blurAfterImageMask", 0.0f);
-				staticModel->param_->meshBlur[i].motionBlurMask = elemJson["meshData"][i].value("blurMotionBlurMask", 0.0f);
+				staticModel->GetParam()->meshBlur[i].afterImageMask = elemJson["meshData"][i].value("blurAfterImageMask", 0.0f);
+				staticModel->GetParam()->meshBlur[i].motionBlurMask = elemJson["meshData"][i].value("blurMotionBlurMask", 0.0f);
 
 				// アウトラインを復元
-				staticModel->param_->meshOutline[i].enableOutline = elemJson["meshData"][i].value("outlineEnable", false);
-				staticModel->param_->meshOutline[i].color = {
+				staticModel->GetParam()->meshOutline[i].enableOutline = elemJson["meshData"][i].value("outlineEnable", false);
+				staticModel->GetParam()->meshOutline[i].color = {
 					elemJson["meshData"][i].value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[0],
 					elemJson["meshData"][i].value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[1],
 					elemJson["meshData"][i].value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[2],
@@ -720,20 +720,20 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 			auto animationModel = static_cast<Render3DAnimationModel*>(elem.render3D.get());
 
 			// ブレンドモードを復元
-			animationModel->param_->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
+			animationModel->GetParam()->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
 
 			// トランスフォームを復元
-			animationModel->param_->modelTransform.translate = {
+			animationModel->GetParam()->modelTransform.translate = {
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
 			};
-			animationModel->param_->modelTransform.scale = {
+			animationModel->GetParam()->modelTransform.scale = {
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0],
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1],
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2]
 			};
-			animationModel->param_->modelTransform.rotate = {
+			animationModel->GetParam()->modelTransform.rotate = {
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
@@ -741,28 +741,28 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 
 			// メッシュデータを復元
 			size_t meshCount = elemJson["meshData"].size();
-			animationModel->param_->meshTransforms.resize(meshCount);
-			animationModel->param_->meshMaterial.resize(meshCount);
-			animationModel->param_->meshBlur.resize(meshCount);
-			animationModel->param_->meshOutline.resize(meshCount);
+			animationModel->GetParam()->meshTransforms.resize(meshCount);
+			animationModel->GetParam()->meshMaterial.resize(meshCount);
+			animationModel->GetParam()->meshBlur.resize(meshCount);
+			animationModel->GetParam()->meshOutline.resize(meshCount);
 
-			for (int i = 0; i < static_cast<int>(animationModel->param_->meshTransforms.size()); ++i)
+			for (int i = 0; i < static_cast<int>(animationModel->GetParam()->meshTransforms.size()); ++i)
 			{
 				// 描画
-				animationModel->param_->meshDraw[i].isDraw = elemJson["meshData"][i].value("isDraw", true);
+				animationModel->GetParam()->meshDraw[i].isDraw = elemJson["meshData"][i].value("isDraw", true);
 
 				// メッシュトランスフォームを復元
-				animationModel->param_->meshTransforms[i].translate = {
+				animationModel->GetParam()->meshTransforms[i].translate = {
 					elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 					elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 					elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
 				};
-				animationModel->param_->meshTransforms[i].scale = {
+				animationModel->GetParam()->meshTransforms[i].scale = {
 					elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0],
 					elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1],
 					elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2]
 				};
-				animationModel->param_->meshTransforms[i].rotate = {
+				animationModel->GetParam()->meshTransforms[i].rotate = {
 					elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 					elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 					elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
@@ -773,46 +773,46 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 				if (!texturePath.empty())
 				{
 					// パスからテクスチャをロード（または取得）し、新しいハンドルを発行する
-					animationModel->param_->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
+					animationModel->GetParam()->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
 				}
 				else
 				{
-					animationModel->param_->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
+					animationModel->GetParam()->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
 				}
 
 				// マテリアルを復元
-				animationModel->param_->meshMaterial[i].color = {
+				animationModel->GetParam()->meshMaterial[i].color = {
 					elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[0],
 					elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[1],
 					elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[2],
 					elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[3]
 				};
-				animationModel->param_->meshMaterial[i].uv.translate = {
+				animationModel->GetParam()->meshMaterial[i].uv.translate = {
 					elemJson["meshData"][i].value("uvTranslate", std::vector<float>{0.0f, 0.0f})[0],
 					elemJson["meshData"][i].value("uvTranslate", std::vector<float>{0.0f, 0.0f})[1]
 				};
-				animationModel->param_->meshMaterial[i].uv.scale = {
+				animationModel->GetParam()->meshMaterial[i].uv.scale = {
 					elemJson["meshData"][i].value("uvScale", std::vector<float>{1.0f, 1.0f})[0],
 					elemJson["meshData"][i].value("uvScale", std::vector<float>{1.0f, 1.0f})[1]
 				};
-				animationModel->param_->meshMaterial[i].uv.radius = elemJson["meshData"][i].value("uvRotate", 0.0f);
-				animationModel->param_->meshMaterial[i].environment = elemJson["meshData"][i].value("environment", 0.0f);
-				animationModel->param_->meshMaterial[i].shininess = elemJson["meshData"][i].value("shininess", 0.0f);
-				animationModel->param_->meshMaterial[i].enableLighting = elemJson["meshData"][i].value("enableLighting", false);
-				animationModel->param_->meshMaterial[i].enableDiffuse = elemJson["meshData"][i].value("enableDiffuse", false);
-				animationModel->param_->meshMaterial[i].enableHalfLambert = elemJson["meshData"][i].value("enableHalfLambert", false);
-				animationModel->param_->meshMaterial[i].enableSpecular = elemJson["meshData"][i].value("enableSpecular", false);
-				animationModel->param_->meshMaterial[i].enableBlinnPhong = elemJson["meshData"][i].value("enableBlinnPhong", false);
-				animationModel->param_->meshMaterial[i].drawShadowMap = elemJson["meshData"][i].value("drawShadowMap", false);
-				animationModel->param_->meshMaterial[i].enableShadow = elemJson["meshData"][i].value("enableShadow", false);
+				animationModel->GetParam()->meshMaterial[i].uv.radius = elemJson["meshData"][i].value("uvRotate", 0.0f);
+				animationModel->GetParam()->meshMaterial[i].environment = elemJson["meshData"][i].value("environment", 0.0f);
+				animationModel->GetParam()->meshMaterial[i].shininess = elemJson["meshData"][i].value("shininess", 0.0f);
+				animationModel->GetParam()->meshMaterial[i].enableLighting = elemJson["meshData"][i].value("enableLighting", false);
+				animationModel->GetParam()->meshMaterial[i].enableDiffuse = elemJson["meshData"][i].value("enableDiffuse", false);
+				animationModel->GetParam()->meshMaterial[i].enableHalfLambert = elemJson["meshData"][i].value("enableHalfLambert", false);
+				animationModel->GetParam()->meshMaterial[i].enableSpecular = elemJson["meshData"][i].value("enableSpecular", false);
+				animationModel->GetParam()->meshMaterial[i].enableBlinnPhong = elemJson["meshData"][i].value("enableBlinnPhong", false);
+				animationModel->GetParam()->meshMaterial[i].drawShadowMap = elemJson["meshData"][i].value("drawShadowMap", false);
+				animationModel->GetParam()->meshMaterial[i].enableShadow = elemJson["meshData"][i].value("enableShadow", false);
 
 				// ブラーを復元
-				animationModel->param_->meshBlur[i].afterImageMask = elemJson["meshData"][i].value("blurAfterImageMask", 0.0f);
-				animationModel->param_->meshBlur[i].motionBlurMask = elemJson["meshData"][i].value("blurMotionBlurMask", 0.0f);
+				animationModel->GetParam()->meshBlur[i].afterImageMask = elemJson["meshData"][i].value("blurAfterImageMask", 0.0f);
+				animationModel->GetParam()->meshBlur[i].motionBlurMask = elemJson["meshData"][i].value("blurMotionBlurMask", 0.0f);
 
 				// アウトラインを復元
-				animationModel->param_->meshOutline[i].enableOutline = elemJson["meshData"][i].value("outlineEnable", false);
-				animationModel->param_->meshOutline[i].color = {
+				animationModel->GetParam()->meshOutline[i].enableOutline = elemJson["meshData"][i].value("outlineEnable", false);
+				animationModel->GetParam()->meshOutline[i].color = {
 					elemJson["meshData"][i].value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[0],
 					elemJson["meshData"][i].value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[1],
 					elemJson["meshData"][i].value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[2],
@@ -841,20 +841,20 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 			auto skinningModel = static_cast<Render3DSkinningModel*>(elem.render3D.get());
 
 			// ブレンドモードを復元
-			skinningModel->param_->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
+			skinningModel->GetParam()->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
 
 			// トランスフォームを復元
-			skinningModel->param_->modelTransform.translate = {
+			skinningModel->GetParam()->modelTransform.translate = {
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
 			};
-			skinningModel->param_->modelTransform.scale = {
+			skinningModel->GetParam()->modelTransform.scale = {
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0],
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1],
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2]
 			};
-			skinningModel->param_->modelTransform.rotate = {
+			skinningModel->GetParam()->modelTransform.rotate = {
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
@@ -862,28 +862,28 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 
 			// メッシュデータを復元
 			size_t meshCount = elemJson["meshData"].size();
-			skinningModel->param_->meshTransforms.resize(meshCount);
-			skinningModel->param_->meshMaterial.resize(meshCount);
-			skinningModel->param_->meshBlur.resize(meshCount);
-			skinningModel->param_->meshOutline.resize(meshCount);
+			skinningModel->GetParam()->meshTransforms.resize(meshCount);
+			skinningModel->GetParam()->meshMaterial.resize(meshCount);
+			skinningModel->GetParam()->meshBlur.resize(meshCount);
+			skinningModel->GetParam()->meshOutline.resize(meshCount);
 
-			for (int i = 0; i < static_cast<int>(skinningModel->param_->meshTransforms.size()); ++i)
+			for (int i = 0; i < static_cast<int>(skinningModel->GetParam()->meshTransforms.size()); ++i)
 			{
 				// 描画
-				skinningModel->param_->meshDraw[i].isDraw = elemJson["meshData"][i].value("isDraw", true);
+				skinningModel->GetParam()->meshDraw[i].isDraw = elemJson["meshData"][i].value("isDraw", true);
 
 				// メッシュトランスフォームを復元
-				skinningModel->param_->meshTransforms[i].translate = {
+				skinningModel->GetParam()->meshTransforms[i].translate = {
 					elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 					elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 					elemJson["meshData"][i].value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
 				};
-				skinningModel->param_->meshTransforms[i].scale = {
+				skinningModel->GetParam()->meshTransforms[i].scale = {
 					elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0],
 					elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1],
 					elemJson["meshData"][i].value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2]
 				};
-				skinningModel->param_->meshTransforms[i].rotate = {
+				skinningModel->GetParam()->meshTransforms[i].rotate = {
 					elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 					elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 					elemJson["meshData"][i].value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
@@ -894,46 +894,46 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 				if (!texturePath.empty())
 				{
 					// パスからテクスチャをロード（または取得）し、新しいハンドルを発行する
-					skinningModel->param_->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
+					skinningModel->GetParam()->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
 				}
 				else
 				{
-					skinningModel->param_->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
+					skinningModel->GetParam()->meshMaterial[i].hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
 				}
 
 				// マテリアルを復元
-				skinningModel->param_->meshMaterial[i].color = {
+				skinningModel->GetParam()->meshMaterial[i].color = {
 					elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[0],
 					elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[1],
 					elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[2],
 					elemJson["meshData"][i].value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[3]
 				};
-				skinningModel->param_->meshMaterial[i].uv.translate = {
+				skinningModel->GetParam()->meshMaterial[i].uv.translate = {
 					elemJson["meshData"][i].value("uvTranslate", std::vector<float>{0.0f, 0.0f})[0],
 					elemJson["meshData"][i].value("uvTranslate", std::vector<float>{0.0f, 0.0f})[1]
 				};
-				skinningModel->param_->meshMaterial[i].uv.scale = {
+				skinningModel->GetParam()->meshMaterial[i].uv.scale = {
 					elemJson["meshData"][i].value("uvScale", std::vector<float>{1.0f, 1.0f})[0],
 					elemJson["meshData"][i].value("uvScale", std::vector<float>{1.0f, 1.0f})[1]
 				};
-				skinningModel->param_->meshMaterial[i].uv.radius = elemJson["meshData"][i].value("uvRotate", 0.0f);
-				skinningModel->param_->meshMaterial[i].environment = elemJson["meshData"][i].value("environment", 0.0f);
-				skinningModel->param_->meshMaterial[i].shininess = elemJson["meshData"][i].value("shininess", 0.0f);
-				skinningModel->param_->meshMaterial[i].enableLighting = elemJson["meshData"][i].value("enableLighting", false);
-				skinningModel->param_->meshMaterial[i].enableDiffuse = elemJson["meshData"][i].value("enableDiffuse", false);
-				skinningModel->param_->meshMaterial[i].enableHalfLambert = elemJson["meshData"][i].value("enableHalfLambert", false);
-				skinningModel->param_->meshMaterial[i].enableSpecular = elemJson["meshData"][i].value("enableSpecular", false);
-				skinningModel->param_->meshMaterial[i].enableBlinnPhong = elemJson["meshData"][i].value("enableBlinnPhong", false);
-				skinningModel->param_->meshMaterial[i].drawShadowMap = elemJson["meshData"][i].value("drawShadowMap", false);
-				skinningModel->param_->meshMaterial[i].enableShadow = elemJson["meshData"][i].value("enableShadow", false);
+				skinningModel->GetParam()->meshMaterial[i].uv.radius = elemJson["meshData"][i].value("uvRotate", 0.0f);
+				skinningModel->GetParam()->meshMaterial[i].environment = elemJson["meshData"][i].value("environment", 0.0f);
+				skinningModel->GetParam()->meshMaterial[i].shininess = elemJson["meshData"][i].value("shininess", 0.0f);
+				skinningModel->GetParam()->meshMaterial[i].enableLighting = elemJson["meshData"][i].value("enableLighting", false);
+				skinningModel->GetParam()->meshMaterial[i].enableDiffuse = elemJson["meshData"][i].value("enableDiffuse", false);
+				skinningModel->GetParam()->meshMaterial[i].enableHalfLambert = elemJson["meshData"][i].value("enableHalfLambert", false);
+				skinningModel->GetParam()->meshMaterial[i].enableSpecular = elemJson["meshData"][i].value("enableSpecular", false);
+				skinningModel->GetParam()->meshMaterial[i].enableBlinnPhong = elemJson["meshData"][i].value("enableBlinnPhong", false);
+				skinningModel->GetParam()->meshMaterial[i].drawShadowMap = elemJson["meshData"][i].value("drawShadowMap", false);
+				skinningModel->GetParam()->meshMaterial[i].enableShadow = elemJson["meshData"][i].value("enableShadow", false);
 
 				// ブラーを復元
-				skinningModel->param_->meshBlur[i].afterImageMask = elemJson["meshData"][i].value("blurAfterImageMask", 0.0f);
-				skinningModel->param_->meshBlur[i].motionBlurMask = elemJson["meshData"][i].value("blurMotionBlurMask", 0.0f);
+				skinningModel->GetParam()->meshBlur[i].afterImageMask = elemJson["meshData"][i].value("blurAfterImageMask", 0.0f);
+				skinningModel->GetParam()->meshBlur[i].motionBlurMask = elemJson["meshData"][i].value("blurMotionBlurMask", 0.0f);
 
 				// アウトラインを復元
-				skinningModel->param_->meshOutline[i].enableOutline = elemJson["meshData"][i].value("outlineEnable", false);
-				skinningModel->param_->meshOutline[i].color = {
+				skinningModel->GetParam()->meshOutline[i].enableOutline = elemJson["meshData"][i].value("outlineEnable", false);
+				skinningModel->GetParam()->meshOutline[i].color = {
 					elemJson["meshData"][i].value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[0],
 					elemJson["meshData"][i].value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[1],
 					elemJson["meshData"][i].value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[2],
@@ -947,23 +947,23 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 			auto uvSphere = static_cast<Render3DUVSphere*>(elem.render3D.get());
 
 			// ブレンドモードを復元
-			uvSphere->param_->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
+			uvSphere->GetParam()->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
 
 			// 描画
-			uvSphere->param_->draw.isDraw = elemJson.value("isDraw", true);
+			uvSphere->GetParam()->draw.isDraw = elemJson.value("isDraw", true);
 
 			// トランスフォームを復元
-			uvSphere->param_->transform.translate = {
+			uvSphere->GetParam()->transform.translate = {
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
 			};
-			uvSphere->param_->transform.scale = {
+			uvSphere->GetParam()->transform.scale = {
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0],
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1],
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2]
 			};
-			uvSphere->param_->transform.rotate = {
+			uvSphere->GetParam()->transform.rotate = {
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
@@ -974,50 +974,50 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 			if (!texturePath.empty())
 			{
 				// パスからテクスチャをロード（または取得）し、新しいハンドルを発行する
-				uvSphere->param_->material.hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
+				uvSphere->GetParam()->material.hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
 			}
 			else
 			{
-				uvSphere->param_->material.hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
+				uvSphere->GetParam()->material.hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
 			}
 
 			// マテリアルを復元
-			uvSphere->param_->material.color = {
+			uvSphere->GetParam()->material.color = {
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[0],
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[1],
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[2],
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[3]
 			};
-			uvSphere->param_->material.uv.translate = {
+			uvSphere->GetParam()->material.uv.translate = {
 				elemJson.value("uvTranslate", std::vector<float>{0.0f, 0.0f})[0],
 				elemJson.value("uvTranslate", std::vector<float>{0.0f, 0.0f})[1]
 			};
-			uvSphere->param_->material.uv.scale = {
+			uvSphere->GetParam()->material.uv.scale = {
 				elemJson.value("uvScale", std::vector<float>{1.0f, 1.0f})[0],
 				elemJson.value("uvScale", std::vector<float>{1.0f, 1.0f})[1]
 			};
-			uvSphere->param_->material.uv.radius = elemJson.value("uvRotate", 0.0f);
-			uvSphere->param_->material.environment = elemJson.value("environment", 0.0f);
-			uvSphere->param_->material.shininess = elemJson.value("shininess", 0.0f);
-			uvSphere->param_->material.enableLighting = elemJson.value("enableLighting", false);
-			uvSphere->param_->material.enableDiffuse = elemJson.value("enableDiffuse", false);
-			uvSphere->param_->material.enableHalfLambert = elemJson.value("enableHalfLambert", false);
-			uvSphere->param_->material.enableSpecular = elemJson.value("enableSpecular", false);
-			uvSphere->param_->material.enableBlinnPhong = elemJson.value("enableBlinnPhong", false);
-			uvSphere->param_->material.drawShadowMap = elemJson.value("drawShadowMap", false);
-			uvSphere->param_->material.enableShadow = elemJson.value("enableShadow", false);
+			uvSphere->GetParam()->material.uv.radius = elemJson.value("uvRotate", 0.0f);
+			uvSphere->GetParam()->material.environment = elemJson.value("environment", 0.0f);
+			uvSphere->GetParam()->material.shininess = elemJson.value("shininess", 0.0f);
+			uvSphere->GetParam()->material.enableLighting = elemJson.value("enableLighting", false);
+			uvSphere->GetParam()->material.enableDiffuse = elemJson.value("enableDiffuse", false);
+			uvSphere->GetParam()->material.enableHalfLambert = elemJson.value("enableHalfLambert", false);
+			uvSphere->GetParam()->material.enableSpecular = elemJson.value("enableSpecular", false);
+			uvSphere->GetParam()->material.enableBlinnPhong = elemJson.value("enableBlinnPhong", false);
+			uvSphere->GetParam()->material.drawShadowMap = elemJson.value("drawShadowMap", false);
+			uvSphere->GetParam()->material.enableShadow = elemJson.value("enableShadow", false);
 
 			// 分割を復元
-			uvSphere->param_->division.rings = elemJson.value("rings", 0);
-			uvSphere->param_->division.slices = elemJson.value("slices", 0);
+			uvSphere->GetParam()->division.rings = elemJson.value("rings", 0);
+			uvSphere->GetParam()->division.slices = elemJson.value("slices", 0);
 
 			// ブラーを復元
-			uvSphere->param_->blur.afterImageMask = elemJson.value("blurAfterImageMask", 0.0f);
-			uvSphere->param_->blur.motionBlurMask = elemJson.value("blurMotionBlurMask", 0.0f);
+			uvSphere->GetParam()->blur.afterImageMask = elemJson.value("blurAfterImageMask", 0.0f);
+			uvSphere->GetParam()->blur.motionBlurMask = elemJson.value("blurMotionBlurMask", 0.0f);
 
 			// アウトラインを復元
-			uvSphere->param_->outline.enableOutline = elemJson.value("outlineEnable", false);
-			uvSphere->param_->outline.color = {
+			uvSphere->GetParam()->outline.enableOutline = elemJson.value("outlineEnable", false);
+			uvSphere->GetParam()->outline.color = {
 				elemJson.value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[0],
 				elemJson.value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[1],
 				elemJson.value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[2],
@@ -1030,23 +1030,23 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 			auto ring = static_cast<Render3DRing*>(elem.render3D.get());
 
 			// ブレンドモードを復元
-			ring->param_->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
+			ring->GetParam()->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
 
 			// 描画
-			ring->param_->draw.isDraw = elemJson.value("isDraw", true);
+			ring->GetParam()->draw.isDraw = elemJson.value("isDraw", true);
 
 			// トランスフォームを復元
-			ring->param_->transform.translate = {
+			ring->GetParam()->transform.translate = {
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
 			};
-			ring->param_->transform.scale = {
+			ring->GetParam()->transform.scale = {
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0],
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1],
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2]
 			};
-			ring->param_->transform.rotate = {
+			ring->GetParam()->transform.rotate = {
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
@@ -1057,57 +1057,57 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 			if (!texturePath.empty())
 			{
 				// パスからテクスチャをロード（または取得）し、新しいハンドルを発行する
-				ring->param_->material.hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
+				ring->GetParam()->material.hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
 			}
 			else
 			{
-				ring->param_->material.hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
+				ring->GetParam()->material.hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
 			}
 
 			// マテリアルを復元
-			ring->param_->material.color = {
+			ring->GetParam()->material.color = {
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[0],
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[1],
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[2],
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[3]
 			};
-			ring->param_->material.uv.translate = {
+			ring->GetParam()->material.uv.translate = {
 				elemJson.value("uvTranslate", std::vector<float>{0.0f, 0.0f})[0],
 				elemJson.value("uvTranslate", std::vector<float>{0.0f, 0.0f})[1]
 			};
-			ring->param_->material.uv.scale = {
+			ring->GetParam()->material.uv.scale = {
 				elemJson.value("uvScale", std::vector<float>{1.0f, 1.0f})[0],
 				elemJson.value("uvScale", std::vector<float>{1.0f, 1.0f})[1]
 			};
-			ring->param_->material.uv.radius = elemJson.value("uvRotate", 0.0f);
-			ring->param_->material.environment = elemJson.value("environment", 0.0f);
-			ring->param_->material.shininess = elemJson.value("shininess", 0.0f);
-			ring->param_->material.enableLighting = elemJson.value("enableLighting", false);
-			ring->param_->material.enableDiffuse = elemJson.value("enableDiffuse", false);
-			ring->param_->material.enableHalfLambert = elemJson.value("enableHalfLambert", false);
-			ring->param_->material.enableSpecular = elemJson.value("enableSpecular", false);
-			ring->param_->material.enableBlinnPhong = elemJson.value("enableBlinnPhong", false);
-			ring->param_->material.drawShadowMap = elemJson.value("drawShadowMap", false);
-			ring->param_->material.enableShadow = elemJson.value("enableShadow", false);
+			ring->GetParam()->material.uv.radius = elemJson.value("uvRotate", 0.0f);
+			ring->GetParam()->material.environment = elemJson.value("environment", 0.0f);
+			ring->GetParam()->material.shininess = elemJson.value("shininess", 0.0f);
+			ring->GetParam()->material.enableLighting = elemJson.value("enableLighting", false);
+			ring->GetParam()->material.enableDiffuse = elemJson.value("enableDiffuse", false);
+			ring->GetParam()->material.enableHalfLambert = elemJson.value("enableHalfLambert", false);
+			ring->GetParam()->material.enableSpecular = elemJson.value("enableSpecular", false);
+			ring->GetParam()->material.enableBlinnPhong = elemJson.value("enableBlinnPhong", false);
+			ring->GetParam()->material.drawShadowMap = elemJson.value("drawShadowMap", false);
+			ring->GetParam()->material.enableShadow = elemJson.value("enableShadow", false);
 
 			// 分割を復元
-			ring->param_->division.slices = elemJson.value("slices", 0);
+			ring->GetParam()->division.slices = elemJson.value("slices", 0);
 
 			// サイズを復元
-			ring->param_->size.startAngle = elemJson.value("startAngle", 0.0f);
-			ring->param_->size.endAngle = elemJson.value("endAngle", 0.0f);
-			ring->param_->size.startInRadius = elemJson.value("startInRadius", 0.0f);
-			ring->param_->size.startOutRadius = elemJson.value("startOutRadius", 0.0f);
-			ring->param_->size.endInRadius = elemJson.value("endInRadius", 0.0f);
-			ring->param_->size.endOutRadius = elemJson.value("endOutRadius", 0.0f);
+			ring->GetParam()->size.startAngle = elemJson.value("startAngle", 0.0f);
+			ring->GetParam()->size.endAngle = elemJson.value("endAngle", 0.0f);
+			ring->GetParam()->size.startInRadius = elemJson.value("startInRadius", 0.0f);
+			ring->GetParam()->size.startOutRadius = elemJson.value("startOutRadius", 0.0f);
+			ring->GetParam()->size.endInRadius = elemJson.value("endInRadius", 0.0f);
+			ring->GetParam()->size.endOutRadius = elemJson.value("endOutRadius", 0.0f);
 
 			// ブラーを復元
-			ring->param_->blur.afterImageMask = elemJson.value("blurAfterImageMask", 0.0f);
-			ring->param_->blur.motionBlurMask = elemJson.value("blurMotionBlurMask", 0.0f);
+			ring->GetParam()->blur.afterImageMask = elemJson.value("blurAfterImageMask", 0.0f);
+			ring->GetParam()->blur.motionBlurMask = elemJson.value("blurMotionBlurMask", 0.0f);
 
 			// アウトラインを復元
-			ring->param_->outline.enableOutline = elemJson.value("outlineEnable", false);
-			ring->param_->outline.color = {
+			ring->GetParam()->outline.enableOutline = elemJson.value("outlineEnable", false);
+			ring->GetParam()->outline.color = {
 				elemJson.value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[0],
 				elemJson.value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[1],
 				elemJson.value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 1.0f})[2],
@@ -1120,23 +1120,23 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 			auto cylinder = static_cast<Render3DCylinder*>(elem.render3D.get());
 
 			// ブレンドモードを復元
-			cylinder->param_->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
+			cylinder->GetParam()->blendMode = static_cast<BlendMode>(elemJson.value("blendMode", 0));
 
 			// 描画
-			cylinder->param_->draw.isDraw = elemJson.value("isDraw", true);
+			cylinder->GetParam()->draw.isDraw = elemJson.value("isDraw", true);
 
 			// トランスフォームを復元
-			cylinder->param_->transform.translate = {
+			cylinder->GetParam()->transform.translate = {
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("translate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
 			};
-			cylinder->param_->transform.scale = {
+			cylinder->GetParam()->transform.scale = {
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[0],
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[1],
 				elemJson.value("scale", std::vector<float>{1.0f, 1.0f, 1.0f})[2]
 			};
-			cylinder->param_->transform.rotate = {
+			cylinder->GetParam()->transform.rotate = {
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("rotate", std::vector<float>{0.0f, 0.0f, 0.0f})[2]
@@ -1147,54 +1147,54 @@ inline std::vector<ModelElementData> FromJsonData(const json& j,
 			if (!texturePath.empty())
 			{
 				// パスからテクスチャをロード（または取得）し、新しいハンドルを発行する
-				cylinder->param_->material.hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
+				cylinder->GetParam()->material.hTexture = GrowthEngine::GetInstance()->LoadTexture(texturePath);
 			}
 			else
 			{
-				cylinder->param_->material.hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
+				cylinder->GetParam()->material.hTexture = GrowthEngine::GetInstance()->LoadTexture("./Assets/Textures/white2x2.png");
 			}
 
 			// マテリアルを復元
-			cylinder->param_->material.color = {
+			cylinder->GetParam()->material.color = {
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[0],
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[1],
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[2],
 				elemJson.value("color", std::vector<float>{1.0f, 1.0f, 1.0f, 1.0f})[3]
 			};
-			cylinder->param_->material.uv.translate = {
+			cylinder->GetParam()->material.uv.translate = {
 				elemJson.value("uvTranslate", std::vector<float>{0.0f, 0.0f})[0],
 				elemJson.value("uvTranslate", std::vector<float>{0.0f, 0.0f})[1]
 			};
-			cylinder->param_->material.uv.scale = {
+			cylinder->GetParam()->material.uv.scale = {
 				elemJson.value("uvScale", std::vector<float>{1.0f, 1.0f})[0],
 				elemJson.value("uvScale", std::vector<float>{1.0f, 1.0f})[1]
 			};
-			cylinder->param_->material.uv.radius = elemJson.value("uvRotate", 0.0f);
-			cylinder->param_->material.environment = elemJson.value("environment", 0.0f);
-			cylinder->param_->material.shininess = elemJson.value("shininess", 0.0f);
-			cylinder->param_->material.enableLighting = elemJson.value("enableLighting", false);
-			cylinder->param_->material.enableDiffuse = elemJson.value("enableDiffuse", false);
-			cylinder->param_->material.enableHalfLambert = elemJson.value("enableHalfLambert", false);
-			cylinder->param_->material.enableSpecular = elemJson.value("enableSpecular", false);
-			cylinder->param_->material.enableBlinnPhong = elemJson.value("enableBlinnPhong", false);
-			cylinder->param_->material.drawShadowMap = elemJson.value("drawShadowMap", false);
-			cylinder->param_->material.enableShadow = elemJson.value("enableShadow", false);
+			cylinder->GetParam()->material.uv.radius = elemJson.value("uvRotate", 0.0f);
+			cylinder->GetParam()->material.environment = elemJson.value("environment", 0.0f);
+			cylinder->GetParam()->material.shininess = elemJson.value("shininess", 0.0f);
+			cylinder->GetParam()->material.enableLighting = elemJson.value("enableLighting", false);
+			cylinder->GetParam()->material.enableDiffuse = elemJson.value("enableDiffuse", false);
+			cylinder->GetParam()->material.enableHalfLambert = elemJson.value("enableHalfLambert", false);
+			cylinder->GetParam()->material.enableSpecular = elemJson.value("enableSpecular", false);
+			cylinder->GetParam()->material.enableBlinnPhong = elemJson.value("enableBlinnPhong", false);
+			cylinder->GetParam()->material.drawShadowMap = elemJson.value("drawShadowMap", false);
+			cylinder->GetParam()->material.enableShadow = elemJson.value("enableShadow", false);
 
 			// 分割を復元
-			cylinder->param_->division.slices = elemJson.value("slices", 0);
+			cylinder->GetParam()->division.slices = elemJson.value("slices", 0);
 
 			// サイズを復元
-			cylinder->param_->size.topRadius = elemJson.value("topRadius", 0.0f);
-			cylinder->param_->size.bottomRadius = elemJson.value("bottomRadius", 0.0f);
-			cylinder->param_->size.height = elemJson.value("height", 0.0f);
+			cylinder->GetParam()->size.topRadius = elemJson.value("topRadius", 0.0f);
+			cylinder->GetParam()->size.bottomRadius = elemJson.value("bottomRadius", 0.0f);
+			cylinder->GetParam()->size.height = elemJson.value("height", 0.0f);
 
 			// ブラーを復元
-			cylinder->param_->blur.afterImageMask = elemJson.value("blurAfterImageMask", 0.0f);
-			cylinder->param_->blur.motionBlurMask = elemJson.value("blurMotionBlurMask", 0.0f);
+			cylinder->GetParam()->blur.afterImageMask = elemJson.value("blurAfterImageMask", 0.0f);
+			cylinder->GetParam()->blur.motionBlurMask = elemJson.value("blurMotionBlurMask", 0.0f);
 
 			// アウトラインを復元
-			cylinder->param_->outline.enableOutline = elemJson.value("outlineEnable", false);
-			cylinder->param_->outline.color = {
+			cylinder->GetParam()->outline.enableOutline = elemJson.value("outlineEnable", false);
+			cylinder->GetParam()->outline.color = {
 				elemJson.value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 0.0f})[0],
 				elemJson.value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 0.0f})[1],
 				elemJson.value("outlineColor", std::vector<float>{0.0f, 0.0f, 0.0f, 0.0f})[2],
