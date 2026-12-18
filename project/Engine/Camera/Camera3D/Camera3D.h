@@ -59,9 +59,6 @@ namespace Engine
 		// クォータニオン
 		Quaternion quaternion_ = MakeIdentityQuaternion();
 
-		/// @brief エンジン
-		const GrowthEngine* engine_ = nullptr;
-
 		// 正射影かどうか
 		bool isOrthographic_ = false;
 

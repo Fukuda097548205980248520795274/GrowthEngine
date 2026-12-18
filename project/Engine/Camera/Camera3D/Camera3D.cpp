@@ -28,9 +28,6 @@ namespace
 /// @brief コンストラクタ
 Engine::Camera3D::Camera3D()
 {
-	// エンジンのインスタンスを取得する
-	engine_ = GrowthEngine::GetInstance();
-
 	// パラメータの生成
 	param_ = std::make_unique<Camera3DData::Param>();
 
